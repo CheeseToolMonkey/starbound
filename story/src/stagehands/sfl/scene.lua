@@ -234,8 +234,8 @@ function spawn(a)
     local id
     world.loadRegion({at[1] - 12, at[2] - 12, at[1] + 12, at[2] + 12})
     local scale = self.scale or {hp = 1, dmg = 1}
-    -- 友军要扛得住敌人、也打得动敌人，所以两个倍率对调。
-    if string.find(a.type, "^sflally") or string.find(a.type, "^sflsand") then scale = {hp = scale.dmg, dmg = scale.hp} end
+    -- 友军要扛得住敌人、也打得动敌人，所以两个倍率对调。小兵血量有上限，友军的伤害也要封顶，否则会抢光玩家的战斗。
+    if string.find(a.type, "^sflally") or string.find(a.type, "^sflsand") then scale = {hp = scale.dmg, dmg = math.min(1.5, scale.hp)} end
     if a.spawn == "npc" then
       params.scriptConfig = params.scriptConfig or {}
       params.scriptConfig.sflScale = scale
