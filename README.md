@@ -30,12 +30,6 @@ python3 pack.py
 
 ## 协作规则
 
-GPT 和 Claude 一起修改这个仓库。
-
-1. 动手前先拉取 `main` 的最新版本。
-2. 每项工作开一个分支，名字用 `gpt/…` 或 `claude/…`，改完再合并到 `main`。
-3. 不同时改同一个文件。分工见接手文档的“两边协作的规则”。
-4. 每次改动都在 `CHANGELOG.md` 写清：改了什么、为什么改、测过什么、没测什么。
-5. 不提交密钥、存档、安装包、原版游戏素材，也不提交别的模组的图片和地图。
+Codex 和 Claude 一起修改这个仓库。分工、文件归属和交接规则都在 [AGENTS.md](AGENTS.md)，动手前先读。
 
 Frackin Universe 的内容按 CC BY 4.0 引用，作者为 sayter 和 Frackin Universe 团队。
