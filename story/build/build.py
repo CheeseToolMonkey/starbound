@@ -1,0 +1,23 @@
+import json,os,shutil,sys
+OUT="/home/user/story/out/StarforgedLegacy"; SRC="/home/user/story/src"
+shutil.rmtree(OUT,ignore_errors=True); shutil.copytree(SRC,OUT)
+import gen_ships, battles
+from battles import sky
+dump=gen_ships.dump
+gen_ships.ships(OUT)
+dump({"sflflat":["linear","clamp",[0,1],[100,1]]},OUT,"/leveling/sfl.functions")
+IW,DW=[],[]
+def world(name,size,height,sk,music,center,gravity=80,space=False,**k):
+    inst=k.pop("inst",{})
+    IW.append({"op":"add","path":"/"+name,"value":{"type":"FloatingDungeon","dungeonWorld":name,"spawningEnabled":False,"beamUpRule":inst.pop("beamUpRule","Nowhere"),"disableDeathDrops":True,"skyParameters":sk,**inst}})
+    d={"primaryDungeon":name,"threatLevel":k.pop("threat",3),"gravity":gravity,"worldSize":size,"dungeonBaseHeight":center[1],"dungeonSurfaceHeight":k.pop("surface",1),"ambientLightLevel":k.pop("light",[60,60,70]),"musicTrack":music,"environmentStatusEffects":["dontstarve"]}
+    if space: d.update(airless=False,ambientNoises="/sfx/environmental/space_loop4.ogg",worldEdgeForceRegions="TopAndBottom")
+    d.update(k); DW.append({"op":"add","path":"/"+name,"value":d})
+c=battles.belt(OUT)
+world("sflbelt",[3840,416],416,sky((90,140,200),light=205),"/music/ocean-battle1-loop.ogg",c,0,True,biome="sflwreckspace",light=[120,125,140])
+c=battles.orbit(OUT)
+world("sflorbit",[3840,416],416,sky((150,150,190),light=205,planet={"pos":[.6,.22],"layers":[{"scale":0.34,"image":"/celestial/system/terrestrial/liquids/water.png?saturation=-90?brightness=-10"}]+[{"scale":0.34,"image":"/celestial/system/terrestrial/biomes/desert/maskie%d.png?saturation=-75?brightness=18"%i} for i in(3,2,1)]+[{"scale":0.34,"image":"/celestial/system/terrestrial/shadows/3.png"}]}),"/music/crystal-battle1-loop.ogg",c,0,True,biome="sflfleetspace",light=[130,125,125])
+import extra; extra.run(OUT,world,dump)
+dump(IW,OUT,"/instance_worlds.config.patch"); dump(DW,OUT,"/dungeon_worlds.config.patch")
+
+import maplib; dump(maplib.PLACES,OUT,"/scripts/sfl/places.config")

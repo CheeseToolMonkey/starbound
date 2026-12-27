@@ -1,0 +1,4 @@
+# tours.sh "PRE lua|world pt pt.." ... up to 3 at once after one build
+for i in "" 1 2; do SBI=$i python3 /home/user/tools/sb.py stop; done; cd /home/user/story/build && python3 build.py && python3 check.py | grep -v addmask
+i=0; for a in "$@"; do k=$i; [ $k = 0 ] && k=""; ( export SBI=$k PRE="${a%%|*}" ; r=${a#*|}; bash /home/user/tools/boot.sh >/dev/null 2>&1 || { grep -m3 "aused by\|Fatal" /tmp/client$k.out | cut -c1-400; exit; }
+ python3 /home/user/tools/sb.py lua "$PRE" >/dev/null; set -- $r; python3 /home/user/tools/sb.py lua "player.stopLounging() player.warp('InstanceWorld:$1','beam') return 'ok'" >/dev/null; for t in $(seq 40); do sleep .3; grep -q 'BRIDGE init world Inst' /tmp/client$k.out && break; done; sleep 3; NOBUILD=1 D=2 bash /home/user/tools/tour.sh "$@" ) > /tmp/to$i.txt 2>&1 & i=$((i+1)); done; wait; for j in $(seq 0 $((i-1))); do echo "== $j"; tail -14 /tmp/to$j.txt | cut -c1-260; done

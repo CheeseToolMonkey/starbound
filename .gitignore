@@ -1,0 +1,11 @@
+story/out/
+osb/
+arc/
+__pycache__/
+*.pyc
+*.pak
+*.player
+*.shipworld
+*.world
+llmchat.config
+.env

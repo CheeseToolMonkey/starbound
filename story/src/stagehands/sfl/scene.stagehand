@@ -1,0 +1,8 @@
+{
+  "type" : "sflscene",
+  "scripts" : [ "/stagehands/sfl/scene.lua" ],
+  "scriptDelta" : 6,
+  "broadcastArea" : [-5, -5, 5, 5],
+  "keepAlive" : true,
+  "persistent" : true
+}

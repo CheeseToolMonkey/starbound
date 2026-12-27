@@ -1,0 +1,10 @@
+{
+  "animatedParts" : {
+    "stateTypes" : { "prop" : { "default" : "idle", "states" : { "idle" : {}, "used" : {} } } },
+    "parts" : {
+      "prop" : { "properties" : { "centered" : false, "zLevel" : 0 }, "partStates" : { "prop" : { "idle" : { "properties" : { "image" : "<partImage>:idle" } }, "used" : { "properties" : { "image" : "<partImage>:used" } } } } },
+      "lit" : { "properties" : { "centered" : false, "zLevel" : 1, "fullbright" : true }, "partStates" : { "prop" : { "idle" : { "properties" : { "image" : "<partImage>:idle" } }, "used" : { "properties" : { "image" : "<partImage>:used" } } } } }
+    }
+  },
+  "sounds" : { "use" : [ "/sfx/interface/ship_confirm1.ogg" ], "deny" : [ "/sfx/interface/clickon_error.ogg" ], "gate" : [ "/sfx/objects/metaldoor_open.ogg" ] }
+}

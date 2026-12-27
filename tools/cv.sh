@@ -1,0 +1,3 @@
+S="python3 /home/user/tools/sb.py"; bash /home/user/tools/boot.sh >/dev/null 2>&1; k=$1; f="$2"; w="$3"; q=$4
+$S lua "player.setProperty('sfl',{started=true,copilot='wrench',flags={$f}}) player.warp('InstanceWorld:$w','beam') return 1"; for t in $(seq 40); do sleep .3; $S lua "return player.worldId()" | grep -q ":$w:" && break; done; sleep 2; $S lua "player.startQuest('$q') return 1"; sleep 1.2; $S x mousemove 728 530 click 1; sleep 5; $S shot /tmp/v$k-0.png
+shift 4; n=1; for l in "$@"; do $S lua "$l"; sleep 2.5; $S shot /tmp/v$k-$n.png; n=$((n+1)); done; $S lua "return sb.printJson({player.trackedQuestId() or 'n'})"

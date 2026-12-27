@@ -1,0 +1,7 @@
+{
+  "type" : "sflbattle",
+  "scripts" : [ "/stagehands/sfl/battle.lua" ],
+  "scriptDelta" : 5,
+  "broadcastArea" : [-5, -5, 5, 5],
+  "persistent" : true
+}

@@ -1,0 +1,6 @@
+# tour.sh world "x,y[,ratio]" ...  -- build, boot on instance 0, warp, visit points, montage in /tmp/tour${SBI}.png. NOBUILD=1 skips build and boot
+S="python3 /home/user/tools/sb.py"; w=$1; shift
+if [ -z "$NOBUILD" ]; then $S stop; cd /home/user/story/build && python3 build.py && python3 check.py || exit 1; bash /home/user/tools/boot.sh >/dev/null 2>&1 || { grep -m3 "Caused by\|Fatal\|aused" /tmp/client${SBI}.out | cut -c1-400; exit 1; }; [ -n "$PRE" ] && $S lua "$PRE"
+$S lua "player.stopLounging() player.warp('InstanceWorld:$w','beam') return 'ok'"; for i in $(seq 40); do sleep .3; [ "$(grep -c 'BRIDGE init world Inst' /tmp/client${SBI}.out)" -gt 0 ] && break; done; sleep 3; fi
+i=0; rm -f /tmp/tour${SBI}-*.png; for p in "$@"; do IFS=, read x y r <<< "$p"; $S lua "mcontroller.setPosition({$x,$y}) mcontroller.setVelocity({0,0}) camera.setPixelRatio(${r:-1}) return 1" >/dev/null; sleep ${D:-1.6}; $S shot /tmp/tour${SBI}-$(printf %02d $i).png; i=$((i+1)); done
+$S lua "return {player.worldId(),status.resource('health'),entity.position()}"; montage /tmp/tour${SBI}-*.png -resize 760x428 -tile 2x -geometry +2+2 /tmp/tour${SBI}.png; $S log 20 "\[Error\]|xception|LuaE|\[sfl\]" | grep -v -i discord

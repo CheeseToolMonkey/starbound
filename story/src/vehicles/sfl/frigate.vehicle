@@ -1,0 +1,54 @@
+{
+  "name" : "sflfrigate",
+  "script" : "frigate.lua",
+  "animation" : "frigate.animation",
+  "boundBox" : [-20, -6, 20, 6],
+  "slaveControlTimeout" : 0.5,
+  "slaveControlHeartbeat" : 0.05,
+  "receiveExtraControls" : true,
+  "canBeHit" : true,
+  "persistent" : false,
+
+  "movementSettings" : {
+    "collisionPoly" : [ [-18, -2.2], [-18, 2.2], [-13, 3.6], [15, 2.6], [18.5, 0], [15, -2.6], [-13, -3.6] ],
+    "mass" : 10,
+    "gravityEnabled" : false,
+    "airFriction" : 0,
+    "bounceFactor" : 0.4,
+    "stopOnFirstBounce" : false,
+    "ignorePlatformCollision" : true,
+    "maxMovementPerStep" : 0.8
+  },
+
+  "loungePositions" : {
+    "seat" : {
+      "part" : "seat",
+      "partAnchor" : "seatPosition",
+      "orientation" : "sit",
+      "cameraFocus" : true,
+      "exitBottomOffset" : [0, 0],
+      "statusEffects" : [ "sflpilot" ]
+    }
+  },
+
+  "maxHull" : 400,
+  "hullRegen" : 0,
+  "maxShield" : 160,
+  "shieldRegen" : 14,
+  "shieldDelay" : 3.5,
+
+  "speed" : 46,
+  "force" : 750,
+  "dashSpeed" : 120,
+  "dashTime" : 0.28,
+  "dashCooldown" : 2.6,
+
+  "gunOffset" : [9.0, 2.3],
+  "gunCooldown" : 0.16,
+  "gunPower" : 11,
+  "gunSpeed" : 130,
+
+  "missileMax" : 6,
+  "missileReload" : 2.4,
+  "missilePower" : 42
+}

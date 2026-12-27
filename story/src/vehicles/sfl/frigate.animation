@@ -1,0 +1,64 @@
+{
+  "animatedParts" : {
+    "stateTypes" : {
+      "body" : { "default" : "idle", "states" : { "idle" : {}, "gone" : {} } },
+      "engine" : { "default" : "off", "states" : { "off" : {}, "on" : { "frames" : 3, "cycle" : 0.15, "mode" : "loop" } } },
+      "shield" : { "default" : "off", "states" : {
+          "off" : {},
+          "hit" : { "frames" : 4, "cycle" : 0.28, "mode" : "transition", "transition" : "off" },
+          "hold" : { "frames" : 2, "cycle" : 0.3, "mode" : "loop" } } }
+    },
+    "parts" : {
+      "seat" : { "properties" : { "zLevel" : -1, "transformationGroups" : [ "tilt" ], "seatPosition" : [6, -0.6] } },
+      "engine" : {
+        "properties" : { "zLevel" : 1, "offset" : [-21.6, 0], "transformationGroups" : [ "flame", "tilt" ], "fullbright" : true },
+        "partStates" : { "engine" : { "on" : { "properties" : { "image" : "engine.png:<frame>" } } } }
+      },
+      "hull" : {
+        "properties" : { "zLevel" : 2, "transformationGroups" : [ "tilt" ], "fullbright" : true },
+        "partStates" : { "body" : { "idle" : { "properties" : { "image" : "frigate.png<hurt>" } } } }
+      },
+      "hulllit" : {
+        "properties" : { "zLevel" : 3, "transformationGroups" : [ "tilt" ], "fullbright" : true },
+        "partStates" : { "body" : { "idle" : { "properties" : { "image" : "frigatelit.png" } } } }
+      },
+      "gun" : {
+        "properties" : { "zLevel" : 4, "offset" : [9.0, 2.3], "transformationGroups" : [ "gun", "tilt" ], "rotationCenter" : [0, 0], "fullbright" : true },
+        "partStates" : { "body" : { "idle" : { "properties" : { "image" : "gun.png" } } } }
+      },
+      "shield" : {
+        "properties" : { "zLevel" : 6, "transformationGroups" : [ "tilt" ], "fullbright" : true },
+        "partStates" : { "shield" : {
+          "hit" : { "properties" : { "image" : "shield.png:<frame>" } },
+          "hold" : { "properties" : { "image" : "shield.png:<frame>" } } } }
+      }
+    }
+  },
+  "globalTagDefaults" : { "hurt" : "" },
+  "transformationGroups" : {
+    "tilt" : { "interpolated" : true },
+    "gun" : { "interpolated" : true },
+    "flame" : { "interpolated" : true }
+  },
+  "particleEmitters" : {
+    "smoke" : { "active" : false, "emissionRate" : 14, "transformationGroups" : [ "tilt" ], "offsetRegion" : [-12, -2, 8, 2], "particles" : [ { "particle" : "burningvehiclesmokefront" } ] },
+    "fire" : { "active" : false, "emissionRate" : 10, "transformationGroups" : [ "tilt" ], "offsetRegion" : [-12, -2, 8, 2], "particles" : [ { "particle" : "burningvehicleflamesfront" } ] },
+    "trail" : { "active" : false, "emissionRate" : 40, "transformationGroups" : [ "tilt" ], "offsetRegion" : [-21, -2, -19, 2], "particles" : [ { "particle" : "boosterblue" } ] }
+  },
+  "lights" : {
+    "engine" : { "active" : false, "position" : [-20, 0], "transformationGroups" : [ "tilt" ], "color" : [60, 130, 170] },
+    "bow" : { "active" : true, "position" : [14, 0], "transformationGroups" : [ "tilt" ], "color" : [120, 130, 140] }
+  },
+  "sounds" : {
+    "gun" : [ "/sfx/gun/plasma_ar1.ogg", "/sfx/gun/plasma_ar2.ogg", "/sfx/gun/plasma_ar3.ogg" ],
+    "missile" : [ "/sfx/gun/omnicannon_shot1.ogg", "/sfx/gun/omnicannon_shot2.ogg" ],
+    "dash" : [ "/sfx/tech/mech_jetpack_thrust1.ogg", "/sfx/tech/mech_jetpack_thrust2.ogg" ],
+    "shieldhit" : [ "/sfx/melee/shield_block_ice.ogg" ],
+    "shieldbreak" : [ "/sfx/melee/shield_break_ice.ogg" ],
+    "alarm" : [ "/sfx/interface/mech_energy_low.ogg" ],
+    "hurt" : [ "/sfx/tech/hoverbike_crash1.ogg", "/sfx/tech/hoverbike_crash2.ogg" ],
+    "ability" : [ "/sfx/interface/ship_confirm2.ogg" ],
+    "explode" : [ "/sfx/tech/mech_explosion.ogg" ],
+    "engine" : [ "/sfx/tech/mech_jetpack_loop2.ogg" ]
+  }
+}
