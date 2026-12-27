@@ -6,37 +6,38 @@
 
 ## 分工
 
+Claude 承担约 80% 的工作。Codex 负责美术、绘画表现和剧情修正。
+
 | Codex | Claude |
 | --- | --- |
-| 战舰重绘与机械细节 | 游戏逻辑与任务系统 |
-| Boss 美术与动画 | Boss AI 与技能机制 |
-| 武器、爆炸、粒子特效 | 伤害计算与数值平衡 |
-| 建筑重构与装饰布局 | 地图生成与通行性检查 |
-| 场景光影与 UI 美化 | 构建、安装与游戏测试 |
+| 剧情重构：主线、人物、对话文字 | 把剧情做成任务、步骤和玩法 |
+| 战舰、Boss、武器和特效的绘画与动画 | Boss AI、技能、伤害和数值平衡 |
+| 建筑和场景的设计图、装饰素材 | 建筑、地图和装饰的搭建，通行性检查 |
+| 光影、插画和界面的美术 | 界面功能、代码、构建、安装和游戏测试 |
 
 ## 文件归属
 
-路径省略了 `story/`。
+路径省略了 `story/`，写明 `docs/` 的除外。
 
 | 工作 | Codex 改 | Claude 改 |
 | --- | --- | --- |
-| 战舰 | `build/yard.py`、`fleet.py`、`art.py` | `src/monsters/sfl/ship.lua`、`src/vehicles/sfl/frigate.lua`、`build/nav.py`、`battles.py` |
+| 剧情 | `docs/story/` 里的剧本和对话 | `build/story.py`、`dialogs.py`、`jobs.py`、`c02.py` 到 `c12.py`、`src/quests`、`src/stagehands` |
+| 战舰 | `build/yard.py`、`fleet.py`、`art.py` | `src/monsters/sfl/ship.lua`、`src/vehicles`、`build/nav.py`、`battles.py` |
 | Boss 和机械 | `build/bosses.py`、`machines.py`、`pix.py` 的绘制部分 | `src/monsters/sfl/*.lua` |
-| 武器和特效 | `build/fx.py`、`arms_art.py` 的绘制部分 | `src/projectiles/sfl/*.lua`、`src/scripts/sfl/arms.*` |
-| 建筑和装饰 | `build/town.py`、`arch.py`、`rooms.py`、`rooms2.py`、`decor.py`、`own.py`、`props.py`、`landmarks.py`、`sig_ark.py`、`sig_war.py`、`dress.py` | `build/maplib.py`、`hub.py`、`chap.py`、`anchors.py`、`walk*.py` |
-| 界面和插画 | `src/interface/sfl/*.config`、`build/illus.py`、`portalmap.py` | `src/interface/sfl/*.lua`、`build/vision.py` |
-| 任务和剧情 | | `build/story.py`、`dialogs.py`、`jobs.py`、`src/quests`、`src/stagehands` |
+| 武器和特效 | `build/fx.py`、`arms_art.py` 的绘制部分 | `src/projectiles`、`src/scripts/sfl/arms.*` |
+| 建筑和装饰 | `docs/art/` 里的设计图，`build/decor.py`、`props.py`、`landmarks.py`、`sig_ark.py`、`sig_war.py` | `build/town.py`、`ms.py`、`k17.py`、`chapter1.py`、`arch.py`、`rooms.py`、`rooms2.py`、`own.py`、`dress.py`、`maplib.py`、`hub.py`、`chap.py`、`walk*.py` |
+| 插画和界面 | `build/illus.py`、`portalmap.py`、界面图片 | `src/interface`、`build/vision.py` |
 | 构建和测试 | | `build/build.py`、`check.py`、`pack.py`、`tools/` |
 
-表里没有的文件由 Claude 负责，要改先在合并请求里说明。
+表里没有的文件由 Claude 负责。`bosses.py`、`arms_art.py`、`gen_ships.py`、`big.py` 里既有绘画也有数值：图片、部件、帧和灯光归 Codex，`power`、`speed`、`damagePoly`、`timeToLive` 和血量归 Claude。
 
-### 两边都会碰的文件
+## 剧情重构怎么交接
 
-| 文件 | Codex | Claude |
-| --- | --- | --- |
-| `build/ms.py`、`k17.py`、`chapter1.py` | 建筑外形、内部布局、装饰 | 出入口、任务地点、刷怪点、传送点 |
-| `build/c02.py` 到 `c12.py` | `maps()` 里的建筑和装饰 | `texts()`，以及 `maps()` 里的任务地点和触发点 |
-| `build/bosses.py`、`arms_art.py`、`gen_ships.py`、`big.py` | 图片、部件、帧、灯光 | `power`、`speed`、`damagePoly`、`timeToLive`、血量 |
+1. Codex 先在 `docs/story/` 写新的总纲，请玩家确认。现有剧情见 [outline.md](docs/outline.md)。
+2. 总纲确认后，按章写剧本，每章一个文件，例如 `docs/story/05.md`。
+3. 每章开头用一句话写清：玩家在这一章做什么别处做不到的事。
+4. 剧本写明场景、人物、对话、玩家的选择和结果。不用写代码，也不用编任务编号。
+5. Claude 把剧本做进游戏。做不出来或不好玩的地方，写在合并请求里商量。
 
 ## 不能随便改的接口
 
@@ -50,7 +51,7 @@
 ## 美术和建筑的要求
 
 - 面朝左画的怪物，配置里要写 `"reversed": true`。大型敌人不能频繁左右掉头。
-- 建筑不要只在 `house()` 上换参数。每个城区要有自己的结构和走法，优先手工设计。
+- 建筑不能只在 `house()` 上换参数。每个城区要有自己的结构和走法：Codex 出设计图，Claude 照图搭建。
 - 玩家没有任何移动科技也要走得通：身体宽 2 格、高 4 格，能跳 5 格高。
 - 不复制奥法秘境的图片和地图，只能按名字引用它的方块和物件。
 - 单个安装包不能超过 25 MB，现在是 24.3 MB。新增大图前先告诉 Claude，由它拆成两个包。
