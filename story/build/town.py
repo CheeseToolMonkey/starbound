@@ -68,33 +68,59 @@ class Town(Arch):
     def block(s,x,y,w,h): s.occ[max(0,int(y)):int(y+h),max(0,int(x)):int(x+w)]=True
     def pick(s,l): return l[int(s.rng.integers(len(l)))]
     # ---- rooms
-    def furnish(s,x0,x1,y,h,kind,gap=(0,2),full_=1.0):
-        """fill the room x0..x1-1, floor y, h free cells"""
-        rng=s.rng; ceil=y+h; import own; R=own.room(kind,s.place,K[kind],rng)
-        if R["lamp"]:
-            n=max(1,round((x1-x0)/13))
-            for i in range(n): s.hang(s.pick(R["lamp"])[0],x0+(x1-x0)*(i+.5)/n,ceil)
-        L=[list(g) for g in R["floor"]]; order=list(rng.permutation(len(L))); order=sorted(order,key=lambda i:0 if i<2 else 1) if rng.random()<.6 else order
-        x=x0+int(rng.integers(0,2)); miss=0; k=0
-        while x<x1-1 and miss<len(order)+3:
-            g=L[order[k%len(order)]]; k+=1; w=sum(dims(n)[2]-dims(n)[0] for n in g)
-            if x+w>x1 or any(dims(n)[3]-base(n)>h for n in g): miss+=1; continue
-            if rng.random()>full_: x+=int(rng.integers(2,6)); continue
-            q=x; done=False
-            for i,n in enumerate(g):
-                v=s.put(n,q,y,"left" if i==len(g)-1 and i else "right"); done|=bool(v); q+=dims(n)[2]-dims(n)[0]
-            if done: x=q+int(rng.integers(gap[0],gap[1]+1)); miss=0
-            else: x+=1
-        if R["top"]:
-            for _ in range(max(1,(x1-x0)//14)): s.hang(s.pick(R["top"])[0],rng.integers(x0+3,max(x0+4,x1-3)),ceil)
-        if R["wall"]:
-            x=x0+2; t=0
-            while x<x1-2 and t<60:
-                n=s.pick(R["wall"])[0]; t+=1; w=dims(n)[2]-dims(n)[0]; hh=dims(n)[3]-min(0,dims(n)[1])
-                if x+w>x1-1: x+=2; continue
-                for yy in range(y+3,ceil-hh+1):
-                    if s.pin(n,x+w/2,yy): x+=w+int(rng.integers(1,4)); break
-                else: x+=1
+    def furnish(s,x0,x1,y,h,kind,gap=(0,2),full_=1.0,home=None):
+        """fill the room x0..x1-1, floor y, h free cells; interiors.py decides what stands where. A long hall becomes several different bays"""
+        import interiors
+        x0,x1,y=int(x0),int(x1),int(y)
+        if x1-x0>44:
+            n=max(2,round((x1-x0)/32)); e=[x0+(x1-x0)*i//n for i in range(n+1)]
+            for a,b in zip(e,e[1:]): s.furnish(a,b,y,h,kind,gap,full_,home)
+            return
+        if not hasattr(s,"rooms"): s.rooms=interiors.Rooms(s.name)
+        rng=np.random.default_rng([x0,y,sum(map(ord,s.name+kind))]); ceil=y+h; free=[not s.occ[y:y+2,x].any() and not s.m.fg[y:y+2,x].any() for x in range(x0,x1)]+[False]; runs=[]; a=None
+        for i,v in enumerate(free):
+            if v and a is None: a=i
+            if not v and a is not None: runs.append((x0+a,x0+i)); a=None
+        got=[]
+        for k,(a,b) in enumerate(sorted(runs,key=lambda r:r[0]-r[1])):
+            if b-a<3: continue
+            r=s.rooms.plan(a,b,y,h,kind,K[kind],s.place,rng,home,.96*full_-.05*gap[0])
+            if k: r["seq"]=[g for g in r["seq"] if isinstance(g,list)][:max(1,(b-a)//8)]; r["lead"]=0
+            else: room=r
+            x=a+r["lead"]
+            for g in r["seq"]:
+                if not isinstance(g,list): x+=g; continue
+                for i,n in enumerate(g):
+                    w=dims(n)[2]-dims(n)[0]
+                    for d in range(3):
+                        if x+d+w<=b and s.put(n,x+d,y,"left" if i==len(g)-1 and i else "right"): got.append(n); x+=d+w; break
+        if not runs or max(b-a for a,b in runs)<3: return
+        r=room; W=x1-x0; roof=next((c for c in range(ceil,min(ceil+3,s.H)) if s.m.fg[c,x0+W//2]),ceil)      # some callers give a height one row short
+        if r["lamp"]:
+            n=r["lamp"][0]; k=max(1,round(W/13))
+            at=[x0+W*(i+.5)/k for i in range(k)] if r["hang"]=="even" or k>2 else [x0+W*.5] if r["hang"]=="one" and W<18 else [x0+W*.3] if r["hang"]=="side" and W<18 else [x0+W*.22,x0+W*.78] if r["hang"]=="one" else [x0+W*.3,x0+W*.55]
+            if not any([s.hang(n,q,roof) for q in at]): any(s.hang(n,q,roof) for q in range(x0+2,x1-2,2))
+        if r["top"]: s.hang(r["top"][0],rng.integers(x0+3,max(x0+4,x1-3)),roof)
+        L=[g[0] for g in r["wall"]]; step=W/max(1,len(L)); w_=[]
+        for i,n in enumerate(L):
+            hh=dims(n)[3]-min(0,dims(n)[1]); lo,hi=y+3,ceil-hh; q=dict(row=x0+step*(i+.5),over=x0+W*(.3+.5*i/max(1,len(L))),high=x0+step*(i+.5),pair=x0+W*(.2 if i%2 else .8)+(i//2)*4*(1 if i%2 else -1))[r["deco"]]
+            ys=range(hi,lo-1,-1) if r["deco"]=="high" else sorted(range(lo,hi+1),key=lambda v:abs(v-(lo+hi)//2-(i%2 if r["deco"]=="over" else 0)))
+            if any(s.pin(n,q+d,yy) for d in(0,-2,2,-4,4) if x0+1<q+d<x1-1 for yy in ys): w_.append(n)
+        s.rooms.keep(r,got); r["walls"]=w_
+    def panels(s,x0,x1,f,fh,S):
+        """the back wall of one room: seven ways to line it, never the one next door, above or below"""
+        m=s.m; w=x1-x0; top=f+fh-2; rng=np.random.default_rng([x0,f,77])
+        if w<8: return
+        L=s.__dict__.setdefault("lined",[]); near=[v for a,b,y,v in L if a<x1+30 and b>x0-30 and abs(y-f)<=fh*1.6]; n=[near.count(v)+.5*rng.random() for v in range(7)]; v=n.index(min(n)); L.append((x0,x1,f,v))
+        r=lambda x,y,w_,h_,k: m.rect(x,y,min(w_,x1-x),h_,S[k],"bg") if x<x1 else None
+        r(x0,f,w,fh-2,"back")
+        if v==0: r(x0,f,w,2,"skirt"); r(x0,f+2,w,1,"edge"); [r(q,f,1,fh-2,"post") for q in range(x0+w%10//2,x1,10)]
+        elif v==1: r(x0,f,w,4,"skirt"); r(x0,f+4,w,1,"edge")
+        elif v==2: r(x0,f,w,1,"edge"); [r(q,f,1,fh-2,"post") for c in range(x0+3,x1-2,12) for q in(c,c+2)]; r(x0,top-1,w,1,"skirt")
+        elif v==3: r(x0,f,w,1,"skirt"); r(x0,top-2,w,1,"edge"); r(x0,top-1,w,1,"skirt")
+        elif v==4: a=max(2,w//5); r(x0,f,a,fh-2,"skirt"); r(x1-a,f,a,fh-2,"skirt"); r(x0+a,f,1,fh-2,"edge"); r(x1-a-1,f,1,fh-2,"edge")
+        elif v==5: [r(q,f,2,fh-2,"skirt") for q in range(x0+1,x1-1,5)]; r(x0,f,w,1,"edge")
+        else: r(x0,f,w,3,"skirt"); [r(q,f,1,3,"edge") for q in range(x0,x1,4)]; r(x0,f+3,w,1,"edge"); [r(q,f+4,1,fh-6,"post") for q in(x0,x1-1)]
     def house(s,x,y,w,kinds,fh=10,st=None,roof="flat",sign=None,side=None,doors=(1,1),stairs=True,up=False,win="glass"):
         """kinds: one entry per storey from below, 'a|b' puts two rooms next to each other. Returns the height of the roof floor."""
         S=dict(s.s,**(st or {})); m=s.m; n=len(kinds); rng=s.rng; hh=n*fh; side=side if side is not None else int(rng.integers(2)); zw=fh+1
@@ -120,6 +146,7 @@ class Town(Arch):
                 p,q0,q1=p.strip(),e[i],e[i+1]
                 if not p: continue
                 if i: m.rect(q0-1,f+6,2,fh-8,S["shell"]); m.rect(q0-1,f,2,fh-2,S["shell"],"bg"); q0+=1; s.block(q0-2,f,2,2)
+                s.panels(q0,q1-(1 if i<len(parts)-1 else 0),f,fh,S)
                 if K[p]["win"] and win and q1-q0>9:
                     nm=TRAIT.get(s.place,("","","square"))[2]; nm=["square","arch","slit","round","diamond","lancet","tall"][int(rng.integers(7))] if nm=="mixed" else nm; pw,ph,pat=PANE[nm]
                     for c in range(q0+pw//2+2,q1-pw//2-2,max(9,pw+5)):
@@ -130,7 +157,7 @@ class Town(Arch):
                                     if ch=="#":
                                         X_,Y_=c-pw//2+i_,o+H_-1-j; m.rect(X_-1,Y_,3,1,S["frame"],"bg"); m.rect(X_,Y_-1,1,3,S["frame"],"bg")
                             for j,row in enumerate(g): [m.rect(c-pw//2+i_,o+H_-1-j,1,1,S["win"],"bg") for i_,ch in enumerate(row) if ch=="#"]
-                s.furnish(q0,q1-(1 if i<len(parts)-1 else 0),f,fh-2,p)
+                s.furnish(q0,q1-(1 if i<len(parts)-1 else 0),f,fh-2,p,home=(x,y))
         t=y+hh; s.houses.append((x,y,w,hh)); s.roof(x,t,w,roof,S,up,zx,zw)
         if sign: s.sign(x+w//2,y,sign)
         return t
