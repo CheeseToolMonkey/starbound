@@ -26,7 +26,7 @@ art(False)
 # 裁定者：和赤冕、灰冕同一套部件，只换外观
 for root in ROOTS:
     for f in glob.glob(root+"/arbiter_*.png"): shutil.copy(f,OUT+"/monsters/sfl/"+os.path.basename(f))
-dump({"sflflat":["linear","clamp",[0,1],[100,1]]},OUT,"/leveling/sfl.functions")
+dump({"sflflat":["linear","clamp",[0,1],[100,1]],"sflnight":["linear","clamp",[0,0],[0.55,0],[0.63,1],[0.89,1],[0.97,0],[1,0]]},OUT,"/leveling/sfl.functions")
 IW,DW=[],[]
 def world(name,size,height,sk,music,center,gravity=80,space=False,**k):
     inst=k.pop("inst",{})

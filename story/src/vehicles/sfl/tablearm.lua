@@ -6,6 +6,9 @@ function init()
   message.setHandler("sfl_path", function(_, _, points, speed) self.route, self.speed = points, speed or 8 end)
   message.setHandler("sfl_load", function(_, _, name)
     animator.setAnimationState("load", name)
+    -- 厅灯灭着的时候，靠餐臂自己的灯看清它停在哪里、水落在谁面前。
+    animator.setLightActive("lamp", name ~= "off")
+    animator.setLightActive("water", name == "pour")
     if name == "pour" then animator.playSound("pour") end
   end)
   message.setHandler("sfl_remove", function() vehicle.destroy() end)

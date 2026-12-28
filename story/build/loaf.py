@@ -34,6 +34,20 @@ def _(p,u):
     if u: p.box(0,0,24,7,"iron",c=1,bevel=2); [p.poly([(x,6),(x+4,6),(x+2,11)],"steel",bevel=1) for x in(1,10,19)]; return
     [p.box(x,0,4,76,"iron",bevel=1.5) for x in(1,10,19)]; [p.poly([(x,74),(x+4,74),(x+2,80)],"steel",bevel=1) for x in(1,10,19)]
     [p.box(0,y,24,5,"steel",bevel=1.5) for y in(4,20,36,52,66)]; p.rivets([(x,y+2) for x in(3,12,21) for y in(4,20,36,52,66)],"gold"); p.box(4,34,16,10,"brass",c=2,bevel=2)
+@prop("sflloafshaft",8,2,("background",))
+def _(p,u):
+    """国王手里的钥匙、门闩和吊篮，接的是同一根杆"""
+    [p.box(x,1,4,14,"iron",c=1,bevel=1.5) for x in(4,56)]; p.box(0,5,64,6,"steel" if not u else "brass",bevel=2.5)
+    for x in range(11,55,9): q=[(x+(4 if u else 0),5),(x+3+(4 if u else 0),5),(x+3+(0 if u else 4),11),(x+(0 if u else 4),11)]; p.poly(q,"gold" if u else "iron",bevel=1)
+    if u: p.glow([(12,8),(52,8)],"gold",w=2)
+@prop("sflloaflatch",5,4,("background",))
+def _(p,u):
+    p.box(1,2,38,28,"iron",c=3,bevel=3); p.box(5,8,30,15,"black",c=1,bevel=1); x=5 if u else 15; p.box(x,11,20,9,"brass",c=1,bevel=2); p.box(31,9,5,13,"steel",bevel=1.5); p.glow([(x+5,15),(x+14,15)],"gold" if u else "red",w=2)
+@prop("sflloafkey",4,6,("background",))
+def _(p,u):
+    """一扇亮着的小窗，窗纸上映着钥匙。钥匙转了，就是有人要开门"""
+    p.box(1,1,30,46,"wood",c=2,bevel=2.5); p.box(5,5,22,38,"ivory",bevel=1); p.glow([(8,9),(24,9)],"gold",w=2); c=(16,24); a=math.pi/2 if u else 0
+    p.poly(rot([(15,18),(18,18),(18,38),(15,38)],a,c),"night",bevel=0); [p.poly(rot([(18,y),(22,y),(22,y+3),(18,y+3)],a,c),"night",bevel=0) for y in(30,35)]; q=rot([(16.5,14)],a,c)[0]; p.ball(q[0],q[1],5.5,"night")
 @prop("sflloafbell",5,7)
 def _(p,u):
     [p.box(x,4,4,52,"wood",bevel=1.5) for x in(1,35)]; p.box(0,2,40,6,"wood",c=1,bevel=2); p.limb([(20,8),(20,13)],[1.5,1.5],"iron"); p.poly([(15,12),(25,12),(29,28),(33,37),(7,37),(11,28)],"gold",bevel=3.5,grad=1); p.line([(11,30),(29,30)],"brass",2); p.ball(20,39,3,"iron"); p.limb([(20,40),(26,54)],[.8,.8],"bone",n=5)
@@ -135,6 +149,7 @@ def town_map():
     for i,y in enumerate(range(G+3,RP,4)): m.rect(TX,y,8,1,wp)
     m.rect(TX,RP-1,8,1,wp)
     s.thing("sflloafgate",WX0+11,G,"loaf_gate",gate=True,open=True)
+    for n_,x,y,u in(("shaft",WX0+3,G+7,"shaft1"),("shaft",WX0+14,G+7,"shaft2"),("key",WX0+1,G+1,"key"),("latch",WX0+5,G+2,"latch")): s.m.obj(x,y,"sflloaf"+n_,"right",uniqueId="loaf_"+u,sfl={"uid":"loaf_"+u,"interactive":False})      # 钥匙影、传动杆、门闩：站在桥上就看得见
     s.thing("sflloafbell",WX0+5,RP,"loaf_bell",reuse=True,dialog="loaf_bell"); s.thing("sflloafreel",WX1-8,RP,"loaf_reel",need=["lo_crown","lo_ladder"],needTexts={"lo_crown":[["none","（一个线轮，嵌在钟的背面。紫色的线从缝里穿出去，看不见另一头拴着什么。）"]],"lo_ladder":[["none","（线轮在钟背后转。墙缝太窄，你的手伸不进去。要是有个小个子从外墙的梯子上来就好了。）"]]},usedText=[["none","（线轮还在倒转，等它停下。）"]],event="cut")
     s.thing("sflloafwinch",TX+11,G,"loaf_winch",reuse=True,track="lo_basket",dialog="loaf_winch")
     # ---- 广场：背后是不同人家的山墙，前面是集市
@@ -206,10 +221,11 @@ def texts():
       [st("在 ^orange;面包店^reset; 门口搭把手","lo_met","loaf_baker",via=["ms_launch"]),st("在街上看一看，然后敲响 ^orange;城头的钟^reset;，直达第三夜","lo_first","loaf_bell",via=["ms_launch"]),st("守住桥头，看清楚 ^orange;城门是怎么开的^reset;","lo_fell","loaf_gate",via=["ms_launch"]),
        st("改一件街上的东西，让送饭的人不走城门也能进城，再敲一次 ^orange;钟^reset;","lo_won","loaf_bell",uids=[["lo_work","loaf_ladder"]],via=["ms_launch"]),st("把 ^orange;无名王^reset; 从王冠手里救出来","lo_beat","loaf_king",via=["ms_launch"]),st("和 ^orange;无名王^reset; 说话，替他拧最后一次钥匙","lo_end","loaf_king",via=["ms_launch"])],1000)]
     unsub=act_(unflag=["lo_sub"])
-    talk("loaf_baker","baker",[{"flags":["lo_four","lo_girl"],"node":"four"},{"flags":["lo_four"],"node":"fourdead"},{"flags":["lo_boss","lo_girl"],"node":"wgirl"},{"flags":["lo_boss"],"node":"wdead"},{"flags":["lo_night"],"node":"night"},{"flags":["lo_sub"],"node":"sub"},{"flags":["lo_hi"],"node":"day"},{"flags":["lo_loop"],"node":"again"},{"node":"first"}],
+    talk("loaf_baker","baker",[{"flags":["lo_four","lo_girl"],"node":"four"},{"flags":["lo_four"],"node":"fourdead"},{"flags":["lo_boss","lo_girl"],"node":"wgirl"},{"flags":["lo_boss"],"node":"wdead"},{"flags":["lo_night"],"node":"night"},{"flags":["lo_sub"],"node":"sub"},{"flags":["lo_hi"],"node":"day"},{"flags":["lo_loop","lo_rl"],"node":"againrl"},{"flags":["lo_loop"],"node":"again"},{"node":"first"}],
       first=n(["早啊。搭把手？明晚宫里来借凳子，今天先拿它晾面包。","（你们把长凳抬到店门口。面包还烫手。）","头一炉归街坊。最后一炉不卖，天黑叫小徒弟送去桥头。那几个守了一夜，也得吃饭吧？"],o("每晚都是他去？","each"),o("闻着真香。",set=["lo_met","lo_hi"])),
       each=n("他腿快。我女儿也在桥头站岗，她换上盔甲以前，刚替我揉完最后一盆面。",o("能不能别让孩子出城？","swap",set=["lo_met","lo_hi"]),o("闻着真香。",set=["lo_met","lo_hi"])),
       again=n(["早啊。搭把手？明晚宫里来借凳子。","（一模一样的话。一模一样的烫手。昨天夜里他在广场上喊到嗓子哑。）"],o("能不能别让孩子出城？","swap",set=["lo_hi"]),o("（把凳子抬到门口）",set=["lo_hi"])),
+      againrl=n(["早啊。怪了，凳子不见了。我明明记得昨天还在门口。","（凳板还钉在外墙的梯子上。他抬头看了看，没有认出来。）"],o("能不能别让孩子出城？","swap",set=["lo_hi"]),o("（空着手帮他把面包端出来）",set=["lo_hi"])),
       day=n("最后一炉还要一会儿。凳子你要用就搬，记得还，宫里明晚来借。",o("能不能别让孩子出城？","swap"),o("回头见。")),
       swap=n("行啊。我去。桥头那几个守了一夜，也得吃饭吧？",o("那就你去。",set=["lo_sub"]),o("……还是让他去吧。",send=unsub)),
       sub=n("今晚我送。小徒弟看炉子。他高兴坏了，说可以偷吃边角。",o("还是让小徒弟去吧。",send=unsub),o("路上小心。")),
@@ -218,22 +234,28 @@ def texts():
       wdead=n(["桥头送回来一副盔甲。里面是空的。","尺寸是我给她量的。……她明早要是再推一次店门，我什么都不要了。"]),
       four=n(["第四天的面，得自己起种。以前每天早上，种都在盆里，我从来没想过它是哪儿来的。","（店里有人喊：爸，水多了。）"]),
       fourdead=n(["她揉的最后一盆面，我没舍得烤。今天早上它发过头了，塌了。","以前它从来不塌。……第四天，是吧。"]))
-    talk("loaf_boy","bakerboy",[{"flags":["lo_four"],"node":"four"},{"flags":["lo_boss"],"node":"won"},{"flags":["lo_sub"],"node":"sub"},{"flags":["lo_loop"],"node":"again"},{"node":"a"}],
+    talk("loaf_boy","bakerboy",[{"flags":["lo_four","lo_jar","lo_girl"],"node":"wait"},{"flags":["lo_four","lo_jar"],"node":"bye"},{"flags":["lo_four"],"no":["lo_girl"],"node":"stay"},{"flags":["lo_four"],"node":"four"},{"flags":["lo_boss","lo_sub"],"node":"wonsub"},{"flags":["lo_boss"],"node":"won"},{"flags":["lo_sub"],"node":"sub"},{"flags":["lo_loop"],"node":"again"},{"node":"a"}],
       a=n("我能一口气跑到桥头再跑回来！外墙那架检修梯要是没断，我还能从钟楼翻进来，都不用等开门。",o("断了多久了？","b"),o("跑慢点。")),
       b=n("榫头叔说下个月修。……下个月是什么时候？"),
       again=n("您怎么老看我？我脸上有面粉？",o("昨晚你跑得很快。","c"),o("有一点。")),
       c=n("昨晚？昨晚我睡觉呀。今天才是第一天。"),sub=n("今晚师父自己送！我看炉子！边角都归我！"),
-      won=n("我给陛下留了一个。他咬了一口，说烫。他说他不知道它是烫的。"),
-      four=n(["我带了一罐面种。师父说，只要每天喂它，它就每天都在。","您那条大船上，有炉子吧？"],o("有。食堂的炉子空着一半。","d"),o("可以现砌一个。","d")),d=n("那我去！我先跟师父说。……我先想想怎么跟师父说。"))
+      wonsub=n("我守着炉子，一直数到最后一盘。师父回来的时候，手上的面粉都蹭光了。"),
+      won=n("陛下咬第一口的时候缩了一下。我还以为他嫌烫。他说，他头一回知道，面包出炉是烫的。"),
+      stay=n("师父今天把盐放了两回。我得留下帮他看着点。",o("这罐给我？","s1"),o("那你呢？","s3")),
+      s1=n("嗯。醒透了，往罐壁上画道线。明早比这儿高，就分一半出来。",o("分给谁？","s2")),s2=n("隔壁。船上总有隔壁吧。",o("（接过罐子）",set=["lo_jar"])),
+      s3=n("我留下来帮师父开店。面种你带走，喂它的时候，记得留一小块。",o("我会留一小块。",set=["lo_jar"])),bye=n("罐盖别拧死。"),wait=n("等我收了围裙。"),
+      four=n("船上的炉子有多大？",o("你要烤多少？","d")),d=n("先烤一个。等它凉了再掰开。我还没尝过凉的。",o("那就先烤一个。",set=["lo_jar"])))
     talk("loaf_girl","bakergirl",[{"flags":["lo_four"],"node":"four"},{"flags":["lo_boss"],"node":"won"},{"flags":["lo_night"],"node":"night"},{"flags":["lo_wounded"],"node":"ok"},{"flags":["lo_basket"],"node":"ask"},{"node":"a"}],
-      a=n("昨晚影子伤了我们一个人。担架抬不进城，门洞那道弯太窄，得等大门全开。大门只有陛下能开。",o("那个吊篮呢？","b"),o("你也是面包师？","c")),
+      a=n("昨晚影子伤了我们一个人。",o("怎么不趁开饭换班？","a2"),o("那个吊篮呢？","b"),o("你也是面包师？","c")),
+      a2=n(["（她抬起担架前杠，朝门洞的折角偏了偏头。）","他躺着过不了那道弯，得等大门全开。大门只有陛下能开。你能叫里面的人把旧粮篮放下来吗？"],o("吊篮归谁管？","b"),o("我去问问。")),
       b=n("运粮的，早就不用了。链子还在，可是城里那头绞盘接的是门闩。要有人改接过来，它倒是能装下一副担架。"),
       c=n("看见我手上的面了？今天早上揉的。我爸以为我不知道，他每晚让徒弟多带一个，是给我的。"),
-      ask=n("我听见绞盘响了。先把担架送进去，行吗？这一趟要是给了我们，送饭的人就得另找路了。",o("今晚留给你们，先运伤员。","ok",set=["lo_wounded"]),o("今晚要用它接送饭的人。","no")),
-      no=n("行。孩子先走。我们……再守一晚。"),
+      ask=n("我听见绞盘响了。先把担架送进去，行吗？桥头只够等第一趟，等篮子再下来，伤员就过不来了。",o("送饭的怎么回去？","ask2"),o("今晚留给你们，先运伤员。","ok",set=["lo_wounded","lo_vow"]),o("今晚要用它接送饭的人。","no")),
+      ask2=n("你问到点子上了。等到夜里影子攀上桥墩，我们抬着人，只够等第一趟。你能给他另找一条路，我就敢让伤员上来。",o("今晚留给你们，先运伤员。","ok",set=["lo_wounded","lo_vow"]),o("今晚要用它接送饭的人。","no")),
+      no=n("好。听见铃，我让他们把担架放下。你去告诉送饭的，别在下面等我们。"),
       ok=n("那我们一收到面包就把担架抬上去。替我跟我爸说，面我醒上了，别放盐，我放过了。",o("还是先接送饭的人。","no",send=act_(unflag=["lo_wounded"])),o("我会转告。")),
       night=n("先看田里！面包等下再吃！"),won=n("陛下，第四天还征不征兵？……他说他不知道。那我先回去把面揉完。"),
-      four=n("盔甲挂起来了，压面板正好。"))
+      four=n("我守第一炉。他想去你那条船，就赶紧去。再晚我可要改主意了。"))
     talk("loaf_smith","smith",[{"flags":["lo_four"],"node":"four"},{"flags":["lo_boss","lo_rivet"],"no":["lo_end"],"node":"late2"},{"flags":["lo_boss"],"no":["lo_end"],"node":"late"},{"flags":["lo_night"],"node":"night"},{"flags":["lo_rivet"],"node":"know"},{"flags":["lo_loop"],"node":"rivet"},{"node":"a"}],
       a=n(["凳子，绞盘，梯子，什么坏了都来找我。……下个月修。","夹具全借给宫里搭戏台了，只剩这一副，一次夹得住一处。您想改哪儿，自己动手。"],o("外墙的梯子怎么断的？","b"),o("城门边那个绞盘？","c"),o("后墙上刻的是什么？","d")),
       b=n("差了两档，一人来高。要是有块结实的长木板钉上去，瘦一点的人就能从钟楼翻进来。"),
@@ -309,15 +331,16 @@ def scene(s):
     on("hello",{"no":["lo_met","lo_loop"]},D(1.5,**rad(["none","面包刚刚出炉。整条街都是香味。"],["baker","早啊！那边那位！搭把手？"])))
     # 第一天的送饭：关门、断梯，都让玩家先看一遍
     dd=lambda t,**a:D(t,when={"no":["lo_night","lo_loop"]},**a); past=[[345,F_],[341,G+6],[318,G+6],[314,F_]]
-    on("d_run",{"flags":["lo_met"],"no":["lo_loop","lo_night","lo_rung"]},dd(1,objective="看看面包送到哪儿"),dd(1,path=["loaf_boy",[*past,[172,F_]],14]),dd(1,**rad(["bakerboy","头一趟！我去去就回！"])),dd(18.5,**rad(["bakergirl","还烫。谢了。……换岗了，关门！"])),dd(19.5,send=["loaf_gate","sfl_open",False]),
+    on("d_run",{"flags":["lo_met"],"no":["lo_loop","lo_night","lo_rung"]},dd(1,objective="看看面包送到哪儿"),dd(1,path=["loaf_boy",[*past,[172,F_]],14]),dd(1,**rad(["baker","靠边那只别塞底下。底下的要压扁。"],["bakerboy","知道，顶上那只给守桥的。师父，你每次都多烤一个。"],["baker","她戴着铁手套，单手解不开绳。你把纸角给她留着。"])),dd(18.5,**rad(["bakergirl","还烫。谢了。……换岗了，关门！"])),dd(19.5,send=["loaf_gate","sfl_open",False]),
       dd(21,path=["loaf_boy",[[233,F_],[233,G+7],[233,F_],[233,G+8],[233,F_]],7]),dd(27,**rad(["bakerboy","就差两档！……算了，等他们换完岗。"])),dd(33,send=["loaf_gate","sfl_open",True]),dd(34,path=["loaf_boy",[*past[::-1],[408,F_]],14]),dd(34,objective="在街上看一看，准备好了就去敲钟"))
+    ROD=["loaf_shaft1","loaf_shaft2"]; KEY=["loaf_key",*ROD]; turn=lambda t,on=True,**a:D(t,send=[KEY,"sfl_use" if on else "sfl_reset"],**a); bolt=lambda t,on=True,**a:D(t,send=["loaf_latch","sfl_use" if on else "sfl_reset"],**a); still=[turn(.9,False),bolt(.9,False)]
     # 拉绞盘
-    on("test",{"flags":["lo_never"]},{"when":{"no":["lo_basket"]},**rad(["smith","听见没有？动的是门闩。"])},{"when":{"no":["lo_basket"]},"send":["loaf_gate","sfl_open",False]},D(3,when={"no":["lo_basket","lo_night"]},send=["loaf_gate","sfl_open",True]),
+    on("test",{"flags":["lo_never"]},D(0,send=[ROD,"sfl_use"]),bolt(.4,when={"no":["lo_basket"]}),bolt(3.2,False),D(3.2,send=[ROD,"sfl_reset"]),{"when":{"no":["lo_basket"]},**rad(["smith","听见没有？动的是门闩。"])},{"when":{"no":["lo_basket"]},"send":["loaf_gate","sfl_open",False]},D(3,when={"no":["lo_basket","lo_night"]},send=["loaf_gate","sfl_open",True]),
       {"when":{"flags":["lo_basket"]},**load("flour")},{"when":{"flags":["lo_basket"]},**up()},{"when":{"flags":["lo_basket"]},**rad(["smith","面粉袋上去了！门闩没动。你看桥头！"])},D(12,when={"flags":["lo_basket"],"no":["lo_night"]},**down()),D(20,when={"no":["lo_night"]},**load("empty")))
     # 敲钟
     on("n_in",{"flags":["lo_rung"],"no":["lo_night"]},{"flag":"lo_night"},{"flag":"lo_first"},{"unflag":["lo_rung"]},{"cinematic":"/cinematics/sfl/loaf_night.cinematic"},D(.8,sky=.78),D(.8,clear=["crowd"]),D(.8,place=night),D(.8,**load("empty")),D(.8,**{"carry":["basket",[low],60]}),D(.8,send=["loaf_gate","sfl_open",False]),
       {"when":{"no":["lo_sub"]},"delay":.9,"place":[["loaf_boy",[218,F_],-1]]},{"when":{"flags":["lo_sub"]},"delay":.9,"place":[["loaf_baker",[218,F_],-1]]},
-      D(4.2,checkpoint=[250,RP+1]),D(4.2,when={"no":["lo_skip"]},objective="守住桥头"),D(4.2,when={"no":["lo_skip"]},**rad(["smith","影子上来了！从窗口下去，外墙有踏板！守住桥头！"])))
+      *still,D(4.2,checkpoint=[250,RP+1]),D(4.2,when={"no":["lo_skip"]},objective="守住桥头"),D(4.2,when={"no":["lo_skip"]},**rad(["smith","影子上来了！从窗口下去，外墙有踏板！守住桥头！"])))
     G_=lambda g,x,c,d=0,**e:{**SHADE,"delay":d,"group":g,"at":[x,G+4],"count":c,"step":[5,0],"params":{"scriptConfig":{"advance":196}},"keep":True,**e}
     on("n_skip",{"after":["n_in",6],"flags":["lo_skip"]},{"send":["sfl_scene","sfl_event","n_turn"]})
     on("n_w1",{"after":["n_in",7],"no":["lo_skip"]},G_("shade",112,4),{"objective":"守住桥头：第一批影子"})
@@ -325,18 +348,25 @@ def scene(s):
     # 午夜。谁在桥上，路通不通，由白天的改建决定
     on("n_turn",{"dead":"shade","after":["n_w2",10]},{"flag":"lo_turn"},{"objective":"……"},{"shake":[2,.6]},rad(["none","（钟敲第十二下。田野尽头，黑暗整个站了起来。）"]),
       D(5.5,when={"no":["lo_sub","lo_ladder"]},**rad(["bakerboy","师父！我够不着梯子！"],["baker","踩凳子！……凳子呢？"])),D(5.5,when={"flags":["lo_sub"],"no":["lo_ladder"]},**rad(["baker","梯子断了一截！我够不着！"],["bakerboy","师父你踩凳子！……凳子让宫里借走了！"])))
-    on("n_open",{"after":["n_turn",11],"no":["lo_ladder","lo_basket"]},rad(["king","把弩放低。我要开门。"]),D(3.5,send=["loaf_gate","sfl_open",True]),D(3.5,shake=[1.5,1]),D(4,**{**SHADE,"group":"horde","at":[190,G+4],"count":7,"step":[5,0],"params":{"scriptConfig":{"advance":330}}}),D(5.5,**rad(["wrench","是他。……原来是他。"])),D(11,flag="lo_back"))
-    on("n_axe",{"after":["n_turn",11],"flags":["lo_basket","lo_wounded"],"no":["lo_ladder"]},{"flag":"lo_carried"},load("guard"),up(),rider("loaf_girl",True),{"when":{"no":["lo_sub"]},**rad(["bakergirl","担架先走！上去了！"],["king","孩子还在桥上。……钥匙拧不动门闩了？拿斧子来。"])},{"when":{"flags":["lo_sub"]},**rad(["bakergirl","担架先走！上去了！……爸？怎么是你？"],["king","面包师还在桥上。……钥匙拧不动门闩了？拿斧子来。"])},D(11,send=["loaf_gate","sfl_open",True]),D(11,shake=[2,1.4]),D(11.5,**{**SHADE,"group":"horde","at":[190,G+4],"count":7,"step":[5,0],"params":{"scriptConfig":{"advance":330}}}),D(17,flag="lo_back"))
+    on("n_open",{"after":["n_turn",11],"no":["lo_ladder","lo_basket"]},rad(["none","（门外有人拍门。墙上那把钥匙的影子转了半圈，杆子跟着动了。）"],["king","把弩放低。我要开门。"]),turn(.4),bolt(1.8),D(3.5,send=["loaf_gate","sfl_open",True]),D(3.5,shake=[1.5,1]),D(4,**{**SHADE,"group":"horde","at":[190,G+4],"count":7,"step":[5,0],"params":{"scriptConfig":{"advance":330}}}),D(5.5,**rad(["wrench","是他。……原来是他。"])),D(11,flag="lo_back"))
+    on("n_axe",{"after":["n_turn",11],"flags":["lo_basket","lo_wounded"],"no":["lo_ladder"]},turn(0),{"flag":"lo_carried"},load("guard"),D((HOIST-172)/9,**up()),rider("loaf_girl",True),{"when":{"no":["lo_sub"]},**rad(["bakergirl","接住前杠！还有人在下面！"],["king","孩子还在桥上。……钥匙拧不动门闩了？拿斧子来。"])},{"when":{"flags":["lo_sub"]},**rad(["bakergirl","接住前杠！还有人在下面！……爸？怎么是你？"],["king","面包师还在桥上。……钥匙拧不动门闩了？拿斧子来。"])},D(11,send=["loaf_gate","sfl_open",True]),D(11,shake=[2,1.4]),D(11.5,**{**SHADE,"group":"horde","at":[190,G+4],"count":7,"step":[5,0],"params":{"scriptConfig":{"advance":330}}}),D(17,flag="lo_back"))
     who=lambda f:[{"when":{"no":["lo_sub"]},**f("loaf_boy")},{"when":{"flags":["lo_sub"]},**f("loaf_baker")}]
-    on("n_ladder",{"after":["n_turn",7],"flags":["lo_ladder"]},*who(climb),D(6,when={"no":["lo_sub"]},**rad(["bakerboy","陛下！别开了！给您留了一个！"],["king","（钥匙停在锁里。）……还是热的。"])),D(6,when={"flags":["lo_sub"]},**rad(["baker","上来了！……少了一个。算了，记陛下账上。"],["king","（钥匙停在锁里。）记上。"])),D(8,flag="lo_saved"))
-    on("n_both",{"after":["n_turn",8],"flags":["lo_ladder","lo_basket","lo_wounded"]},{"flag":"lo_carried"},load("guard"),up(),rider("loaf_girl",True),{"flag":"lo_girl"},D(4,**rad(["bakergirl","担架上去了！桥头没有人了！"])))
-    on("n_basket",{"after":["n_turn",11],"flags":["lo_basket"],"no":["lo_ladder","lo_wounded"]},*who(lambda u:{"go":[u,[HOIST,G+2]]}),D(4.5,**up()),*[{"delay":4.5,**a} for a in who(lambda u:rider(u,False))],D(7,**rad(["king","（第二次拧钥匙）这把钥匙，明天还是管面包的吗？"])),D(14,flag="lo_saved"),D(15,**down()),
+    on("n_ladder",{"after":["n_turn",7],"flags":["lo_ladder"]},*who(climb),turn(2.5),turn(6,False),D(6,when={"no":["lo_sub"]},**rad(["none","（钟窗那边，纸包擦过石头。）"],["bakerboy","陛下！别开了！给您留了一个！"],["king","（钥匙停在锁里。）……还是热的。"])),D(6,when={"flags":["lo_sub"]},**rad(["baker","上来了！……少了一个。算了，记陛下账上。"],["king","（钥匙停在锁里。）记上。"])),D(8,flag="lo_saved"))
+    on("n_both",{"after":["n_turn",8],"flags":["lo_ladder","lo_basket","lo_wounded"]},D(0,send=[ROD,"sfl_use"]),{"flag":"lo_carried"},load("guard"),D((HOIST-172)/9,**up()),rider("loaf_girl",True),{"flag":"lo_girl"},D(1,path=["loaf_guard",[[233,F_],[233,RP+3],[238,RP+2],[254,RP+2]],15]),D(3,**rad(["bakergirl","担架上去了！你也快走，走梯子！"])),D(9,**rad(["bakergirl","桥头没有人了！"])))
+    on("n_basket",{"after":["n_turn",11],"flags":["lo_basket"],"no":["lo_ladder","lo_wounded"]},*who(lambda u:{"go":[u,[HOIST,G+2]]}),turn(4),D(4.5,**up()),*[{"delay":4.5,**a} for a in who(lambda u:rider(u,False))],*[D(5,when={k:["lo_sub"]},**rad([w,"先别开！您手里那把钥匙在拉我！"],["king","（第二次拧钥匙）门闩没有动。……这把钥匙，明天还是管面包的吗？"])) for k,w in(("no","bakerboy"),("flags","baker"))],D(14,flag="lo_saved"),D(15,**down()),
       D(17,**rad(["smith","吊篮又放下去了！外面的，站上去！"])))
     on("n_ride",{"enter":[HOIST-3,G,HOIST+3,G+5],"after":["n_basket",23]},D(.8,**up()))
     on("n_fetch",{"after":["n_basket",44],"no":["lo_boss"]},{"move":[250,RP+2],"from":[0,0,WX0-1,H]})
-    # 复位
-    on("n_reset",{"flags":["lo_back"]},{"cinematic":"/cinematics/sfl/loaf_day.cinematic"},D(.8,unflag=NIGHT+DAILY+["lo_back"]),*[{"delay":.85,**a} for a in keepday+morning],D(.9,move=[393,G+2]),D(.9,checkpoint=[393,G+2]),D(1,flag="lo_fell"),D(1,flag="lo_loop"),D(1,objective="第一天，早上"),
-      D(4,when={"no":["lo_end"]},**rad(["baker","早啊。搭把手？明晚宫里来借凳子。"],["wrench","说明：又是第一天。补充：我的手上有一道昨天的凹痕。请带我去给榫头看看。"])),D(4,when={"flags":["lo_end"]},**rad(["bakergirl","爸，面我来揉。"],["none","（她推门进来，重新把双手埋进面盆。她不记得你。只有铆钉铆住的那一处，还在。）"])),D(5,rearm=["n_reset"]))
+    # 复位。早上的话按铆钉在哪里区分：没拿到、拿到没铆、铆梯子、铆绞盘
+    BK=["baker","早啊。搭把手？明晚宫里来借凳子。"]
+    on("n_reset",{"flags":["lo_back"]},{"cinematic":"/cinematics/sfl/loaf_day.cinematic"},D(.8,unflag=NIGHT+DAILY+["lo_back"]),*[{"delay":.85,**a} for a in keepday+morning],*still,D(.9,move=[393,G+2]),D(.9,checkpoint=[393,G+2]),D(1,flag="lo_fell"),D(1,flag="lo_loop"),D(1,objective="第一天，早上"),
+      *[D(4,when={"flags":a,"no":["lo_end",*b]},**rad(*L)) for a,b,L in(
+        ([],["lo_rivet"],(BK,["wrench","说明：请看我的胳膊。这道凹痕，跟昨天那根门闩一样宽。请带我去找榫头。"])),
+        (["lo_rivet"],["lo_rl","lo_rb"],(BK,["wrench","说明：您把铆钉带回来了。补充：它没有铆在哪一处，昨天钉的东西都还回去了。"])),
+        (["lo_rl","lo_vow"],[],(["wrench","说明：凳板还在。补充：奇怪，店里又在找凳子。去桥上问问她，今天还要不要那趟吊篮。"],)),
+        (["lo_rl"],["lo_vow"],(["wrench","说明：凳板还在梯子上。补充：今天的夹具空出来了，可以去改另一处。"],)),
+        (["lo_rb"],[],(BK,["wrench","说明：挂钩还在，篮子是空的。她今天还没答应把人抬上去。"])))],
+      *[D(4,when={"flags":["lo_end",*a],"no":b},**rad(["bakergirl",g],["none","（她推门进来，重新把双手埋进面盆。她不记得你。%s）"%t])) for a,b,g,t in((["lo_rl"],[],"爸，你怎么又把和面的凳子借出去了？","只有铆在梯子上的凳板，还在。"),(["lo_rb"],[],"爸，面我来揉。","只有铆住的那个挂钩，还在。"),([],["lo_rl","lo_rb"],"爸，面我来揉。","昨天钉的东西，一样也没有留下。"))],D(5,rearm=["n_reset"]))
     # 门没有开：王冠接管他的双手
     AR=[276,390]
     on("n_crown",{"flags":["lo_saved"],"no":["lo_boss"],"enter":[WX0-6,G,420,H]},{"flag":"lo_won"},{"flag":"lo_fell"},{"flag":"lo_crown"},{"checkpoint":[300,G+2]},rad(["king","门没有开。……门没有开？这里应该由我谢幕。这句台词是谁的？"],["wrench","王冠在动。那不是他。请把他打醒，用力适中。"]),D(3.5,shake=[1.5,1]),D(4,place=[["loaf_king",[330,5],1]]),D(4,when={"no":["lo_sub"]},place=[["loaf_baker",[404,F_],-1]]),D(4,objective="把无名王从王冠手里救出来"),
@@ -344,9 +374,9 @@ def scene(s):
     on("cut",{"flags":["lo_never"]},{"group":"boss","order":"sfl_stagger","arg":{"time":4.5,"part":.13}},{"shake":[1,1]},rad(["wrench","线断了一股！趁现在！"]),D(18,send=["loaf_reel","sfl_reset"]))
     on("cannon",{"flags":["lo_never"]},{"projectile":{"type":"sflshell","at":[366,G+9],"dir":[-.45,1],"count":3,"jitter":[1,1],"params":{"speed":70,"timeToLive":.45}}},D(.45,**{"group":"boss","order":"sfl_stagger","arg":{"time":3.5,"part":.16}}),D(.45,shake=[1.5,1.6]),D(22,send=["loaf_cannon","sfl_reset"]))
     on("n_beat",{"dead":"boss","after":["n_crown",8]},{"flag":"lo_boss"},{"flag":"lo_beat"},{"unflag":["lo_crown"]},{"when":{"no":["lo_girl"]},"flag":"lo_dead"},{"shake":[3,1.2]},D(2.5,sky=.93),D(2.5,place=[["loaf_king",[322,F_],1],["loaf_smith",[312,F_],1],["loaf_boy",[332,F_],-1]]),D(2.5,when={"flags":["lo_girl"]},place=[["loaf_girl",[336,F_],-1]]),D(2.5,when={"no":["lo_girl"]},place=[["loaf_girl",[330,5],1],["loaf_baker",[338,F_],-1]]),D(2.5,when={"no":["lo_girl"]},place=[["loaf_guard",[396,F_],1]]),D(3,objective="和无名王说话"),D(3,**rad(["king","……咳。烫。这个面包，是烫的。"])))
-    on("n_four",{"flags":["lo_four","lo_end","lo_night"]},{"unflag":PASS},{"cinematic":"/cinematics/sfl/loaf_four.cinematic"},D(.8,sky=.05),*[{"delay":.9,**a} for a in crowd],D(.9,send=["loaf_gate","sfl_open",True]),D(.9,place=[["loaf_king",[330,G+5],-1],["loaf_smith",[454,F_],-1],["loaf_baker",[402,F_],-1],["loaf_boy",[392,F_],-1]]),D(.9,when={"flags":["lo_girl"]},place=[["loaf_girl",[424,F_],-1]]),D(1,objective="第四天"),
-      D(4,**rad(["smith","早上好，陛下。……这样就行。"],["bakerboy","我带了一罐面种！您那条船上，有炉子吧？"],["none","（试玩片段到这里结束。可以在街上走走，也可以找榫头从头再来一遍。）"])))
-    on("restart",{"flags":["lo_never"]},{"unflag":NIGHT+DAILY+["lo_back","lo_four","lo_end","lo_rivet","lo_rl","lo_rb","lo_ladder","lo_basket","lo_loop","lo_met","lo_fell","lo_won","lo_beat"]},{"cinematic":"/cinematics/sfl/loaf_day.cinematic"},*[{"delay":.85,**a} for a in morning],D(.9,move=[393,G+2]),D(2,rearm=["n_*","d_*","hello"]))
+    on("n_four",{"flags":["lo_four","lo_end","lo_night"]},{"unflag":PASS},{"cinematic":"/cinematics/sfl/loaf_four.cinematic"},D(.8,sky=.05),*[{"delay":.9,**a} for a in crowd],D(.9,send=["loaf_gate","sfl_open",True]),D(.9,place=[["loaf_king",[330,G+5],-1],["loaf_smith",[454,F_],-1],["loaf_baker",[402,F_],-1],["loaf_boy",[392,F_],-1]]),D(.9,when={"flags":["lo_girl"]},place=[["loaf_girl",[407,F_],-1],["loaf_boy",[397,F_],1]]),D(1,objective="第四天"),
+      *[D(4,when=q,**rad(["smith","早上好，陛下。……这样就行。"],*L,["none","（试玩片段到这里结束。可以在街上走走，也可以找榫头从头再来一遍。）"])) for q,L in(({"flags":["lo_girl"]},(["bakergirl","爸，水多了。明天少放一勺。"],["baker","明天。……好，明天。"],["bakergirl","我守第一炉。你想去那条船，就赶紧去。再晚我可要改主意了。"],["bakerboy","船上的炉子有多大？"])),({"no":["lo_girl"]},(["bakerboy","师父今天把盐放了两回。我得留下帮他看着点。"],)))])
+    on("restart",{"flags":["lo_never"]},{"unflag":NIGHT+DAILY+["lo_back","lo_four","lo_end","lo_rivet","lo_rl","lo_rb","lo_vow","lo_jar","lo_ladder","lo_basket","lo_loop","lo_met","lo_fell","lo_won","lo_beat"]},{"cinematic":"/cinematics/sfl/loaf_day.cinematic"},*[{"delay":.85,**a} for a in morning],D(.9,move=[393,G+2]),D(2,rearm=["n_*","d_*","hello"]))
     L=[e["id"] for e in s.ev if e["id"].startswith("n_") and e["id"]!="n_reset"]; next(e for e in s.ev if e["id"]=="n_reset")["act"].insert(1,D(.8,rearm=L))
     s.targets+=[{"when":{"flags":["lo_night"],"no":["lo_turn"]},"groups":["shade"],"at":[182,G+2]},{"when":{"flags":["lo_crown"]},"groups":["boss"],"at":[330,G+15]}]
 def maps(out,dump,world,sky):

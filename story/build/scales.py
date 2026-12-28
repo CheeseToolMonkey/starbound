@@ -53,6 +53,8 @@ def _(p,u): p.box(6,14,4,22,"brass",bevel=1); p.box(3,35,10,5,"iron",c=1,bevel=1
 def _(p,u):
     p.box(26,0,4,14,"brass",bevel=1.5); p.box(4,13,48,5,"brass",c=2,bevel=2)
     for x in(8,20,32,44): p.poly([(x-3,18),(x+7,18),(x+5,27),(x-1,27)],"ivory",bevel=1.5); None if u else p.glow([(x,24),(x+4,24)],"gold",w=2)
+@prop("sfltsconce",2,3,("background",))
+def _(p,u): p.box(6,8,4,14,"brass",bevel=1.5); p.poly([(3,2),(13,2),(11,10),(5,10)],"ivory",bevel=1.5); None if u else p.glow([(6,6),(10,6)],"gold",w=2)
 def drape(n,mat,sign):
     @prop(n,6,12,("background",))
     def _(p,u):
@@ -78,12 +80,12 @@ def arm(out,dump):
     for i in range(3):
         p=Pix(w,h); p.box(8,0,40,9,"brass",c=3,bevel=2.5); p.box(23,8,10,30,"steel",bevel=2.5); p.ball(28,40,8,"brass"); p.box(24,44,8,22,"steel",bevel=2); p.poly([(17,64),(39,64),(34,80),(22,80)],"iron",bevel=2.5); p.ball(28,71,4,"black")
         if i: p.glow([(27,71),(29,71)],"red",w=2); p.glow([(14,4),(42,4)],"green",halo=False)
-        if i==2: p.glow([(28,82),(28,125)],"cyan",w=3); [p.glow([(28+d,120),(28+d*2,126)],"cyan") for d in(-6,6)]
+        if i==2: p.glow([(28,82),(28,125)],"cyan",w=3,on=False); [p.glow([(28+d,120),(28+d*2,126)],"cyan",on=False) for d in(-6,6)]      # 水柱在机身外面，要 on=False 才画得出来
         S.paste(p.im(),(i*w,0)); L.paste(p.lit(),(i*w,0))
     os.makedirs(out+D,exist_ok=True); fr={"frameGrid":{"size":[w,h],"dimensions":[3,1],"names":[["off","on","pour"]]}}
     for n,q in(("arm",S),("armlit",L)): q.save(out+D+"table%s.png"%n); dump(fr,out,D+"table%s.frames"%n)
     st=("off","on","pour"); part=lambda n,**k:{"properties":{"centered":True,"offset":[0,-8],**k},"partStates":{"load":{q:{"properties":{"image":D+"table%s.png:"%n+q}} for q in st}}}
-    dump({"animatedParts":{"stateTypes":{"load":{"default":"off","states":{q:{} for q in st}}},"parts":{"body":part("arm",zLevel=2),"lit":part("armlit",zLevel=3,fullbright=True)}},"sounds":{"move":["/sfx/objects/wooden_elevator_loop1.ogg"],"pour":["/sfx/tools/watergun_loop1.ogg"] if False else ["/sfx/objects/wooden_elevator_hit.ogg"]}},out,D+"tablearm.animation")
+    dump({"animatedParts":{"stateTypes":{"load":{"default":"off","states":{q:{} for q in st}}},"parts":{"body":part("arm",zLevel=2),"lit":part("armlit",zLevel=3,fullbright=True)}},"lights":{"lamp":{"active":False,"position":[0,-10],"color":[120,54,36]},"water":{"active":False,"position":[0,-14],"color":[110,190,205]}},"sounds":{"move":["/sfx/objects/wooden_elevator_loop1.ogg"],"pour":["/sfx/tools/watergun_loop1.ogg"] if False else ["/sfx/objects/wooden_elevator_hit.ogg"]}},out,D+"tablearm.animation")
     dump({"name":"sfltablearm","boundBox":[-3.5,-16,3.5,1],"slaveControlTimeout":2.0,"slaveControlHeartbeat":1.0,"canBeHit":False,"persistent":False,"script":D+"tablearm.lua","animation":D+"tablearm.animation",
       "movementSettings":{"collisionPoly":[[-1,-1],[1,-1],[1,0],[-1,0]],"mass":4,"gravityEnabled":False,"collisionEnabled":False,"physicsEffectCategories":[]},"loungePositions":{},"physicsCollisions":{}},out,D+"tablearm.vehicle")
 # ---------------------------------------------------------------- 四席画面：同一间屋子，每个座位只看得见一部分
@@ -100,7 +102,7 @@ def hall(slot):
         if hat: d.polygon([(x-7,64),(x,50),(x+7,64)],fill=ink)
         if arm: d.line([x+(8 if arm[0]>x else -8),84,*arm],fill=ink,width=5)
     # 配电龛、闸、屏风、空椅
-    R([8,34,56,F],fill=(34,38,54)); R([24,56,44,96],fill=(60,66,84)); R([28,60,40,92],fill=ink); a=(34,64) if slot in(1,2,3) else (34,88); d.line([34,78,*a],fill=(190,196,210),width=3); d.ellipse([a[0]-4,a[1]-4,a[0]+4,a[1]+4],fill=(200,60,50))
+    R([8,34,56,F],fill=(34,38,54)); R([24,56,44,96],fill=(60,66,84)); R([28,60,40,92],fill=ink); a=(34,88) if slot in(1,2,3) else (34,64); d.line([34,78,*a],fill=(190,196,210),width=3); d.ellipse([a[0]-4,a[1]-4,a[0]+4,a[1]+4],fill=(200,60,50))
     if slot in(1,4):
         y=a[1]; d.polygon([(62,y+16),(44,y+2),(38,y-4),(35,y+4),(42,y+12),(60,y+30)],fill=(70,86,120)); d.line([58,y+14,47,y+5],fill=(120,140,180))
         for k in range(3): q=(56-k*5,y+18-k*5); R([q[0],q[1],q[0]+3,q[1]+3],fill=(236,200,110)) if not(slot==4 and k==2) else R([q[0]-6,q[1]+8,q[0]-5,q[1]+11],fill=(236,200,110))
@@ -137,51 +139,54 @@ def pane(k):
     P="/interface/sfl/seats/"
     return {"gui":{"panefeature":{"type":"panefeature","anchor":"center","offset":[0,0],"positionLocked":False},"background":{"type":"background","fileHeader":"","fileBody":P+"frame.png","fileFooter":""},"canvas":{"type":"canvas","rect":[0,0,SW+16,236],"zlevel":2,"captureMouseEvents":True,"captureKeyboardEvents":False}},
       "canvasClickCallbacks":{"canvas":"click"},"dismissable":True,"scripts":["/interface/sfl/seat.lua"],"scriptDelta":1,"scriptWidgetCallbacks":[],"seat":k,"art":P,"seats":[["guild","奥蕾"],["sande","涸泉"],["priest","夷则"],["vilga","维尔嘉"]],
-      "say":{"guild":["祭司的吊坠升起来，挡住了应急灯。同一刻，左边传来闸响。左边只有屏风。","吊坠还举着。没有人碰杯子。","祭司放下了手。","灯亮了。"],
-             "priest":["有人在远处拉闸。壶挡住了那一边。","一只喷口从你的袖子上方转过去。袖子底下的人没有动。","祷绳断了，断口在冒烟。液滴是从上面落下来的。","灯亮了。"],
-             "vilga":["灯全灭了。上菜车挡住了杯子。","桌子底下，三格绿灯自己亮了。大厅停着电。","绿灯还亮着。有东西在头顶转。","大厅来电，绿灯灭了。"],
+      "say":{"guild":["吊坠和灯心重叠了。响声从左边来，她的眼睛一直看着右边。","吊坠还举着。没有人碰杯子。","手垂下来了。应急灯还亮着。","灯亮了。左边从头到尾隔着一架屏风。"],
+             "priest":["有人在远处拉闸。壶挡住了那一边。","一只喷口从袖子上方转过去。","先是手腕一烫，接着才听见金属落桌。祷绳断了，液滴是从上面落下来的。","灯亮了。"],
+             "vilga":["灯全灭了。上菜车挡住了杯子。","上菜车在震。把头低一点，能听见电机声。桌子底下，三格绿灯自己亮了。","绿灯还亮着。有东西在头顶转。","大厅来电，绿灯灭了。"],
              "sande":["你背对着配电龛。面前只有一把银壶。","你听见头顶有东西转过来。","水落在你的席签前面。杯底在冒烟。","灯亮了。身后有个很轻的东西掉在地上。"]},
-      "kettle":{"0":"（壶拿开了。眼前只剩桌布，刚才的影子也没有了。）","1":["（壶上映着一只吊坠。）","（壶上映着一只吊坠。）","（壶上只有应急灯。）","（壶上只有应急灯。）"],"2":["（壶上映着屏风的边。）"]*4,"3":["（壶上映出一截袖口，一排方扣。手按在闸上。看不见脸。）","（闸拉到了底。手已经不在画面里。）","（闸拉到了底。）","（袖口又回来推闸。一颗方扣勾住齿槽，崩掉了一半。）"]}}
+      "kettle":{"0":"（壶拿开了。眼前只剩桌布，刚才的影子也没有了。）","1":["（壶上映着一只吊坠。）","（壶上映着一只吊坠。）","（壶上只有应急灯。）","（壶上只有应急灯。）"],"2":["（壶上映着屏风的边。）"]*4,"3":["（手背上的光跟着壶把走。闸已经压到底，袖口有一排方扣。看不见脸。）","（闸拉到了底。手已经不在画面里。）","（闸拉到了底。）","（齿槽响了一下。那只手把闸推了回去，最靠手背的扣子缺了一半。）"]}}
 def panes(out): seat_art(out); return {"seat_"+k:pane(k) for k in SEE}
 # ---------------------------------------------------------------- 对白和任务
-ALL=["bt_sat","bt_dark","bt_card","bt_cup","bt_unplug","bt_busy","bt_v_card","bt_v_cup","bt_v_dark","bt_v_power","bt_s_guild","bt_s_kettle","bt_s_priest","bt_s_vilga","bt_two","bt_button","bt_match","bt_seal","bt_letter","bt_retract","bt_accuse","bt_right","bt_lost_red","bt_lost_guild","bt_lost_church","bt_dome","bt_l1","bt_boss","bt_vilga","bt_saved","bt_sword","bt_out"]
+ALL=["bt_sat","bt_dark","bt_card","bt_cup","bt_unplug","bt_busy","bt_v_card","bt_v_cup","bt_v_dark","bt_v_power","bt_s_guild","bt_s_kettle","bt_s_priest","bt_s_vilga","bt_two","bt_button","bt_match","bt_say_r","bt_say_v","bt_say_g","bt_say_p","bt_seal","bt_letter","bt_retract","bt_accuse","bt_right","bt_lost_red","bt_lost_guild","bt_lost_church","bt_dome","bt_l1","bt_boss","bt_vilga","bt_saved","bt_sword","bt_out"]
 act_=lambda **k:["sfl_scene","sfl_act",k]; ev_=lambda i:["sfl_scene","sfl_event",i]
 def texts():
     Reg.extra=getattr(Reg,"extra",[])+[("sfl2_scales","试玩 · 天平站","^orange;这是第八章的试玩片段，和主线进度无关。^reset;\n\n四方代表坐到了同一张桌子上。七点整，灯灭了四秒。\n\n弄清楚谁碰了灯，谁碰了水。这是两件事。","护航队有没有来齐，都是你在桌边决定的。",("sande","涸泉"),
-      [st("到 ^orange;圆桌^reset; 入席","bt_sat","bt_mic",via=["ms_launch"]),st("坐到证人的位子上重看那四秒，再试一次 ^orange;供餐机^reset;","bt_two",uids=[["bt_v_card","bt_key"],["bt_s_kettle","bt_seat_sande"]],via=["ms_launch"]),st("按下 ^orange;公放键^reset;，说出是谁拉了闸","bt_accuse","bt_mic",via=["ms_launch"]),
+      [st("到 ^orange;圆桌^reset; 入席","bt_sat","bt_mic",via=["ms_launch"]),st("坐到涸泉的位子上看壶里的倒影，去 ^orange;总闸^reset; 的齿槽里取证，再换席签试一次 ^orange;供餐机^reset;","bt_two",uids=[["bt_s_kettle","bt_seat_sande"],["bt_button","bt_lever"],["bt_v_card","bt_key"]],via=["ms_launch"]),st("按下 ^orange;公放键^reset;，说出是谁拉了闸","bt_accuse","bt_mic",via=["ms_launch"]),
        st("穿过东门，去 ^orange;穹顶^reset; 关掉广播","bt_boss","bt_post2",via=["ms_launch"]),st("看看 ^orange;横梁^reset; 底下的人","bt_vilga","bt_beam",via=["ms_launch"]),st("乘护卫舰带代表 ^orange;突围^reset;","bt_end","bt_exit",via=["ms_launch"])],1000)]
-    talk("bt_mic","none",[{"flags":["bt_accuse"],"node":"z"},{"flags":["bt_two"],"node":"a"},{"flags":["bt_dark"],"node":"no"},{"flags":["bt_sat"],"node":"w"},{"node":"f"}],
-      f=n(["（桌上只剩一个空位。罗莎替你扶住椅背，同盟礼服袖口那排方扣磕在杯子上。维尔嘉用磁扣压住餐巾，夷则解开腕绳，奥蕾看了看袖上的表链。）",["sande","我的水我自己倒。你们四家都说，先开火的人能活。把给你们下令的原件摊开。"],["colonel","等一下，灯……"]],o("（抬头看灯）",set=["bt_sat"])),
+    WHO=(("维尔嘉。","v"),("奥蕾。","g"),("夷则。","p"))       # 点了名要把对白读完，bt_accuse 才亮，广播才开始
+    talk("bt_mic","none",[{"flags":["bt_accuse"],"node":"z"},{"flags":["bt_say_r"],"node":"r1"},{"flags":["bt_say_v"],"node":"v1"},{"flags":["bt_say_g"],"node":"g1"},{"flags":["bt_say_p"],"node":"p1"},{"flags":["bt_two"],"node":"a"},{"flags":["bt_s_kettle"],"no":["bt_button"],"node":"no2"},{"flags":["bt_dark"],"node":"no"},{"flags":["bt_sat"],"node":"w"},{"node":"f"}],
+      f=n(["（涸泉拧开自己带来的水，把杯沿朝下，示意侍者先别斟。罗莎替你拉开椅子，袖口的方扣磕到了杯沿。奥蕾把表链从扶手上解下来，维尔嘉拿磁扣压住摊开的星图。夷则绕紧了腕上的祷绳。）",["sande","四份命令，都说先开火的人能活。诸位带的都是原件？"],["guild","我的领航船已经离港。过了外圈，我就叫不回来了。"],["colonel","等一等。医院的线还通着。你们听得见吗？"],"（耳机里一声短咳。吸气以前，有两下轻响。）"],o("（抬头看灯）",set=["bt_sat"])),
       w=n("（灯灭着。）"),
       no=n("（公放键。按下去说出的名字，全站都会听见，被点名的使团会立刻叫走自己的护航舰。现在你还说不清那四秒里发生了什么。）"),
-      a=n("（公放键。按下去说出的名字，全站都会听见，被点名的使团会立刻叫走自己的护航舰。先把那半颗方扣推到谁面前？）",o("罗莎·简。","r"),o("维尔嘉。","v"),o("奥蕾。","g"),o("夷则。","p"),o("再查一查。")),
-      r=n([["colonel","……我没碰过她的杯子。"],"（这不是否认。）"],o("按下公放键：罗莎拉了闸。","r1",set=["bt_accuse","bt_right"]),o("先不按。","a")),
-      r1=n([["colonel","是我。它答应我，关一会儿灯，她能活到第九天。……医院正在线上，你听，她在咳嗽。"]],o("请护士说一声“苹果”。","r2"),o("请护士说一声“下雨”。","r2"),o("请护士报今天的日期。","r2")),
-      r2=n(["（同一声咳嗽。同一道吸气。没有人回答。）",["colonel","……再问一次。"],"（同一声咳嗽。罗莎自己拔掉了耳机。）"],o("（话筒上的灯亮了）")),
-      v=n([["vilga","我的扣子是磁的，压在餐巾上，一颗没少。你数。"]],o("按下公放键：维尔嘉拉了闸。","v1",set=["bt_accuse","bt_lost_red"]),o("先不按。","a")),
-      v1=n([["vilga","近防舰撤回。……你会想念它们的。"],["colonel","不是她！是我！你看我的袖子！"]],o("（护航队少了一支）")),
-      g=n([["guild","我袖子上是表链。你见过表链崩掉半颗方扣吗？"]],o("按下公放键：奥蕾拉了闸。","g1",set=["bt_accuse","bt_lost_guild"]),o("先不按。","a")),
-      g1=n([["guild","引航舰返航，账单寄给他。出港的路，请你自己认。"],["colonel","不是她。是我关的灯。"]],o("（护航队少了一支）")),
-      p=n([["priest","我举过手，孩子。我的手上只有绳子。"]],o("按下公放键：夷则拉了闸。","p1",set=["bt_accuse","bt_lost_church"]),o("先不按。","a")),
-      p1=n([["priest","屏障舰已经走了。教团的人听见名字就走，这是我教的。"],["colonel","够了。是我。"]],o("（护航队少了一支）")),
+      no2=n("（公放键。壶里映出过一只拉闸的手，可是光凭倒影，谁都可以不认。先去闸槽里看看，有没有东西能摆到桌上。）"),
+      a=n(["（公放键。按下去说出的名字，全站都会听见，被点名的使团会立刻叫走自己的护航舰。）",["sande","换个问法。谁关了灯？"]],o("罗莎·简。","r"),*[o(t,k,no=["bt_match"]) for t,k in WHO],*[o(t,"c"+k,flags=["bt_match"]) for t,k in WHO],o("再查一查。")),
+      **{"c"+k:n("（蓝线还穿在罗莎袖口的半颗扣子上。仍要把另一个人的名字送上公放吗？）",o("仍要指认："+t,k),o("回去再想想。","a")) for t,k in WHO},
+      r=n([["colonel","……我没碰过她的杯子。"],"（这不是否认。）"],o("按下公放键：罗莎拉了闸。","r1",set=["bt_say_r"]),o("先不按。","a")),
+      r1=n([["colonel","我只要她活到第九天。就四秒，换她等到手术。那头还通着，你听。"]],o("请护士说一声“苹果”。","r2"),o("请护士说一声“下雨”。","r2"),o("请护士报今天的日期。","r2")),
+      r2=n(["（同一声咳嗽。吸气以前的两下轻响，连间隔都一样。）",["colonel","再问一次。"],"（两下轻响。她自己摘掉了耳机。）",["colonel","她咳了这么久，怎么连一次身都没翻过？"]],o("（话筒上的灯亮了）",set=["bt_accuse","bt_right"])),
+      v=n([["vilga","我的扣子是磁的，压在餐巾上，一颗没少。你数。"]],o("按下公放键：维尔嘉拉了闸。","v1",set=["bt_say_v","bt_lost_red"]),o("先不按。","a")),
+      v1=n([["vilga","近防舰撤回。……你会想念它们的。"],["colonel","不是她！是我！你看我的袖子！"]],o("（护航队少了一支）",set=["bt_accuse"])),
+      g=n([["guild","我袖子上是表链。你见过表链崩掉半颗方扣吗？"]],o("按下公放键：奥蕾拉了闸。","g1",set=["bt_say_g","bt_lost_guild"]),o("先不按。","a")),
+      g1=n([["guild","引航舰返航，账单寄给他。出港的路，请你自己认。"],["colonel","不是她。是我关的灯。"]],o("（护航队少了一支）",set=["bt_accuse"])),
+      p=n([["priest","我举过手，孩子。我的手上只有绳子。"]],o("按下公放键：夷则拉了闸。","p1",set=["bt_say_p","bt_lost_church"]),o("先不按。","a")),
+      p1=n([["priest","屏障舰已经走了。教团的人听见名字就走，这是我教的。"],["colonel","够了。是我。"]],o("（护航队少了一支）",set=["bt_accuse"])),
       z=n("（公放键按下去以后，没有再弹起来。）"))
     for k,x in(("guild","（奥蕾的椅子，正对着东门上的应急灯。左边立着一架屏风。）"),("sande","（涸泉的椅子，背对着配电龛。面前摆着一把擦得很亮的银壶。）"),("priest","（夷则的椅子。椅背上搭着一截烧断的祷绳。）"),("vilga","（维尔嘉的椅子，贴着上菜车。从这里弯腰能看见桌子底下。）")):
         talk("bt_seat_"+k,"none",[{"node":"a"}],a=n(x,o("坐下，重看那四秒。",vision="seat_"+k),o("先不坐。")))
-    talk("bt_key","none",[{"flags":["bt_busy"],"node":"b"},{"node":"a"}],b=n("（餐臂还在动。）"),a=n("（供餐机。腐蚀液已经排干净，管子里现在是涸泉那壶清水。试餐时大厅会照原样断电四秒。）",o("断电，试餐。",send=ev_("run")),o("先不试。")))
-    talk("bt_card","none",[{"flags":["bt_busy"],"node":"b"},{"flags":["bt_card"],"node":"on"},{"node":"a"}],b=n("（餐臂还在动。）"),a=n("（一张电子席签：“涸泉，忌口：无”。供餐机靠它认人。）",o("拿起来，夹到罗莎的空椅子上。",set=["bt_card"]),o("放着。")),on=n("（席签夹在空椅子上。椅子上一个人也没有。）",o("拿回涸泉席前。",send=act_(unflag=["bt_card"])),o("就这样。")))
+    talk("bt_key","none",[{"flags":["bt_busy"],"node":"b"},{"node":"a"}],b=n("（餐臂还在动。）"),a=n("（供餐机。腐蚀液已经排干净，清水已换好。关掉厅灯，走完一趟自动回位。）",o("关灯，试餐。",send=ev_("run")),o("先不试。")))
+    talk("bt_card","none",[{"flags":["bt_busy"],"node":"b"},{"flags":["bt_card"],"node":"on"},{"node":"a"}],b=n("（餐臂还在动。）"),a=n("（一张电子席签：“涸泉，忌口：无”。背面有一道磨亮的夹痕。旁边是杯垫，罗莎的椅背上也有同样宽的夹子。）",o("拿起来，夹到罗莎的空椅子上。",set=["bt_card"]),o("放着。")),on=n("（席签夹在空椅子上。椅子上一个人也没有。）",o("拿回涸泉席前。",send=act_(unflag=["bt_card"])),o("就这样。")))
     talk("bt_cup","none",[{"flags":["bt_busy"],"node":"b"},{"flags":["bt_cup"],"node":"on"},{"node":"a"}],b=n("（餐臂还在动。）"),a=n("（涸泉的杯子，底上烧穿了一个洞。）",o("把杯子挪到桌子另一头。",set=["bt_cup"]),o("放着。")),on=n("（杯子在桌子的另一头。）",o("放回原处。",send=act_(unflag=["bt_cup"])),o("就这样。")))
     talk("bt_battery","none",[{"flags":["bt_busy"],"node":"b"},{"flags":["bt_unplug"],"node":"on"},{"node":"a"}],b=n("（餐臂还在动。）"),a=n("（桌子底下的备用电池，一根线通向供餐机。大厅停电时，它自己会亮。）",o("拔掉。",set=["bt_unplug"]),o("放着。")),on=n("（电池槽敞着。）",o("插回去。",send=act_(unflag=["bt_unplug"])),o("就这样。")))
-    talk("bt_lever","none",[{"flags":["bt_button"],"node":"z"},{"flags":["bt_s_kettle"],"node":"b"},{"node":"a"}],a=n("（大厅的总闸。齿槽里黑乎乎的，看不出名堂。坐在谁的位子上能看见它？）"),b=n("（齿槽里卡着半颗方扣，断口是新的。）",o("（拨出来收好）",set=["bt_button"])),z=n("（齿槽空了。）"))
+    talk("bt_lever","none",[{"flags":["bt_button"],"node":"z"},{"flags":["bt_s_kettle"],"node":"b"},{"node":"a"}],a=n("（大厅的总闸。齿槽里黑乎乎的，看不出名堂。坐在谁的位子上能看见它？）"),b=n("（齿槽里卡着半颗方扣，断口是新的。）",o("（拨出来收好）",set=["bt_button"])),z=n("（齿槽空了，只摸到一道新划痕。）"))
     talk("bt_rosa","colonel",[{"flags":["bt_accuse"],"node":"z"},{"flags":["bt_match"],"node":"m"},{"flags":["bt_button"],"node":"b"},{"flags":["bt_dark"],"node":"d"},{"node":"a"}],a=n("你坐中间。……离涸泉远一点，好吗？"),d=n(["我一直在这儿。……离那把闸很近，是的。","这说明不了什么。对吧？"]),
-      b=n("你手里拿的是什么？",o("请抬一下手。","c")),c=n(["（她抬起手。袖口还缝着半颗方扣。两截断口合上了。）","……我没碰过她的杯子。"],o("我知道。水不是你倒的。",set=["bt_match"])),m=n("你想说就说吧。我自己没有力气按那个键。"),z=n("让医生接我妻子的线。求你们，别接转发台。"))
-    talk("bt_guild","guild",[{"flags":["bt_retract"],"node":"z"},{"flags":["bt_s_guild"],"node":"b"},{"flags":["bt_dark"],"node":"a"},{"node":"q"}],q=n("七点开席。我七点零五分就要走。"),a=n("我看见他关灯。他举着手，然后就是闸响。清清楚楚。",o("我去你的位子上坐一下。")),b=n("怎么样？清清楚楚吧？",o("你看得见他的手。看得见闸吗？","c")),c=n(["……屏风挡着。","好，我改口。他举手的时候，我听见了闸响。“看见他关灯”，划掉。"],o("记下了。",set=["bt_retract"])),z=n("改口不收费，仅此一次。"))
-    talk("bt_sande","sande",[{"flags":["bt_two"],"node":"z"},{"flags":["bt_v_card"],"node":"k"},{"flags":["bt_s_kettle"],"node":"w"},{"flags":["bt_dark"],"node":"a"},{"node":"q"}],q=n("坐。水我自己带了。"),a=n(["四秒里有两件事。有人碰了灯，有人碰了水。别把它们当成一件。","我背后就是那把闸。可惜我背后没有眼睛，面前只有这把壶。"]),k=n("水认的是牌子，不认人。那么灯呢？去我的位子上坐坐，转一转那把壶。"),w=n("灯有人碰过了。水呢？那台机器还在，管子里装的是我的水，你随便试。"),z=n("够了。去按那个键吧。想清楚叫谁的名字。"))
-    talk("bt_priest","priest",[{"flags":["bt_seal"],"node":"s"},{"flags":["bt_dark"],"node":"a"},{"node":"q"}],q=n("开席前请洗手。"),a=n("我举手是为了祷告。绳子断了，我以为是神的意思。后来我闻到了焦味。"),s=n(["（你在餐巾上借他的印章压了一下。花纹是反的。后厨那枚蜡封，花纹却是正的。）","真印压出来总是反的。那枚是照着照片刻的。"]))
+      b=n("你手里拿的是什么？",o("请把袖子往外翻一点。","c")),c=n(["扣子掉了？",["none","（断面拼起来，里面露出一小段蓝线。）"],"袖口长了一截。她替我收过一次边。"],o("我只问闸。杯子是另一件事。",set=["bt_match"])),m=n("你想说就说吧。我自己没有力气按那个键。"),z=n("让医生接我妻子的线。求你们，别接转发台。"))
+    talk("bt_guild","guild",[{"flags":["bt_retract"],"node":"z"},{"flags":["bt_s_guild"],"node":"b"},{"flags":["bt_dark"],"node":"a"},{"node":"q"}],q=n("七点开席。我七点零五分就要走。"),a=n("我看见他关灯。他举着手，然后就是闸响。清清楚楚。",o("我去你的位子上坐一下。")),b=n("怎么样？清清楚楚吧？",o("你看得见他的手。看得见闸吗？","c")),c=n(["……屏风挡着。","把我的证词改一下。手我看见了，闸我只听见了。"],o("记下了。",set=["bt_retract"])),z=n("改口不收费，仅此一次。"))
+    talk("bt_sande","sande",[{"flags":["bt_two"],"node":"z"},{"flags":["bt_s_kettle"],"no":["bt_button"],"node":"h"},{"flags":["bt_v_card"],"no":["bt_s_kettle"],"node":"k"},{"flags":["bt_s_kettle"],"node":"w"},{"flags":["bt_dark"],"node":"a"},{"node":"q"}],q=n("坐。水我自己带了。"),a=n(["四秒里有两件事。有人碰了灯，有人碰了水。别把它们当成一件。","我背后就是那把闸。可惜我背后没有眼睛，面前只有这把壶。"]),h=n("壶里照出了一只手。影子不能摆到桌上。去闸那边看看，它拉得那么急，总会留下点什么。"),k=n("水认的是牌子，不认人。那么灯呢？去我的位子上坐坐，转一转那把壶。"),w=n("灯有人碰过了。水呢？那台机器还在，管子里装的是我的水，你随便试。"),z=n("够了。去按那个键吧。想清楚叫谁的名字。"))
+    talk("bt_priest","priest",[{"flags":["bt_seal"],"node":"s"},{"flags":["bt_dark"],"node":"a"},{"node":"q"}],q=n("开席前请洗手。"),a=n("我举手是为了祷告。绳子断了，我以为是神的意思。后来我闻到了焦味。（他把绳头递过来，焦痕只在朝上的那一面。）"),s=n(["（你在餐巾上借他的印章压了一下。花纹是反的。后厨那枚蜡封，花纹却是正的。）","真印压出来总是反的。那枚是照着照片刻的。"]))
     talk("bt_vilga","vilga",[{"flags":["bt_lost_red"],"node":"r"},{"flags":["bt_dark"],"node":"a"},{"node":"q"}],q=n("我坐这里，能看见所有的门。"),a=n("我看见桌子底下亮了三格绿灯。大厅停着电，哪儿来的灯？没有人问我，所以我没说。"),r=n("数过了吗？一颗没少。"))
     note("bt_seal","（后厨的托盘底下，压着一枚教团蜡封。花纹是正的，和印章本身同一个方向。）"); Reg.dialogs["bt_seal"]["nodes"]["a"]["set"]=["bt_seal"]
     note("bt_letter","（壁炉里没烧完的信：“^orange;……她撑不过第九天。七点整，请让灯熄灭四秒。请不要悲伤。^reset;”信里写着罗莎妻子的乳名。）"); Reg.dialogs["bt_letter"]["nodes"]["a"]["set"]=["bt_letter"]
-    talk("bt_beam","vilga",[{"flags":["bt_vilga"],"node":"z"},{"flags":["bt_boss"],"node":"a"},{"node":"no"}],no=n("（头顶的横梁在响。暂时还没有掉下来。）",who="none"),a=n(["（横梁压住了元帅的腿。她把佩剑递过来，剑柄朝外。）","空气还能撑五分钟。拿着它，十一艘船认得这把剑。我嘛，没有几艘认得。"],o("把横梁撑起来。","s"),o("收下佩剑，先走。","k"),o("再看看。")),
-      s=n(["你疯了。……再高一点。好。","（她爬出来，没有捡那把剑。）走，我来开路。"],o("走！",set=["bt_vilga","bt_saved"])),k=n("去吧。告诉他们，元帅说，解散。",o("（接过佩剑）",set=["bt_vilga","bt_sword"])),z=n("（漏气的声音越来越尖。）",who="none"))
+    talk("bt_beam","vilga",[{"flags":["bt_vilga"],"node":"z"},{"flags":["bt_boss"],"node":"a"},{"node":"no"}],no=n("（头顶的横梁在响。暂时还没有掉下来。）",who="none"),a=n(["（横梁压住了元帅的腿。她把佩剑递过来，剑柄朝外。）","空气还能撑五分钟。拿着它，十一艘船认得这把剑。我嘛，没有几艘认得。"],o("把横梁撑起来。","s",no=["bt_lost_red"]),o("把横梁撑起来。","s2",flags=["bt_lost_red"]),o("收下佩剑，先走。","k"),o("再看看。")),
+      s=n(["你疯了。……再高一点。好。","（她爬出来，没有捡那把剑。）走，我来开路。"],o("走！",set=["bt_vilga","bt_saved"])),s2=n(["你疯了。……再高一点。好。","你在会上说的那句话，他们都听见了。你刚才把我拉出来这件事，只有我看见了。","（她爬出来，没有捡那把剑。）走，我来开路。"],o("走！",set=["bt_vilga","bt_saved"])),k=n(["拔剑前按两下护手。让他们听见，是我准你走的。","去吧。"],o("（接过佩剑）",set=["bt_vilga","bt_sword"])),z=n("（漏气的声音越来越尖。）",who="none"))
     D=copilot("a","sflscalesout","（伊洛递来从供餐机上拆下的瞄准头。外壳里面印着铸炉的铅封。）泊位外有东西在等。"); D["ago"]["options"][0]["set"]=["bt_out"]
     talk("bt_exit","none",[{"flags":["bt_vilga"],"node":"a"},{"node":"no"}],no=n("（护卫舰停在泊位上。还有人没有上船。）"),**D)
     Reg.dialogs["bt_home"]=d("none",[{"node":"a"}],a=n("（撤离信标。查到的东西会保留。）",o("返回晨星号",warp="InstanceWorld:sflmorningstar"),o("整案重开。（清掉这段试玩的全部记录）",send=ev_("restart")),o("留下。")))
@@ -202,6 +207,7 @@ def hall_map():
     for x in range(D0+14,D1-20,38): m.rect(x,Y+14,28,28,S["frame"],"bg"); m.rect(x+1,Y+15,26,26,None,"bg"); [m.rect(x+q,Y+15,1,26,S["frame"],"bg") for q in(9,18)]
     m.rect(136,Y+3,24,20,E_+"21","bg"); m.rect(160,Y,1,22,S["post"],"bg")                              # 配电龛更暗
     m.rect(168,RAIL+1,124,1,tr,"bg"); m.rect(160,Y,140,3,"studio_tile2","bg"); m.rect(166,Y-1,128,1,"hephaestus_tile5")
+    m.rect(196,Y+2,58,1,"hephaestus_tile5","bg"); m.rect(197,Y+1,56,1,WOOD["edge"],"bg"); [m.rect(x,Y,1,1,WOOD["post"],"bg") for x in range(198,253,9)]
     for x,k in((162,"ally"),(184,"guild"),(206,"sand"),(250,"church"),(272,"red")): s.m.obj(x,Y+8,"sfltflag_"+k)
     N=dict(need=["bt_dark"],needText=[["none","（还没开席，先入座吧。）"]])
     P=lambda name,x,uid,dlg=None,**k: s.thing(name,x,Y,uid,reuse=True,**({"dialog":dlg} if dlg else {"interactive":False}),**k)
@@ -211,7 +217,7 @@ def hall_map():
     for k,x in(("guild",174),("sande",197),("priest",256),("vilga",278)): P("sfltseat",x,"bt_seat_"+k,"bt_seat_"+k,**N)
     P("sfltcard",XC-1,"bt_cardat","bt_card",track="bt_card",**N); P("sfltcup",XC+3,"bt_cupat","bt_cup",track="bt_cup",**N); P("sfltstain",XC+7,"bt_staina",track="bt_dark"); P("sfltkettle",XC+14,"bt_kettle"); P("sflttest",XC+19,"bt_test"); P("sfltkey",229,"bt_key","bt_key",**N); P("sfltmic",235,"bt_mic","bt_mic"); P("sfltbattery",241,"bt_battery","bt_battery",track="bt_unplug",**N); P("sfltcupb",247,"bt_cupb","bt_cup",track="bt_cup",**N)
     for c,x,u in(("colonel",170,"bt_rosa"),("guild",180,"bt_guild"),("sande",202,"bt_sande"),("priest",262,"bt_priest"),("vilga",284,"bt_vilga")): s.person(x,Y,c,uid=u,dialogId=u)
-    for x,u in LAMPS: s.m.obj(x-3,Y+20,"sflttlamp","right",uniqueId="bt_"+u,sfl={"uid":"bt_"+u,"interactive":False,"light":[190,164,120],"usedLight":[0,0,0]})
+    for x,u in LAMPS: s.m.obj(x-3,Y+20,"sflttlamp","right",uniqueId="bt_"+u,sfl={"uid":"bt_"+u,"interactive":False,"light":[190,164,120],"usedLight":[0,0,0]}); s.m.obj(x,Y+7,"sfltsconce","right",uniqueId="bt_w"+u,sfl={"uid":"bt_w"+u,"interactive":False,"light":[176,150,110],"usedLight":[0,0,0]})     # 壁灯照桌面和人，跟着厅灯一起灭
     for a,b in((184,196),(264,276),(284,298)): s.scatter(a,b,Y,["mo:deco_1","mo:chair_1","wflowerpot"],.7)
     s.block(136,Y,164,24)                                                                               # 天平一类会发光的摆设不进宴会厅，熄灯时要真的黑
     s.log(326,Y,"bt_letter","bt_letter","sflstele",need=["bt_dark"],needText=N["needText"]); s.furnish(332,349,Y,14,"library"); s.furnish(307,323,Y,14,"noble")
@@ -222,25 +228,25 @@ def hall_map():
     return s
 def scene(s):
     on=s.on; D=lambda t,**a:{"delay":t,**a}; rad=lambda *L:{"radio":[list(q) for q in L],"fresh":True}; AT=lambda x:[x,RAIL]
-    lamps=[["bt_"+u for _,u in LAMPS]+["bt_test"]]; off={"send":[lamps[0],"sfl_use"]}; lit={"send":[lamps[0],"sfl_reset"]}; load=lambda q:{"group":"arm","order":"sfl_load","arg":q}; go=lambda x,v=26:{"carry":["arm",[AT(x)],v]}
+    lamps=[["bt_"+u for _,u in LAMPS]+["bt_w"+u for _,u in LAMPS]+["bt_test"]]; off={"send":[lamps[0],"sfl_use"]}; lit={"send":[lamps[0],"sfl_reset"]}; load=lambda q:{"group":"arm","order":"sfl_load","arg":q}; go=lambda x,v=26:{"carry":["arm",[AT(x)],v]}
     on("start",{},{"unflag":["bt_busy","bt_card","bt_cup","bt_unplug","bt_l1"]},{"when":{"flags":["bt_out"]},"unflag":ALL})
     on("hello",{"no":["bt_sat"]},D(1.5,**rad(["sande","就等你了。圆桌在前面，空着的那把椅子是你的。"])))
     on("near",{"enter":[222,Y,250,Y+8],"no":["bt_sat"]},{"dialog":"bt_mic"})
     # 离得远的时候餐臂会随地图一起卸载，走近了再放一台
     s.spawners.append({"when":{"enter":[110,Y,330,Y+12]},"every":1,"max":1,"act":{"spawn":"vehicle","type":"sfltablearm","group":"arm","at":AT(X0),"quiet":True}})
     # 开席后的四秒
-    on("dark",{"flags":["bt_sat"],"no":["bt_dark"]},{"objective":"……"},D(.8,**off),D(.8,shake=[.4,.5]),D(1,**load("on")),D(1.3,**go(XC)),D(2.6,**load("pour")),D(4.2,**load("on")),D(4.8,**lit),D(4.8,**load("off")),D(5,**go(X0)),D(4.8,flag="bt_dark"),D(5.4,**rad(["sande","……都别碰桌上的水。"],["guild","是祭司！他举起手，我就听见了闸响！"],["sande","坐下。那个没有祖国的人来查。"])),D(6,objective="四秒里，谁碰了灯，谁碰了水？"))
+    on("dark",{"flags":["bt_sat"],"no":["bt_dark"]},{"objective":"……"},D(.8,**off),D(.8,shake=[.4,.5]),D(1,**load("on")),D(1.3,**go(XC)),D(2.6,**load("pour")),D(4.2,**load("on")),D(4.8,**lit),D(4.8,**load("off")),D(5,**go(X0)),D(4.8,flag="bt_dark"),D(5.4,**rad(["sande","……都别碰桌上的水。"],["guild","夷则一抬手，东门那盏灯就黑了。我看着它灭的。"],["priest","我没离开过座位。"],["guild","我也没说你站起来了。"],["sande","谁愿意坐到她那儿，替她看一眼？"])),D(6,objective="四秒里，谁碰了灯，谁碰了水？"))
     # 试餐：席签在哪里，水就落在哪里；没有电池就什么都不动
     yes={"no":["bt_unplug"]}; card={"flags":["bt_card"],"no":["bt_unplug"]}; home={"no":["bt_unplug","bt_card"]}; w=lambda t,q,a:D(t,when=q,**a)
     on("run",{"flags":["bt_never"]},{"flag":"bt_busy"},off,w(.4,yes,load("on")),w(.6,card,go(XE)),w(.6,home,go(XC)),w(4,yes,load("pour")),w(5.6,yes,load("on")),
       w(5.6,card,{"flag":"bt_v_card"}),w(5.6,{"flags":["bt_cup"],"no":["bt_unplug","bt_card"]},{"flag":"bt_v_cup"}),w(5.6,yes,{"flag":"bt_v_dark"}),w(4,{"flags":["bt_unplug"]},{"flag":"bt_v_power"}),
       D(6.2,**lit),D(6.2,**load("off")),D(6.4,**go(X0)),D(7,unflag=["bt_busy"]),
-      w(6.4,card,rad(["none","（椅子上一个人也没有。水线还是偏过去了。）"])),w(6.4,{"flags":["bt_cup"],"no":["bt_unplug","bt_card"]},rad(["none","（杯子挪走了。水还是落在席签前面。）"])),w(6.4,{"no":["bt_cup","bt_unplug","bt_card"]},rad(["none","（和昨晚一样，水落在席签前面。大厅停着电，机器照样在动。）"])),w(6.4,{"flags":["bt_unplug"]},rad(["none","（机器没有动。）"])))
-    on("two",{"flags":["bt_v_card","bt_s_kettle"],"no":["bt_two"]},{"flag":"bt_two"},D(7,**rad(["sande","碰灯的有手。碰水的没有。够了，去按那个键。"])),D(7,objective="按下公放键，说出是谁拉了闸"))
-    on("voice",{"flags":["bt_accuse"],"no":["bt_boss"]},{"shake":[1.5,.8]},D(1.5,**rad(["heng","晚上好，诸位。我是衡律。将军，曾经。罗莎只负责关灯。请不要怪她，我答应过让她的妻子活到第九天。"],["yeduo","广播室在穹顶上面。我去关掉它。"],["yeduo","……这身盔甲，不是我在动。"])),D(3,objective="去穹顶，关掉广播"),D(1.5,when={"flags":["bt_lost_red"]},radio=[["hawk","赤环的近防舰离港了！"]]),D(1.5,when={"flags":["bt_lost_guild"]},radio=[["hawk","领航会的引航舰离港了！"]]),D(1.5,when={"flags":["bt_lost_church"]},radio=[["hawk","教团的屏障舰离港了！"]]))
-    on("bossin",{"enter":[D0+8,Y,D1,Y+30],"flags":["bt_accuse"],"no":["bt_boss"]},{"flag":"bt_dome"},{"unflag":["bt_l1"]},{"objective":"让叶铎停下来"},{"checkpoint":[D0-4,Y+1]},rad(["yeduo","躲开！它在认你胸口的席签！和那台斟酒机一样！"]),D(3,**B("sfltitan_yeduo","boss",[D0+66,Y+16],params={"arena":[D0+2,D1-2],"statusSettings":{"stats":{"maxHealth":{"baseValue":1500}}}})),D(9,**rad(["wrench","建议：把席签夹到柱子上。枪认牌子，不认人。"])))
+      w(6.4,{"flags":["bt_card"],"no":["bt_unplug","bt_cup"]},rad(["none","（杯还在这儿。空椅的坐垫湿了。椅子上一个人也没有。）"])),w(6.4,{"flags":["bt_card","bt_cup"],"no":["bt_unplug"]},rad(["none","（杯在桌尾，水在椅子上。两处隔着整张桌。水是跟着席签去的。）"])),w(6.4,{"flags":["bt_cup"],"no":["bt_unplug","bt_card"]},rad(["none","（杯口是干的。老地方的水沿着桌缝滴下去了，席签还在那儿。）"])),w(6.4,{"no":["bt_cup","bt_unplug","bt_card"]},rad(["none","（又是这块桌布先湿。厅灯灭着，电机还在转。）"])),w(6.4,{"flags":["bt_unplug"]},rad(["none","（只听见厅灯的继电器响了一下。喷口没下来。）"])))
+    on("two",{"flags":["bt_v_card","bt_s_kettle","bt_button"],"no":["bt_two"]},{"flag":"bt_two"},D(5,**rad(["sande","碰灯的有手，手上掉了半颗扣子。碰水的没有手。这是两件事。够了，去按那个键，说是谁拉了闸。"])),D(5,objective="按下公放键，说出是谁拉了闸"))
+    on("voice",{"flags":["bt_accuse"],"no":["bt_boss"]},{"shake":[1.5,.8]},D(1.5,**rad(["heng","我是衡律。将军，曾经。灯是罗莎关的，她要一张手术床。水是我倒的，我要让一台断电后仍会送餐的机器，替我选中一个人。诸位的交战守则里，有一条是写给餐车的吗？"],["yeduo","广播室在穹顶上面。我去关掉它。"],["yeduo","……这身盔甲，不是我在动。"])),D(3,objective="去穹顶，关掉广播"),D(1.5,when={"flags":["bt_lost_red"]},radio=[["hawk","赤环的近防舰离港了！"]]),D(1.5,when={"flags":["bt_lost_guild"]},radio=[["hawk","领航会的引航舰离港了！"]]),D(1.5,when={"flags":["bt_lost_church"]},radio=[["hawk","教团的屏障舰离港了！"]]))
+    on("bossin",{"enter":[D0+8,Y,D1,Y+30],"flags":["bt_accuse"],"no":["bt_boss"]},{"flag":"bt_dome"},{"unflag":["bt_l1"]},{"objective":"让叶铎停下来"},{"checkpoint":[D0-4,Y+1]},rad(["yeduo","躲开！它在认你胸口的席签！和那台斟酒机一样！"]),D(3,**B("sfltitan_yeduo","boss",[D0+66,Y+16],params={"tagline":True,"arena":[D0+2,D1-2],"statusSettings":{"stats":{"maxHealth":{"baseValue":1500}}}})),D(9,**rad(["wrench","建议：把席签夹到柱子上。枪认牌子，不认人。"])))
     for i,x in enumerate((D0+22,D1-34)):
-        k="bait%d"%(i+1); on(k,{"flags":["bt_never"]},{"lure":["boss",[x+2,Y+6],3.4]},D(2.8,shake=[1,1.2]),D(2.8,when={"no":["bt_l1"]},**{"group":"boss","order":"sfl_stagger","arg":{"time":3.5,"part":.4}}),D(2.8,when={"flags":["bt_l1"]},**{"group":"boss","order":"sfl_break"}),D(2.8,when={"no":["bt_l1"]},**rad(["yeduo","锁扣松了一半！再来一次！"])),D(3.4,flag="bt_l1"),D(12,send=["bt_post%d"%(i+1),"sfl_reset"]))
+        k="bait%d"%(i+1); on(k,{"flags":["bt_never"]},{"lure":["boss",[x+2,Y+6],3.4]},D(2.8,shake=[1,1.2]),D(2.8,when={"no":["bt_l1"]},**{"group":"boss","order":"sfl_stagger","arg":{"time":3.5,"part":.4}}),D(2.8,when={"flags":["bt_l1"]},**{"group":"boss","order":"sfl_break"}),D(2.8,when={"no":["bt_l1"]},**rad(["yeduo","左肩能动了！再来一次！"])),D(3.4,flag="bt_l1"),D(12,send=["bt_post%d"%(i+1),"sfl_reset"]))
     on("bosswin",{"dead":"boss","after":["bossin",8],"no":["bt_boss"]},{"flag":"bt_boss"},{"shake":[3,1.4]},D(1.5,place=[["bt_vilga",[D0+63,Y+2],-1]]),D(2,**rad(["yeduo","……它停了。谢谢你没有瞄准我。"],["hawk","站体在散架！所有人去泊位！等等，元帅呢？"])),D(2,objective="看看横梁底下的人"))
     on("saved",{"flags":["bt_saved"]},{"go":["bt_vilga",[D1+10,Y+2]]},{"objective":"乘护卫舰突围"}); on("sword",{"flags":["bt_sword"]},{"objective":"乘护卫舰突围"})
     on("restart",{"flags":["bt_never"]},{"unflag":ALL},{"clear":["boss"]},lit,load("off"),go(X0,60),{"send":[["bt_post1","bt_post2"],"sfl_reset"]},{"send":["bt_gate","sfl_open",False]},{"place":[["bt_vilga",[284,Y+2],-1]]},{"move":[40,Y+2]},{"checkpoint":[40,Y+1]},D(1.5,rearm=["hello","near","dark","two","voice","boss*","saved","sword"]))
@@ -257,8 +263,9 @@ def flight(out,world,sky):
     H2=416
     c=battles.arena(out,"scalesout",88,[(560,-30,"dread",dict(cut=(0,.5),scale=.8,red=True)),(2500,-30,"destroyer",dict(cut=(.2,1),scale=1.6))],"bt_end","InstanceWorld:sflmorningstar","返回晨星号",[
       {"objective":"离开正在解体的天平站","until":{"type":"reach","at":[420,L],"within":14},"alts":[
+        {"when":{"no":["bt_lost_red","bt_lost_guild","bt_lost_church"]},"radio":[["hawk","三方都回了应答。谁先带路？"]]},{"when":red,"radio":[["hawk","近防频道空了。第一轮得自己拦。"]]},{"when":guild,"radio":[["hawk","航标停在外圈。出港的路得自己认。"]]},
         {"when":not_(church),"barrier":16,"radio":[["priest","屏障舰在你前面。第一轮归我们挡，请直接飞过去。"]],"spawn":[g("gunboat",2,at=[760,L],jitter=[20,30],delay=1)]},
-        {"when":church,"radio":[["hawk","没有屏障舰！第一轮齐射冲你们来了，按住 Shift 举盾，贴着残骸走！"]],"spawn":[g("gunboat",4,at=[720,L],jitter=[30,40],delay=.5),g("fighter",4,delay=1)]}]},
+        {"when":church,"radio":[["hawk","护盾没有接力。第一轮齐射冲你们来了，按住 Shift 举盾，贴着残骸走，等它过去！"]],"spawn":[g("gunboat",4,at=[720,L],jitter=[30,40],delay=.5),g("fighter",4,delay=1)]}]},
       {"objective":"甩掉牵制弹和拦截机","start":[560,L],"until":{"type":"kill"},"spawn":[g("fighter",7,delay=2),g("gunboat",2,delay=9)],"alts":[
         {"when":not_(red),"radio":[["vilga","近防舰就位。牵制弹归我的人打，你专心对付飞机。"]]},
         {"when":red,"radio":[["hawk","近防舰走了。那些圆的会追着你跑，自己打掉！"]],"spawn":[g("mine",12,ahead=120,spread=50,delay=1),g("mine",8,ahead=120,spread=50,delay=10,side=-1)]}]},
@@ -269,7 +276,7 @@ def flight(out,world,sky):
        "spawn":[{"type":"sfltransport","count":1,"friendly":True,"at":[1240,L],"delay":3,"path":[[1500,L+20],[1700,real],[2100,real]],"params":{"facing":1,"pathSpeed":34}},g("fighter",5,delay=6)]},
       {"objective":"坚持到晨星号抵达","keep":True,"start":[1980,L],"radio":[["hawk","还有三十秒。抓紧点什么。"]],"spawn":[g("fighter",7,delay=2),g("gunboat",3,delay=12),g("morningstar",1,delay=20,near=[-760,66],nearGoal=[40,66],friendly=True,params={"invulnerable":True,"facing":1,"cruiseSpeed":150})],"until":{"type":"time","time":34},"alts":[
         {"when":{"flags":["bt_saved"]},"radio":[["vilga","这里是维尔嘉。赤环各舰，听我的，掩护那艘小船。"]]},{"when":{"flags":["bt_sword"]},"radio":[["enemy","……那把剑在你们船上？十一艘，跟上。不为别的，为那把剑。"]]}]}],
-      [["hawk","晨星号，全炮门，开火。各位代表，欢迎登船。"],["yiluo","瞄准头上的铅封，和铸炉的一样。我们知道下一站去哪儿了。"]],
+      [["hawk","晨星号，全炮门，开火。各位代表，欢迎登船。"],["yiluo","瞄准头上是铸炉的铅封。它认的是那块牌，哪怕椅子上没有人。"],["none","（铸炉每天收多少张这样的牌？）"]],
       build=gates)
     space(world,sky,"scalesout",c,(200,160,90))
 def maps(out,dump,world,sky):
