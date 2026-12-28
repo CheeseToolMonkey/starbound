@@ -39,6 +39,7 @@ world("sflbelt",[3840,416],416,sky((90,140,200),light=205),"/music/ocean-battle1
 c=battles.orbit(OUT)
 world("sflorbit",[3840,416],416,sky((150,150,190),light=205,planet={"pos":[.6,.22],"layers":[{"scale":0.34,"image":"/celestial/system/terrestrial/liquids/water.png?saturation=-90?brightness=-10"}]+[{"scale":0.34,"image":"/celestial/system/terrestrial/biomes/desert/maskie%d.png?saturation=-75?brightness=18"%i} for i in(3,2,1)]+[{"scale":0.34,"image":"/celestial/system/terrestrial/shadows/3.png"}]}),"/music/crystal-battle1-loop.ogg",c,0,True,biome="sflfleetspace",light=[130,125,125])
 import extra; extra.run(OUT,world,dump)
+import scenery; scenery.run(OUT,DW,dump)
 dump(IW,OUT,"/instance_worlds.config.patch"); dump(DW,OUT,"/dungeon_worlds.config.patch")
 
 art(True)

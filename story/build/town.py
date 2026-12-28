@@ -220,7 +220,7 @@ class Town(Arch):
             for r in range(3,h-gh-1,py):
                 for q in range(2,w-gw,px):
                     if cell[r,q] and cell[min(h-1,r+gh),min(w-1,q+gw)] and rng.random()<lt: cell[r:r+gh,q:q+gw][gl]=W[int(rng.integers(len(W)))]
-            y1=min(m.h,y0+h); sub=m.bg[y0:y1,x:x+w]; c=cell[:y1-y0]; free=(sub==0)&(c>0); sub[free]=c[free]; x+=w+int(rng.integers(*gap)) if gap[1]>gap[0] else w
+            y1=min(m.h,y0+h); sub=m.bg[y0:y1,x:x+w]; c=cell[:y1-y0]; free=(sub==0)&(c>0); sub[free]=c[free]; m.far.append((y0,x,free,c,(s.s["rib"],s.s["dark"]))); x+=w+int(rng.integers(*gap)) if gap[1]>gap[0] else w
     def billboard(s,cx,y,w,h,names,frame=None,mat=None):
         """framed panel on the back wall with signs on it"""
         S=s.s; s.oct(round(cx-w/2)-1,y-1,w+2,h+2,1,frame or S["rib"],fg=False); s.m.rect(round(cx-w/2),y,w,h,mat or S["dark"],"bg"); n=len(names)

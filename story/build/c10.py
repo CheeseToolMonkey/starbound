@@ -66,7 +66,7 @@ def maps(out,dump,world,sky):
     W,H=520,200; s=Level("sflmemseven","最后一次领航",W,H,dict(TITAN),19); m=s.m; Y=50; s.levels=[Y];
     m.rect(0,Y-10,W,10,TITAN["shell"]); m.rect(0,Y-1,W,1,TITAN["street"]); m.rect(0,Y+76,W,8,TITAN["shell"]); m.rect(0,Y,8,76,TITAN["shell"]); m.rect(W-8,Y,8,76,TITAN["shell"])
     for x in range(8,W-8,56): m.rect(x,Y,8,76,TITAN["rib"],"bg"); m.rect(x+8,Y,48,14,TITAN["back"],"bg"); m.rect(x+8,Y+58,48,18,TITAN["back"],"bg")
-    s.furnish(70,180,Y,18,"control"); s.furnish(200,300,Y,18,"server"); s.furnish(320,400,Y,18,"control"); m.start(40,Y+1); s.log(26,Y,"ark_home","mem_leave","sflbeacon"); s.log(440,Y,"mem7_helm","mem7","sflconsole"); s.who("saimi",456,Y,"mem7_s","mem7")
+    s.furnish(70,180,Y,18,"control"); s.furnish(200,300,Y,18,"server"); s.furnish(320,400,Y,18,"control"); s.mid("sflx_c10_dial",190,Y); m.start(40,Y+1); s.log(26,Y,"ark_home","mem_leave","sflbeacon"); s.log(440,Y,"mem7_helm","mem7","sflconsole"); s.who("saimi",456,Y,"mem7_s","mem7")
     s.enter("a",(150,Y,180,Y+12),{"radio":[["saimi","这艘船还没有造。你走路小心，前面第三块地板以后会松。"]]}); s.enter("b",(300,Y,330,Y+12),{"flag":"m7_walk"},{"radio":[["saimi","这里本来应该很害怕的。我每次都在这里害怕。今天没有。"]]}); s.first=[["none","舷窗外面全是星星，近得好像伸手就能碰到。"]]
     s.out(out,dump,world,sky,"/parallax/surface/arcana_illuminated.parallax",130,((10,10,40),(60,50,120)),"/music/voyager.ogg",ambient=.65,lights="cool",step=30)
     # seven generations
