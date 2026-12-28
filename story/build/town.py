@@ -299,7 +299,7 @@ class Town(Arch):
         m.air(16,f,W-32,h,S["dark"]); m.rect(16,f-1,W-32,1,S["street"]); m.rect(16,f-2,W-32,1,S["trim2"]); s.occ[f:f+h,16:W-16]=False
         m.rect(16,Y-6,W-32,5,S["mass"]); m.rect(16,Y-6,W-32,1,S["trim2"]); m.rect(16,Y-3,W-32,1,S["inset"])
         x=18; k=int(rng.integers(len(kinds))); st=[]
-        busy=[(l[0]-14,l[0]+20) for l in s.lifts if l[2]<=Y+2]+[(p[0]-8,p[0]+8) for p in s.m.places.values() if abs(p[1]-Y)<8]+[(a-1,a+c+1) for a,b,c,_ in s.houses if b==Y]
+        busy=[(l[0]-14,l[0]+20) for l in s.lifts if l[2]<=Y+2]+[(p[0]-8,p[0]+8) for p in s.m.places.values() if abs(p[1]-Y)<8]+[(a-1,a+c+1) for a,b,c,_ in s.houses if b==Y]+list(getattr(s,"avoid",[]))
         for want in(W*.14,W*.38,W*.62,W*.86):
             q=[a for a in range(24,W-34) if not any(a<v and a+8>u for u,v in busy) and not m.fg[Y:Y+8,a-1:a+9].any() and (m.fg[Y-1,a:a+8]>0).all()]
             if q:

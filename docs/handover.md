@@ -148,7 +148,7 @@ m 是同伴的往事，i 是千年间章，x 是需要玩家表态的危机。�
 
 1. 在 `story/build` 运行 `python3 build.py`，约 50 秒。
 2. 运行 `python3 check.py`，看到 `names ok` 才算通过。一个写错的物件名会让整张地图载入失败。
-3. 运行 `python3 pack.py`，生成 `out/StarforgedLegacy.pak`。
+3. 运行 `python3 pack.py`，生成 `out/StarforgedLegacy.pak`（主包）和 `out/StarforgedLegacyArt.pak`（美术包）。
 
 ### 检查
 
@@ -164,7 +164,7 @@ m 是同伴的往事，i 是千年间章，x 是需要玩家表态的危机。�
 
 ### 安装
 
-把 pak 放进 `<Starbound>\OpenStarbound\mods\`，先开 Steam，再重启游戏。Steam 没开时，创意工坊模组不会载入，游戏会报缺少 FrackinUniverse。经 Claude 传文件到电脑时，单个文件上限是 25 MB，现在的包是 24.3 MB，再增加内容就要拆包。
+把两个 pak 一起放进 `<Starbound>\OpenStarbound\mods\`，先开 Steam，再重启游戏。Steam 没开时，创意工坊模组不会载入，游戏会报缺少 FrackinUniverse。经 Claude 传文件到电脑时，单个文件上限是 25 MB，所以 0.8.0 起拆成主包和美术包。
 
 ## 踩过的引擎坑
 

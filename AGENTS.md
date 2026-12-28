@@ -25,7 +25,7 @@ Claude 承担约 80% 的工作。Codex 负责美术、绘画表现和剧情修�
 | 战舰 | `build/yard.py`、`fleet.py`、`art.py` | `src/monsters/sfl/ship.lua`、`src/vehicles`、`build/nav.py`、`battles.py` |
 | Boss 和机械 | `build/bosses.py`、`machines.py`、`pix.py` 的绘制部分 | `src/monsters/sfl/*.lua` |
 | 武器和特效 | `build/fx.py`、`arms_art.py` 的绘制部分 | `src/projectiles`、`src/scripts/sfl/arms.*` |
-| 建筑和装饰 | `docs/art/` 里的设计图，`build/decor.py`、`props.py`、`landmarks.py`、`sig_ark.py`、`sig_war.py` | `build/town.py`、`ms.py`、`k17.py`、`chapter1.py`、`arch.py`、`rooms.py`、`rooms2.py`、`own.py`、`dress.py`、`maplib.py`、`hub.py`、`chap.py`、`walk*.py` |
+| 建筑和装饰 | `docs/art/` 里的设计图，`build/decor.py`、`props.py`、`landmarks.py`、`sig_ark.py`、`sig_war.py` | `build/town.py`、`ms.py`、`k17.py`、`chapter1.py`、`arch.py`、`rooms.py`、`rooms2.py`、`own.py`、`dress.py`、`kit.py`、`maplib.py`、`hub.py`、`chap.py`、`walk*.py` |
 | 插画和界面 | `build/illus.py`、`portalmap.py`、界面图片 | `src/interface`、`build/vision.py` |
 | 构建和测试 | | `build/build.py`、`check.py`、`pack.py`、`tools/` |
 
@@ -54,7 +54,7 @@ Claude 承担约 80% 的工作。Codex 负责美术、绘画表现和剧情修�
 - 建筑不能只在 `house()` 上换参数。每个城区要有自己的结构和走法：Codex 出设计图，Claude 照图搭建。
 - 玩家没有任何移动科技也要走得通：身体宽 2 格、高 4 格，能跳 5 格高。
 - 不复制奥法秘境的图片和地图，只能按名字引用它的方块和物件。
-- 单个安装包不能超过 25 MB，现在是 24.5 MB。新增大图前先告诉 Claude，由它拆成两个包。
+- 单个安装包不能超过 25 MB。0.8.0 起拆成两个：主包 `StarforgedLegacy.pak` 现在 15.3 MB，美术包 `StarforgedLegacyArt.pak` 现在 9.9 MB。图片都进美术包，还有约 15 MB 余量。两个包必须一起装。
 
 ## 没有游戏素材时怎么看效果
 
