@@ -253,6 +253,7 @@ def run(out,dump):
             for v in range(3 if pc in MORE else 1):
                 n="sfld_%s_%s%s"%(key,pc,v or ""); a=own.get(n); glow=a and a["has_lit"]=="1"
                 write(out,dump,n,[paint(key,pc,v)],w,h,kind,tuple(c//2 for c in GCOL[S["g"]]) if glow else lum,a["name"] if a else T[key]+"的"+WORD[pc],NOTE[key],**k,**(dict(lit=glow) if a else {}))
+    import teahouse; teahouse.run(out,dump)
     for n,q in SIG.items(): write(out,dump,n,frames(q),q["w"],q["h"],q["kind"],q["light"] and (GCOL.get(q["light"]) or q["light"]),T[q["place"]],q["text"],q["cycle"])
 def frames(q):
     o=[]

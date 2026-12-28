@@ -367,14 +367,15 @@ class Town(Arch):
             if w<widths[0]-4: break
             if draw is None: draw=s.sections(); last=[]; crg=np.random.default_rng([int(x0),y,5]); used=s.__dict__.setdefault("built",{})
             room=min([q for q in(b[0]-2 if b else x1,x1) if q>=x]+[next((q[0]-2 for q in sorted(keep) if q[0]>x),x1)])-x; lim=min([d[2]-d[3] for d in s.decks if d[2]>y and d[0]<x+44 and d[1]>x-2]+[s.H-30])
-            fit=[(d,v) for d in draw for v in(False,True) if d["width"]<=room and y+d["height"]+8<=lim and (d["id"],v) not in last and d["id"]!=(last[-1][0] if last else None)]
+            fit=[(d,v) for d in draw for v in(False,True) if d["width"]+(9 if d.get("outside") else 0)<=room and not(d.get("outside") and used.get((d["id"],v))) and y+d["height"]+8<=lim and (d["id"],v) not in last and d["id"]!=(last[-1][0] if last else None)]
             if fit and (used and crg.random()<.6 or not used):
                 d,v=min(fit,key=lambda q:(used.get((q[0]["id"],q[1]),0)+.8*crg.random())); first=not any(i==d["id"] for i,_ in used); used[d["id"],v]=used.get((d["id"],v),0)+1; last=(last+[(d["id"],v)])[-3:]
                 w=d["width"]; rf=s.pick([r for r in roofs if y+d["height"]+2+dict(gable=max(4,w//4)+1,dome=int(w*.35)+5,pagoda=10,step=10,flat=6)[r]<=lim] or ["flat"]); kd=[pool[order[(k+i)%len(order)]] for i in range(4)]; k+=len(d["decks"])+1
                 if m_near(s,x,w,y+d["height"]): rf="flat"                               # eaves against a lift shaft would trap whoever lands there
+                if d.get("outside"): x+=6 if v else 2                                 # the balcony
                 s.section(x,y,d,kd,styles[k%len(styles)],rf,v,first); g=int(s.rng.integers(*gap))
-                if props: s.scatter(x+w+2,min(x1,x+w+g-1),y,props,.95,(0,2))
-                x+=w+g; continue
+                if props and not d.get("outside"): s.scatter(x+w+2,min(x1,x+w+g-1),y,props,.95,(0,2))
+                x+=w+g+(6 if d.get("outside") and not v else 0); continue
             n=int(s.rng.integers(*floors)); f=int(s.rng.integers(*fh)); kd=[]; rf=s.pick(list(roofs)); rh=dict(gable=max(4,w//4)+1,dome=int(w*.35)+5,pagoda=10,step=10,flat=6)[rf]
             top=min([d[2]-d[3] for d in s.decks if d[2]>y and d[0]<x+w+2 and d[1]>x-2]+[s.H-30])
             while n>1 and y+n*f+rh>top: n-=1
@@ -391,12 +392,15 @@ class Town(Arch):
         flip mirrors it; own=True places the drawn furniture, otherwise every level is furnished like any other room"""
         S=dict(s.s,**(st or {})); m=s.m; w,H=d["width"],d["height"]; hh=H+2; t=y+hh
         fx=lambda a,b:(x+w-b,x+w-a) if flip else (x+a,x+b)                       # a span of columns
+        out=d.get("outside")                                                     # drawn whole: eaves, balcony and every piece have their place
+        if out: import teahouse; S=teahouse.style(S); own=True
         m.rect(x,y,w,hh,S["back"],"bg"); m.rect(x+2,y,w-4,H,None)
         for a in(x,x+w-2): m.rect(a,y,2,hh,S["shell"]); m.rect(a,y,2,hh,S["shell"],"bg")
         m.rect(x,y+H,w,2,S["shell"]); m.rect(x,y+H,w,2,S["shell"],"bg"); m.rect(x+2,y+H+1,w-4,1,S["slab"]); m.rect(x+2,y-1,w-4,1,S["slab"])
         zones=[]; cuts=sorted(fx(a,b) for a,b,_,_ in d["walls"]); q=x+2
         for a,b in cuts+[(x+w-2,x+w-2)]: zones.append((q,a,0)); q=b
         zones+=[(*fx(a,b),h) for a,b,h in d["decks"]]
+        if out: zones=[(*fx(q[1],q[2]),q[3]) for q in d["rooms"]]
         for a,b,h in zones: s.panels(a,b,y+h,11,S)
         for a,b,h in((*fx(a,b),h) for a,b,h in d["decks"]):
             m.rect(a,y+h-1,b-a,1,S["slab"]); m.rect(a,y+h-2,b-a,1,S["edge"],"bg")
@@ -414,23 +418,26 @@ class Town(Arch):
             c=x0-2 if g>0 else x0; s.block(fx(c,c+2)[0],y+y0,2,5)
         for a,b,ww,wh in d["windows"]:                                              # open to the painted backdrop, with bars
             a,_=fx(a,a+ww); m.rect(a-1,y+b-1,ww+2,wh+2,S["frame"],"bg"); m.rect(a,y+b,ww,wh,None,"bg"); [m.rect(c,y+b,1,wh,S["frame"],"bg") for c in range(a+5,a+ww-2,6)]; m.rect(a,y+b+wh//2,ww,1,S["frame"],"bg") if wh>7 else None
+        if out: teahouse.finish(s,x,y,d,S,fx,flip,lambda n,a,b,q:s._set(n,a-dims(n)[0],b-min(0,dims(n)[1]),"left" if flip and q["anchor"]=="floor" else "right",{}))
         def ceiling(c,f): return next((r for r in range(f+2,t) if m.fg[r,c]),t-2)
         things=[]
         if own:
-            for a,h,n in d["objects"]: a,_=fx(a,a+dims(n)[2]-dims(n)[0]); s.put(n,a,y+h,"left" if flip else "right") and things.append((n,a-dims(n)[0],y+h))
+            for a,h,n in d["objects"]: a,_=fx(a,a+dims(n)[2]-dims(n)[0]); s.put(n,a,y+h,"left" if flip else "right",force=bool(out)) and things.append((n,a-dims(n)[0],y+h))
         for i,(a,b,h) in enumerate(zones):
             f=y+h; c=min(ceiling(c,f) for c in range(a+1,b-1)); top=ceiling((a+b)//2,f)
             [s.m.obj(q,min(f+7,ceiling(q,f)-1),"sfllight_warm") for q in range(a+5,b-3,10) if ceiling(q,f)-f>12 or ceiling(q,f)!=ceiling(q+1,f)]    # the lamps under a high ceiling do not reach the floor, and there are none under stairs
-            if own:
+            if out: s.m.obj((a+b)//2,min(f+7,ceiling((a+b)//2,f)-1),"sfllight_warm")
+            elif own:
                 for q in range(a+4,b-3,11): s.hang("sfld_%s_hang"%s.place,q,ceiling(q,f)); 
             else: s.furnish(a+1,b-1,f,min(c-f,10),kinds[i%len(kinds)].split("|")[0],home=(x,y),ceil=top)
         if own and things: s.drawn=getattr(s,"drawn",set())|{n for n,_,_ in things if "cabl" in n}
-        s.houses.append((x,y,w,hh)); s.roof(x,t,w,roof,S,False,x,x)
+        s.houses.append((x,y,w,hh)); out or s.roof(x,t,w,roof,S,False,x,x)
     def sections(s):
         """the cross-sections drawn for this district"""
         import json,os
         p="/home/user/starbound/docs/art/interiors/sections.json"; k=dict(homes="H",market="M").get(s.place)
-        return [d for d in json.load(open(p,encoding="utf-8")) if d["id"][0]==k] if k and os.path.exists(p) else []
+        L=[d for d in json.load(open(p,encoding="utf-8")) if d["id"][0]==k] if k and os.path.exists(p) else []
+        import teahouse; new={d["id"]:d for d in teahouse.house()}; return [new.get(d["id"],d) for d in L]
     # ---- people
     def person(s,x,y,char,**sc):
         import chars; s.m.npc(int(x),int(y)+3,chars.C[char]["species"],"sfl"+char,scriptConfig=sc)
