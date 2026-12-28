@@ -148,7 +148,7 @@ def run(out,dump,lifts=None):
         dump(base(n,desc,lightColor=list(li),lightPosition=[w//2,h//2],orientations=[{"imageLayers":[{"image":n+".png:default","fullbright":n[:7] in("sflscon","sflrose","sflglas","sflorb","sflwin1","sflwin2","sflchan","sflreac","sflcruc","sflglob")}],"imagePosition":[0,0],"spaces":[[w//2,h-1]] if "chand" in n else [[w//2,h*3//4]] if n in BIG[1:] else [[w//2,h//2]] if n[:7] in("sflscon","sflrose","sflglas","sflorb","sflwin1","sflwin2") else [[x,0] for x in range(w//4,w-w//4)],"anchors":[] if n in BIG else ["top"] if "chand" in n else ["background"] if n[:7] in("sflscon","sflrose","sflglas","sflorb","sflwin1","sflwin2") else ["bottom"],"renderLayer":"Object-8" if n in BIG else "Object-5","metaBoundBox":[0,0,w,h]}]),out,D+n+".object")
     for n,li in() if lifts else (("sfllight_warm",(236,208,164)),("sfllight_cool",(150,196,236)),("sfllight_fire",(255,164,92)),("sfllight_leaf",(214,176,240)),("sfllight_day",(240,238,220))):   # light without a lamp, for the depth of the great halls
         save(Image.new("RGBA",(8,8),(255,255,255,0)),out,D+n+".png"); dump({"frameGrid":{"size":[8,8],"dimensions":[1,1],"names":[["default"]]}},out,D+n+".frames")
-        dump(base(n,"",lightColor=list(li),orientations=[{"image":n+".png:default","imagePosition":[0,0],"spaces":[[0,0]],"anchors":["background"],"renderLayer":"Object-9"}]),out,D+n+".object")
+        dump(base(n,"",lightColor=list(li),orientations=[{"image":n+".png:default","imagePosition":[0,0],"spaces":[[0,0]],"anchors":[],"renderLayer":"Object-9"}]),out,D+n+".object")
     if not lifts: portalfiles(out,dump,D,base)
     for d,h in sorted(lifts or ()): column_files(out,dump,D,base,d,h)
 def portalfiles(out,dump,D,base):

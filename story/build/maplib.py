@@ -7,7 +7,7 @@ class Map:
     def __init__(s,w,h):
         s.places={}
         s.w,s.h=w,h; s.mats=[None]; s.fg=np.zeros((h,w),np.uint16); s.bg=np.zeros((h,w),np.uint16)
-        s.liq=np.zeros((h,w),np.uint8); s.liqs=[None]; s.ents={}; s.names={}; s.wires=[]
+        s.liq=np.zeros((h,w),np.uint8); s.liqs=[None]; s.ents={}; s.names={}; s.wires=[]; s.far=[]
     # --- tiles
     def mid(s,m):
         if m is None: return 0
@@ -59,8 +59,24 @@ class Map:
     def wire(s,g,pts):
         for (x,y) in pts: s.ent(x,y,["wire",{"group":g,"local":True}])
     # --- output
+    def clear_far(s):
+        """街后面的方块假楼只用来排布东西，存盘前拆掉，露出整幅远景（scenery.py、kit.py）。挂在上面的招牌和布景各留一块带边框的底板。"""
+        if not s.far: return
+        import anchors
+        gone=np.zeros(s.bg.shape,bool)
+        for y,x,free,c,_ in s.far: gone[y:y+free.shape[0],x:x+free.shape[1]]|=free&(s.bg[y:y+free.shape[0],x:x+free.shape[1]]==c)
+        rib,dark=s.far[0][4]; s.bg[gone]=0; keep=0
+        for (x,y),l in s.ents.items():
+            for e in l:
+                if e[0]!="object" or e[1].startswith("sfllight"): continue
+                O=anchors.orient(e[1])
+                if not O or not all("background" in o[0] for o in O): continue
+                q=O[0][1]; X=[x+i for i,_ in q]; Y=[y+j for _,j in q]; b=(slice(max(0,min(Y)-1),max(Y)+2),slice(max(0,min(X)-1),max(X)+2)); g=gone[b]
+                if not gone[slice(min(Y),max(Y)+1),slice(min(X),max(X)+1)].any(): continue
+                edge=np.ones(g.shape,bool); edge[1:-1,1:-1]=False; z=s.bg[b]; free=g&(z==0); z[free&edge]=s.mid(rib); z[free&~edge]=s.mid(dark); keep+=1
+        print("  far walls cleared",int(gone.sum()),"cells,",keep,"boards kept")
     def save(s,out,path,name,protected=True,extra=None):
-        PLACES[name]=s.places
+        PLACES[name]=s.places; s.clear_far()
         d=out+path; os.makedirs(d,exist_ok=True)
         # one picture for everything: the engine walks through every picture several times, so four pictures load four times as long
         bg=s.bg

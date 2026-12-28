@@ -82,7 +82,7 @@ def basket(out,dump):
         if i==1: p.poly([(16,35),(14,20),(20,15),(26,18),(28,35)],"ivory",bevel=2.5); p.poly([(28,35),(27,22),(34,17),(41,22),(42,35)],"bone",bevel=2.5); p.limb([(18,17),(24,17)],[1,1],"cloth",n=3)
         if i==2: p.box(8,24,40,4,"bone",bevel=1.5); p.poly([(14,24),(18,18),(38,18),(44,24)],"cloth",bevel=2); p.box(10,17,8,7,"steel",c=2,bevel=2)
         [p.box(x,24,3,12,"wood",bevel=1) for x in(2,14,26,38,51)]; p.box(0,31,56,5,"wood",c=1,bevel=2,base=4); S.paste(p.im(),(i*56,0))
-    S.save(out+D+"basket.png"); dump({"frameGrid":{"size":[56,40],"dimensions":[3,1],"names":[["empty","flour","guard"]]}},out,D+"basket.frames")
+    os.makedirs(out+D,exist_ok=True); S.save(out+D+"basket.png"); dump({"frameGrid":{"size":[56,40],"dimensions":[3,1],"names":[["empty","flour","guard"]]}},out,D+"basket.frames")
     r=Image.new("RGBA",(3,240)); [r.putpixel((x,y),((58,40,34,255),(196,164,116,255) if y%6<3 else (150,116,78,255),(58,40,34,255))[x]) for x in range(3) for y in range(240)]; r.save(out+D+"basketrope.png")
     dump({"animatedParts":{"stateTypes":{"load":{"default":"empty","states":{q:{} for q in("empty","flour","guard")}}},"parts":{
       "body":{"properties":{"centered":True,"offset":[0,1.9],"zLevel":2},"partStates":{"load":{q:{"properties":{"image":D+"basket.png:"+q}} for q in("empty","flour","guard")}}},
