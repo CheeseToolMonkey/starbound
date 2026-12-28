@@ -7,6 +7,7 @@ PAD=(90,90)    # 上下各补多少行，左右各补多少列，防止看到图
 SIDE=100
 MID=100        # 地图半高处，屏幕中心对着图里的第几行（从下往上数）
 DIM=dict(foot=.86,space=.72,sflyard=.5)   # 压暗一点：人物、弹幕和提示要比背景亮
+SAME=dict(sflscales="sflbalance",sflscalesout="sflbreakout")   # 试玩样板用同一处地方的远景
 SKIP=set()     # 暂时不换远景的世界
 def folder(): return next((p for p in ART if os.path.isdir(p)),None)
 def extend(a,dim):
@@ -30,7 +31,7 @@ def run(out,worlds,dump):
     B={}
     for p in glob.glob(out+"/biomes/*/*.biome"): q=json.load(open(p,encoding="utf8")); B[q["name"]]=q
     for e in worlds:
-        w=e["path"][1:]; f=(d or "")+w+".png"
+        w=e["path"][1:]; f=(d or "")+SAME.get(w,w)+".png"
         if not d or w in SKIP or not os.path.exists(f): continue
         v=e["value"]; b=B.get(v.get("biome"))
         if not b: print("  ! no biome of our own for",w,v.get("biome")); continue

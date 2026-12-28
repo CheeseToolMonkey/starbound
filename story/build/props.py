@@ -118,7 +118,7 @@ def run(out,dump):
         a.save(out+D+n+".png"); b.save(out+D+n+"_lit.png"); m=a.copy(); m.alpha_composite(b); m.save(out+D+n+"_full.png")
         for s in("","_lit","_full"): dump({"frameGrid":{"size":[w*8,h*8],"dimensions":[2,1],"names":[["idle","used"]]}},out,D+n+s+".frames")
         dump({"objectName":n,"rarity":"Common","printable":False,"category":"decorative","price":0,"description":"……","shortdescription":"剧情物件","race":"generic","inventoryIcon":n+"_full.png:idle","unbreakable":True,"smashable":False,
-          "interactive":True,"lightColor":[70,120,140] if n=="sflhatch" else [0,0,0],"flickerPeriod":0,
+          "interactive":True,"lightColor":[70,120,140] if n=="sflhatch" else [0,0,0] if n.startswith("sflt") and n!="sflthumper" else [80,80,80],   # 闪烁周期写 0 会让它发白光
           "orientations":[{"image":n+"_full.png:idle","imagePosition":[0,0],"spaces":[[x,y] for x in range(w) for y in range(h)],"anchors":list(an),"renderLayer":"Object-3" if n=="sflhatch" else "Object+2"}],
           "animation":"/objects/sfl/prop.animation","animationParts":{"prop":D+n+".png","lit":D+n+"_lit.png"},"animationPosition":[0,0],"scripts":["/objects/sfl/prop.lua"],"scriptDelta":5},out,D+n+".object")
 if __name__=="__main__":

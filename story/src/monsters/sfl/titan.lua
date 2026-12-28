@@ -34,6 +34,11 @@ function init()
     animator.playSound("break")
     shake(0.8, 1.5)
   end)
+  -- 识别牌被夹到别处：枪口跟着牌子走，立刻朝那里开火。
+  message.setHandler("sfl_lure", function(_, _, h)
+    self.lure = {at = h.at, till = self.t + h.time}
+    self.co, self.force, self.hold, self.push, self.rest = nil, "fan", nil, nil, 0
+  end)
   message.setHandler("sfl_titan", function() return {phase = self.phase, name = self.now, hp = status.resourcePercentage("health")} end)
   message.setHandler("sfl_try", function(_, _, n) self.co, self.force, self.hold, self.push = nil, n, nil, nil self.rest = 0 end)
   pose(0)
@@ -44,7 +49,10 @@ function die() end
 
 -- ---- 小工具
 function me() return mcontroller.position() end
-function prey() return self.id and world.entityExists(self.id) and world.entityPosition(self.id) end
+function prey()
+  if self.lure and self.t < self.lure.till then return self.lure.at end
+  return self.id and world.entityExists(self.id) and world.entityPosition(self.id)
+end
 function aim(from)
   local p = prey() or vec2.add(me(), {0, -10})
   local d = world.distance(p, from or me())
