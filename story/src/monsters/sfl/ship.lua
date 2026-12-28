@@ -34,6 +34,8 @@ function init()
   local nav = config.getParameter("nav")
   self.nav = nav and sflNav.new(nav)
   animator.setGlobalTag("mark", "")
+  -- 同一套部件的另一种外观，图片文件名前面多一段
+  animator.setGlobalTag("skin", config.getParameter("skin", ""))
   if animator.hasSound("engine") then animator.playSound("engine", -1) end
 
   message.setHandler("sfl_mark", function(_, _, t) self.marked = t end)

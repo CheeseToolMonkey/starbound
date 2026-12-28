@@ -22,9 +22,18 @@ def dock(m,x,y):
     m.both(x,y-3,34,3,"steelmetal"); m.both(x-2,y-3,3,16,"steelmetal"); m.rect(x+1,y,30,9,"metallicbrick","bg"); m.both(x,y+9,30,2,"steelmetal")
     for i in range(4): m.rect(x+6+i*7,y,1,9,"rustymetal","bg")
 SHAPES={}
+def finished(name):
+    """Codex 重绘的舰体；大船分成几片，从左到右拼回去"""
+    d=next((p for p in(os.path.dirname(os.path.abspath(__file__))+"/../../docs/art/fleet/monsters/sfl/","/home/user/starbound/docs/art/fleet/monsters/sfl/") if os.path.isdir(p)),None)
+    if not d or name=="ark_short": return None
+    L=[d+name+".png"] if os.path.exists(d+name+".png") else [d+"%s_%d.png"%(name,i) for i in range(9) if os.path.exists(d+"%s_%d.png"%(name,i))]
+    if not L: return None
+    I=[Image.open(p).convert("RGBA") for p in L]; o=Image.new("RGBA",(sum(i.width for i in I),I[0].height)); x=0
+    for i in I: o.paste(i,(x,0)); x+=i.width
+    return o
 def hulk(m,x,y,name,seed,cut=(0,1),flip=False,red=False,scale=1.,dmg=.36,roll=0):
     """the carcass of a painted ship in blocks: torn ends, open ribs, lit nowhere. x, y = lower left cell; cut = part of the length that is left"""
-    if name not in SHAPES: SHAPES[name]=fleet.cached(name)[0]
+    if name not in SHAPES: SHAPES[name]=finished(name) or fleet.cached(name)[0]
     im=SHAPES[name]; im=im.resize((round(im.width*scale/8),round(im.height*scale/8)),Image.BOX)
     if flip: im=im.transpose(Image.FLIP_LEFT_RIGHT)
     if roll: im=im.rotate(roll,expand=True,resample=Image.BILINEAR)

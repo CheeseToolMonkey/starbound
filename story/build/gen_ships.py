@@ -124,8 +124,8 @@ def ships(out):
             for img,ox in tiled(im,out,MS+n): layers.append((img,[ox,0],["body"],1))
             for img,ox in tiled(li,out,MS+n+"lit"): layers.append((img,[ox,0],["body"],2))
         ship["scale"]=1
-        parts={"p%d"%i:{"properties":{"zLevel":z,"offset":o,"transformationGroups":g,"fullbright":True},"partStates":{"body":{"idle":{"properties":{"image":img+("<mark>" if z in(1,3) else "")}}}}} for i,(img,o,g,z) in enumerate(layers)}
-        an={"globalTagDefaults":{"mark":""},"animatedParts":{"stateTypes":{"body":{"default":"idle","states":{"idle":{}}}},"parts":parts},
+        parts={"p%d"%i:{"properties":{"zLevel":z,"offset":o,"transformationGroups":g,"fullbright":True},"partStates":{"body":{"idle":{"properties":{"image":(img.replace(MS,MS+"<skin>") if n in("dread","platform") else img)+("<mark>" if z in(1,3) else "")}}}}} for i,(img,o,g,z) in enumerate(layers)}
+        an={"globalTagDefaults":{"mark":"","skin":""},"animatedParts":{"stateTypes":{"body":{"default":"idle","states":{"idle":{}}}},"parts":parts},
             "transformationGroups":{"body":{"interpolated":True},"barrel":{"interpolated":True}},"effects":{"blink":{"type":"flash","time":0,"directives":"fade=ffffff;0.5"}},
             "particleEmitters":{"smoke":{"active":False,"emissionRate":min(60,8+w),"offsetRegion":[-w*.6,-h*.5,w*.6,h*.5],"particles":[{"particle":"burningvehiclesmokefront"}]},"stun":{"active":False,"emissionRate":30,"offsetRegion":[-w*.5,-h*.5,w*.5,h*.5],"particles":[{"particle":"boosterblue"}]}},
             "sounds":{"fire":["/sfx/gun/plasma_mp1.ogg","/sfx/gun/plasma_mp2.ogg"],"heavy":["/sfx/gun/omnicannon_shot3.ogg"],"missile":["/sfx/gun/omnicannon_shot1.ogg"],"charge":["/sfx/interface/mech_energy_low.ogg"]}}

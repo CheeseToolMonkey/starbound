@@ -5,6 +5,27 @@ import gen_ships, battles
 from battles import sky
 dump=gen_ships.dump
 gen_ships.ships(OUT)
+# Codex 交付的成品图：docs/art/<主题>/ 下面按模组里的相对路径放，覆盖画图脚本的输出
+import glob
+from PIL import Image
+ROOTS=sorted({os.path.realpath(p) for p in glob.glob(os.path.dirname(os.path.abspath(__file__))+"/../../docs/art/*/")+glob.glob("/home/user/starbound/docs/art/*/")})
+def art(tell):
+    """画完舰船后先盖一次，船坞里的船架要用新图；全部画完后再盖一次，这次才报缺少和尺寸不符"""
+    for root in ROOTS:
+        for f in glob.glob(root+"/*/**/*.png",recursive=True):
+            q=OUT+"/"+os.path.relpath(f,root)
+            if not os.path.exists(q):
+                if tell: print("  ! art without a place in the mod:",os.path.relpath(f,root))
+                continue
+            a,b=Image.open(f).size,Image.open(q).size
+            if a!=b:
+                if tell: print("  ! art of another size:",os.path.relpath(f,root),a,"instead of",b)
+                continue
+            shutil.copy(f,q)
+art(False)
+# 裁定者：和赤冕、灰冕同一套部件，只换外观
+for root in ROOTS:
+    for f in glob.glob(root+"/arbiter_*.png"): shutil.copy(f,OUT+"/monsters/sfl/"+os.path.basename(f))
 dump({"sflflat":["linear","clamp",[0,1],[100,1]]},OUT,"/leveling/sfl.functions")
 IW,DW=[],[]
 def world(name,size,height,sk,music,center,gravity=80,space=False,**k):
@@ -20,14 +41,5 @@ world("sflorbit",[3840,416],416,sky((150,150,190),light=205,planet={"pos":[.6,.2
 import extra; extra.run(OUT,world,dump)
 dump(IW,OUT,"/instance_worlds.config.patch"); dump(DW,OUT,"/dungeon_worlds.config.patch")
 
-# Codex 交付的成品图：docs/art/<主题>/ 下面按模组里的相对路径放，覆盖画图脚本的输出
-import glob
-from PIL import Image
-for root in sorted({os.path.realpath(p) for p in glob.glob(os.path.dirname(os.path.abspath(__file__))+"/../../docs/art/*/")+glob.glob("/home/user/starbound/docs/art/*/")}):
-    for f in glob.glob(root+"/*/**/*.png",recursive=True):
-        q=OUT+"/"+os.path.relpath(f,root)
-        if not os.path.exists(q): print("  ! art without a place in the mod:",os.path.relpath(f,root)); continue
-        a,b=Image.open(f).size,Image.open(q).size
-        if a!=b: print("  ! art of another size:",os.path.relpath(f,root),a,"instead of",b); continue
-        shutil.copy(f,q)
+art(True)
 import maplib; dump(maplib.PLACES,OUT,"/scripts/sfl/places.config")
