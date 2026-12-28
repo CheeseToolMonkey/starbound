@@ -5,7 +5,7 @@ D="/objects/sfl/morningstar/"
 ART=os.path.dirname(os.path.abspath(__file__))+"/../src"+D
 CSV=[os.path.dirname(os.path.abspath(__file__))+"/../../docs/art/morningstar-kit/placement.csv","/home/user/starbound/docs/art/morningstar-kit/placement.csv"]
 # 图层：大件在船和人后面，小件在它们前面，地板包边盖在地砖上
-LAYER=dict(gantry="Object-12",diner="Object-12",loft="Object-12",sail="Object-13",bridge="Object-11",weld="Object+4",steam="Object+4",edge="ForegroundTile+2",pot="Object-3",bowls="Object-3")
+LAYER=dict(gantry="Object-12",diner="Object-12",loft="Object-12",sail="Object-13",bridge="Object-11",weld="Object+4",steam="Object+4",edge="ForegroundTile+2",pot="Object-3",bowls="Object-3",returnedbowls="Object-3",arkrib="Object-15",medramp="Object-14",**{"quay%d"%i:"ForegroundTile+2" for i in(7,10,28,33,40,48)})
 CYCLE=dict(weld=.33,steam=1.0)
 # 灯泡附近补一点局部暖光：相对左下角的格子
 LIGHT=dict(gantry=((15,49),(34,49),(52,49),(3,17),(65,17)),diner=((28,15),(40,15),(56,15),(30,25),(44,25),(57,25),(11,46),(62,46)),loft=((38,36),(55,36)),bridge=((16,4),(43,2),(70,2),(90,4)),sail=((10,5),(26,3),(42,3),(58,5)),post=((2,5),),duck=((2,6),),supper=((4,5),),weld=((3,3),),pot=((2,2),))
@@ -21,7 +21,7 @@ def run(out,dump):
             return {s:{"properties":{"image":D+img},**({"frameProperties":{"image":[D+img+":%d"%i for i in range(4)]}} if c else {})} for s in("idle","used")}
         parts={"prop":{"properties":{"centered":False,"zLevel":0,"transformationGroups":["body"],"fullbright":n=="weld"},"partStates":{"prop":frames(n+".png")}}}
         if lit: parts["lit"]={"properties":{"centered":False,"zLevel":1,"transformationGroups":["body"],"fullbright":True},"partStates":{"prop":frames(n+"_lit.png")}}
-        dump({"animatedParts":{"stateTypes":{"prop":{"default":"idle","states":{s:({"frames":4,"cycle":c,"mode":"loop"} if c else {}) for s in("idle","used")}}},"parts":parts},"transformationGroups":{"body":{"interpolated":True}},
+        dump({"animatedParts":{"stateTypes":{"prop":{"default":"idle","states":{"off":{},**{s:({"frames":4,"cycle":c,"mode":"loop"} if c else {}) for s in("idle","used")}}}},"parts":parts},"transformationGroups":{"body":{"interpolated":True}},
           "sounds":{"move":["/sfx/objects/wooden_elevator_hit.ogg"]}},out,D+n+".animation")
         sw,sh=SPACE.get(n,(1,1))
         dump({"objectName":"sflk_"+n,"rarity":"Common","printable":False,"category":"decorative","price":0,"description":"","shortdescription":"晨星号","race":"generic","inventoryIcon":"/objects/sfl/sflblackbox_full.png:idle","unbreakable":True,"smashable":False,"interactive":False,
@@ -44,7 +44,9 @@ def table():
     raise SystemExit("没有找到 docs/art/morningstar-kit/placement.csv")
 # 摆放表里要额外带参数的行：(贴图, 左, 下) -> 参数
 EXTRA={("winch",906,90):dict(uid="mk_winch",dialog="mk_winch"),("coupling",904,68):dict(uid="mk_bench",dialog="mk_bench"),("basket",931,75):dict(uid="mk_basket",track="mk_fed",shift=[-3,15]),
-       ("pot",693,49):dict(uid="mk_pot"),("duck",932,46):dict(uid="dock_duck",dialog="dock_duck")}
+       ("pot",693,49):dict(uid="mk_pot"),("returnedbowls",916,90):dict(track="mk_fed",appear=True),("duck",932,46):dict(uid="dock_duck",dialog="dock_duck")}
+# 跟着剧情标记出现的件，不写在摆放表里
+LATER=[dict(world="sflmsmarket",texture="returnedbowls",left=916,bottom=90,width=4,height=3,variant="")]
 def place(s,world):
     """只挑空格子放锚点，图按摆放表的位置画；灯另放。"""
     import anchors
@@ -54,7 +56,7 @@ def place(s,world):
             if e[0]!="object": continue
             for o in anchors.orient(e[1])[:1]: used|={(x+i,y+j) for i,j in o[1]}
     def free(x,y,w=1,h=1): return all(0<=x+i<m.w and 0<=y+j<m.h and not m.fg[y+j,x+i] and (x+i,y+j) not in used for i in range(w) for j in range(h))
-    for r in table():
+    for r in table()+LATER:
         if r["world"]!=world or r["variant"]=="repair": continue
         n=r["texture"]; x,y,w,h=(int(r[k]) for k in("left","bottom","width","height")); e=EXTRA.get((n,x,y),{}); sw,sh=SPACE.get(n,(1,1)) if e.get("dialog") else (1,1)
         c=[(abs(a-x-(w-sw)//2)+abs(b-y)*2,a,b) for a in range(x-3,x+w+3-sw+1) for b in range(y-3,y+h+4-sh) if free(a,b,*(SPACE.get(n,(1,1))))]

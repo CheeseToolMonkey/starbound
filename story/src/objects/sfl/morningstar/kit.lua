@@ -9,6 +9,12 @@ function init()
   message.setHandler("sfl_nudge", function(_, _, a) self.nudge, self.t = a, 0 script.setUpdateDelta(1) end)
   if not self.p.track then script.setUpdateDelta(0) end
   pose(storage.on and self.p.shift or {0, 0}, 0)
+  show()
+end
+
+-- 标记亮了才出现的件
+function show()
+  if self.p.appear then animator.setAnimationState("prop", storage.on and "idle" or "off") end
 end
 
 function onInteraction(args)
@@ -53,7 +59,7 @@ function follow(dt, rest)
     end
   end
   if self.look and self.look:finished() then
-    if self.look:succeeded() and self.look:result() then storage.on = self.look:result()[self.p.track] == true end
+    if self.look:succeeded() and self.look:result() then storage.on = self.look:result()[self.p.track] == true show() end
     self.look = nil
   end
   self.poll = self.poll - dt
