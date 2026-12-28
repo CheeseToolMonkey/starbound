@@ -53,12 +53,12 @@ def spot(s,w=36,want=None,y=None):
         if best is None or d<best[0]: best=(d,x)
     return best and best[1]
 def build(out,dump,world,sky):
-    import chap
+    import chap, kit
     P=out+"/parallax/images/"; inner(out,dump); st=[]; import maplib
     for i,(key,name,text,top,hor,light,music,glow,folk,shops,lines,first) in enumerate(D):
         s=ms.D[key](); w=WORLD[key]; Y=s.levels[0]; m=s.m; ms.below(s); s.link()
         # portal
-        x=spot(s,want={"dock":930,"bridge":540}.get(key)); assert x,key+": no room for the portal"
+        x=spot(s,want={"dock":1050,"bridge":540}.get(key)); assert x,key+": no room for the portal"
         s.clear(x+2,Y,32,31); s.mid("sflportal",x+18,Y,uid="ark_portal",force=True,reuse=True,portal=i); s.block(x+2,Y,32,31); st.append({"name":name,"text":text,"world":w,"at":[x+20,Y+3]})
         # gates
         for side,j in((0,i-1),(1,i+1)):
@@ -76,6 +76,7 @@ def build(out,dump,world,sky):
         q=[h for h in s.houses if h[1]==Y]; q=sorted(q,key=lambda h:abs(h[0]-x))
         for (t,sp),h in zip(shops,q[1:]): s.folk(h[0]+h[2]//2,Y,t,sp)
         bad=anchors.check(m,name,prune=True,quiet=True)
+        if key in("dock","market"): kit.place(s,w); bad+=anchors.check(m,name,prune=True,quiet=True)
         for b in bad: print("  ark",name,*b)
         if key!="dock": m.start(s.W//2 if m.fg[Y-1,s.W//2] and not m.fg[Y:Y+5,s.W//2].any() else x+20,Y+1); 
         S0=[k for k,v in m.ents.items() if ["playerstart"] in v][0]; cell=[S0[0],S0[1]+6]; m.stage(*cell,"sflscene","director",scene="/scripts/sfl/scene_%s.config"%w,cell=cell)
@@ -93,12 +94,16 @@ def build(out,dump,world,sky):
         if q["key"]=="dock":
             ev+=[{"id":"first","when":{"flags":["p_belt"],"no":["p_dock"]},"act":[{"flag":"p_dock"},{"delay":1.5,"radio":[["none","晨星号。从船尾到船头，十一公里，十二个城区。你的船滑进船坞的时候，三层泊位上的人都停下手里的活，看着它。"],["hawk","欢迎登船。舰桥在最前面，离你九公里。走进蓝色的传送门，选“舰桥”。"],["wrench","也可以走过去，每个城区两头都有闸门。上一个这么干的人，路上结了婚。"]]}]},
                  {"id":"back","when":{"flags":["c1_vision"],"no":["c1_done"]},"act":[{"delay":1.5,"radio":[["hawk","到舰桥来。把你看见的，一样一样告诉我。"]]}]}]
-        elif q["first"]: ev.append({"id":"see","when":{"no":["see_"+q["key"]]},"act":[{"flag":"see_"+q["key"]},{"delay":1.2,"radio":[["none",q["first"]]]}]})
+        if q["key"]=="market":
+            shake=lambda u,**a:{"send":[u,"sfl_nudge",a]}
+            ev+=[{"id":"mk_pull","when":{"flags":["mk_never"]},"act":[shake("mk_basket",shift=[0,3],time=2.4),shake("mk_pot",angle=38,time=2.4),{"delay":2.6,"rearm":["mk_pull"]}]},{"id":"mk_swap","when":{"flags":["mk_never"]},"act":[shake("mk_pot",shift=[0,.6],time=.8)]},
+                 {"id":"mk_up","when":{"flags":["mk_never"]},"act":[{"delay":3.5,"radio":[["none","（焊工摘下手套，用两只手端起碗。）"]]}]}]
+        if q["key"]!="dock" and q["first"]: ev.append({"id":"see","when":{"no":["see_"+q["key"]]},"act":[{"flag":"see_"+q["key"]},{"delay":1.2,"radio":[["none",q["first"]]]}]})
         dump({"events":ev},out,"/scripts/sfl/scene_%s.config"%q["w"])
         n=q["w"][3:]; top,hor,lt=q["sky"]; dump({"name":"sflin"+q["key"],"friendlyName":"晨星号","airless":False,"mainBlock":"exousia_tile21","subBlocks":[],"parallax":"/parallax/sfl/in%s.parallax"%q["key"],"spawnProfile":{"groups":[],"monsterParameters":{}},"statusEffects":[],"hueShiftOptions":[0]},out,"/biomes/surface/sflin%s.biome"%q["key"])
         tint="%02x%02x%02x"%tuple(min(255,int(60+v*1.0)) for v in hor); space=q["key"] in("dock","garden","bridge"); L=lambda k,p,**e:{"kind":k,"nohueshift":True,"repeatY":True,"parallax":p,**e}
         sp=json.load(open("/home/user/osb/run/assets/packed/parallax/space/space.parallax"))["layers"]
-        dump({"layers":sp if space else [L("sflinner1",3.2,directives="?multiply=%sff"%tint),L("sflinner2",5.5,directives="?multiply=%sff"%tint)]},out,"/parallax/sfl/in%s.parallax"%q["key"])
+        dump({"layers":[kit.backdrop("dock",850)] if q["key"]=="dock" else [kit.backdrop("market",800)] if q["key"]=="market" else sp if space else [L("sflinner1",3.2,directives="?multiply=%sff"%tint),L("sflinner2",5.5,directives="?multiply=%sff"%tint)]},out,"/parallax/sfl/in%s.parallax"%q["key"])
         z=sky(hor,light=lt,**({"planet":{"pos":[.7,.62],"layers":[{"scale":.16,"image":"/celestial/system/gas_giant/gas_giant_base.png?hueshift=190"},{"scale":.16,"image":"/celestial/system/gas_giant/gas_giant_clouds_0.png?hueshift=200?addmask=/celestial/system/gas_giant/gas_giant_dynamics/3.png+/celestial/system/gas_giant/gas_giant_dynamics/29.png"},{"scale":.16,"image":"/celestial/system/gas_giant/shadows/3.png"}]}} if space else {}))
         if not space: z["skyType"]="atmospheric"; z["surfaceLevel"]=60; z["spaceLevel"]=4000; z["skyColoring"].update({t+"Colors":[list(top),list(hor)] for t in("morning","day","evening","night")})
         world(q["w"],[s.W,s.H],s.H,z,q["music"],c,80,threat=1,biome="sflin"+q["key"],light=[int(lt*.62)]*3,inst={"beamUpRule":"Anywhere","worldProperties":{"nonCombat":True}})

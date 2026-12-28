@@ -60,17 +60,17 @@ def market():
     s.street_rooms(20,530,T[0],shops+up,floors=(3,5),**kw); s.street_rooms(1042,W-20,T[0],shops+up,floors=(3,5),**kw)
     s.street_rooms(20,360,T[1],up,floors=(3,5),**kw); s.street_rooms(394,520,T[1],up,floors=(3,7),**kw); s.street_rooms(1064,1190,T[1],up,floors=(3,7),**kw); s.street_rooms(1222,W-20,T[1],up,floors=(3,5),**kw)
     s.street_rooms(20,358,T[2],up+shops,floors=(3,8),**kw); s.street_rooms(1222,W-20,T[2],up+shops,floors=(3,8),**kw)
-    s.person(700,Y,'siya',uid='sfl_siya',dialogId='siya_ms'); s.put('lu:chair_3',704,Y); s.block(694,Y,10,8)
-    # the night square: food stalls round the tower of signs
-    y=Y; s.m.rect(752,y,76,230,E_+"10","bg"); s.m.rect(748,y,4,240,O_+"14","bg"); s.m.rect(828,y,4,240,O_+"13","bg"); 
-    for i in range(16): s.m.rect(754,y+18+i*14,72,2,E_+"15","bg")
-    for i in range(15): [s.pin(neon[(i*3+j)%len(neon)],766+j*24,y+21+i*14) for j in range(3)]
-    s.oct(738,y+232,104,20,6,E_+"17",fg=False); s.oct(742,y+236,96,12,4,E_+"18",fg=False); s.pin("mi:neonSign_2",790,y+239)
-    s.scatter(572,1000,y,["lu:chair_3","lu:chair_4","as:deco_3","as:deco_4","gi:deco_3","ru:deco_11","ru:deco_12","nt:stall_1","nt:stall_2","st:deco_6","as:vendor_1","mi:metroBench","lu:light_3","lu:deco_4"],1,(1,4))
-    for a,b,yy in((640,940,T[0]),(520,1060,T[1])): s.bridge(a,b,yy); 
-    for k in range(9): s.mid(["mi:flyingCar_1","mi:flyingVan_1","mi:flyingCarBetter_1","mi:flyingCar_3","mi:flyingCar_5"][k%5],600+k*48,Y+[72,96,142,186,210,160,128,200,84][k],force=True)
-    s.skyline(14,W-14,Y,170,300,[E_+"22",O_+"9",E_+"18",HO+"6"],[O_+"13",O_+"14",E_+"28",O_+"14"],lit=.45)
-    for x,y0 in((640,Y+30),(930,Y+30),(560,T[0]+20),(1030,T[0]+24)): s.pin("mi:tallSign_1",x,y0)
+    s.person(700,Y,'siya',uid='sfl_siya',dialogId='siya_ms'); s.block(610,Y,380,76); s.avoid=[(608,992)]
+    # 夜市中段，照 Codex 的剖面手工搭：主路 46，艇顶和桥 90，修理台 68
+    wood=dict(s.s,plat=P_+"kuromatsuPlatform",edge=LU+"8"); old=s.s; s.s=wood
+    s.flight(616,Y,44,1); s.bridge(660,754,90,False)
+    for a,b,y in((754,768,89),(768,782,88),(782,794,87),(794,806,86),(806,818,87),(818,832,88),(832,846,89)): m.rect(a,y-1,b-a,1,wood["plat"])
+    s.bridge(846,940,90,False); s.bridge(850,963,68,False); s.flight(983,Y,44,-1)
+    s.s=old; m.rect(640,T[0]-1,300,1,old["plat"]); s.bridge(520,1060,T[1])
+    for x in(660,752,848,938): m.rect(x,91,1,12,E_+"15","bg")            # 吊着桥面的细柱
+    for k in range(6): s.mid(["mi:flyingCar_1","mi:flyingVan_1","mi:flyingCarBetter_1","mi:flyingCar_3","mi:flyingCar_5"][k%5],600+k*72,Y+[142,186,210,160,128,200][k],force=True)
+    for a,b in((14,628),(972,W-14)): s.skyline(a,b,Y,170,300,[E_+"22",O_+"9",E_+"18",HO+"6"],[O_+"13",O_+"14",E_+"28",O_+"14"],lit=.45)   # 中段留空，看得见远处的船壳城
+    for x,y0 in((560,T[0]+20),(1030,T[0]+24)): s.pin("mi:tallSign_1",x,y0)
     s.ends(Y); return s
 def races():
     """seven peoples, seven ways to build a street"""
@@ -118,7 +118,7 @@ def dock():
     s.shaft(346,Y,T3,(T1,T2)); s.shaft(1292,Y,T3,(T1,T2)); s.bridge(371,470,T1,False); s.flight(464,T1,6,1); s.bridge(1190,1289,T1,False); s.flight(1195,T1,6,-1); s.bridge(371,560,T2,False); s.flight(545,T2,16,1); s.bridge(1100,1289,T2,False); s.flight(1115,T2,16,-1)
     # berths: ships in cradles, cranes behind them
     k=0
-    for y,xs in((Y,(440,540,1000,1100,1210)),(T1+6,(520,640,790,900,1030,1130)),(T2+16,(620,760,900,1040))):
+    for y,xs in((Y,(440,540,1100)),(T1+6,(520,640,790,900,1030,1130)),(T2+16,(620,760,900,1040))):
         for x in xs:
             for q in(-34,30): m.rect(x+q,y,4,54,E_+"15","bg"); m.rect(x+q+1,y,1,54,AU+"4","bg")
             m.rect(x-42,y+54,84,4,E_+"17","bg"); m.rect(x-42,y+56,84,1,AU+"12","bg"); m.rect(x-3,y+34,5,20,E_+"10","bg")
@@ -126,8 +126,11 @@ def dock():
     s.scatter(476,1186,T1+6,["au:storage_3","wo:container_4","au:crafting_1" if 0 else "au:storage_9","or:model_2" if 0 else "au:deco_8","wo:deco_16","xh:storage_4"],.9,(1,5)); s.scatter(566,1096,T2+16,["au:storage_3","wo:container_4","au:storage_9","au:deco_8","wo:deco_16"],.9,(1,5))
     # your berth
     c=770; s.mid("sflfrigatedock",c,Y,force=True); s.block(c-30,Y,60,25); s.mid("sflcontrol",c+40,Y,uid="ms_launch",reuse=True,dialog="ms_launch"); s.person(c+50,Y,"wrench",uid="sfl_wrench",dialogId="wrench_ms"); s.mid("sflarmory",c+66,Y,uid="ms_armory"); m.start(c+90,Y+1); s.mid("sflbeacon",c+98,Y,uid="ms_beacon",interactive=False); s.block(c+30,Y,74,16)
-    for x in(c-46,c+112): s.put("au:deco_14",x,Y+20,force=True)
-    s.scatter(590,740,Y,["au:deco_20","au:mission_2","au:chair_2","gi:deco_2","au:storage_9"],.9,(2,6)); s.scatter(880,960,Y,["au:deco_20","au:chair_2","gi:deco_2","au:store_1","au:storage_12"],.9,(2,6))
+    s.scatter(590,720,Y,["au:deco_20","au:mission_2","au:chair_2","gi:deco_2","au:storage_9"],.9,(2,6)); s.scatter(964,1028,Y,["au:deco_20","au:chair_2","gi:deco_2","au:store_1","au:storage_12"],.9,(2,6))
+    # 十五号空泊位：只有托架、黄鸭灯和一位清扫员。右边是医疗登舰坡道，画在背景里，前面照常走路
+    s.block(720,Y,156,60); s.block(872,Y,76,60); s.person(905,Y,"sweeper",uid="dock_sweeper",dialogId="dock_sweeper")
+    s.poly([(1160,Y),(1262,Y),(1262,Y+30),(1250,Y+30)],AU+"13",fg=False); s.beam(1160,Y,1250,Y+30,2,AU+"4"); m.rect(1250,Y+30,30,2,AU+"4","bg")
+    for x in range(1180,1250,18): m.rect(x,Y,2,(x-1160)//3,E_+"15","bg")
     for x,y in((480,Y+44),(680,Y+48),(860,Y+42),(980,Y+52)): s.pin(["mi:flyingVan_1","mi:flyingVan_2","mi:flyingCar_1"][x%3],x,y,force=True)
     s.skyline(14,470,Y,150,330,[AU+"13",AU+"6",E_+"17"],[E_+"28",O_+"13"],lit=.35); s.skyline(1190,W-14,Y,150,330,[AU+"13",AU+"6",E_+"17"],[E_+"28",O_+"13"],lit=.35); s.ends(Y); return s
 def forge():
