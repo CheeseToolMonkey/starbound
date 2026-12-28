@@ -109,7 +109,7 @@ class Level(Town):
         hub.crowd(s,T,n); s.T=T
     # ---- output
     def out(s,out,dump,world,sky,parallax,light,colors,music,threat=4,ambient=.5,space=False,liquid=None,gravity=80,surface=None,weather=None,lights="warm",step=36,**kw):
-        import hub; m=s.m; s.link(); import own; s.place and own.signatures(s,s.place)
+        import hub; m=s.m; s.link(); import own,interiors; [print("  no room for",n) for n in interiors.feature(s)]; s.place and own.signatures(s,s.place)
         if lights: hub.lights(s,lights,step)
         if getattr(s,"mod",None):                       # grass, moss or snow on every open top of the soil
             a=m.mid(s.top); c=np.zeros(m.fg.shape,bool); c[:-1]=(m.fg[:-1]==a)&(m.fg[1:]==0); c[:, :8]=0; m.fg[c]=m.mid((s.top,s.mod))

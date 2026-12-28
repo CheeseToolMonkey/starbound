@@ -231,6 +231,7 @@ def write(out,dump,n,frames,w,h,kind,light,name,text,cycle=1.2,**k):
     for i,q in enumerate(frames): x,y=q.im(),q.lit(); a.paste(x,(i*w*8,0)); b.paste(y,(i*w*8,0)); lit|=bool(y.getbbox())
     a.save(out+D+n+".png"); N=len(frames); fr={"frameGrid":{"size":[w*8,h*8],"dimensions":[N,1],"names":[[str(i) for i in range(N)]]},"aliases":{"default":"0"}}; dump(fr,out,D+n+".frames")
     t=":<frame>" if N>1 else ":0"; L=[{"image":n+".png"+t}]
+    lit=k.pop("lit",lit)
     if lit: b.save(out+D+n+"_lit.png"); dump(fr,out,D+n+"_lit.frames"); L.append({"image":n+"_lit.png"+t,"fullbright":True})
     an={"floor":"bottom","wall":"background","top":"top"}[kind]; sp=[[x,y] for x in range(w) for y in range(h)]
     dump({"objectName":n,"rarity":"Common","printable":False,"category":"decorative","price":0,"description":text,"shortdescription":name,"race":"generic","inventoryIcon":n+".png:0","unbreakable":True,"smashable":False,**({"lightColor":list(light),"lightPosition":[w//2,h//2]} if light else {}),
@@ -242,13 +243,16 @@ def paint(key,pc,v=0):
 def run(out,dump):
     import sig_ark, sig_war
     os.makedirs(out+"/objects/sfl/set",exist_ok=True); import hub; T={d[0]:d[1] for d in hub.D}; T.update({k:v for k,v in zip(["c%d"%i for i in range(1,13)],("灰垩","方舟深层","潮下城","青冠丛林","第一千零一个王国","断翼圣山","大猿都市","天平站","铸星工坊","环墓","天喉星门","终律号"))})
+    import interiors; own={r["object"]:r for r in interiors.rows("accents")}      # the long cabinets became Codex's one-off pieces, each with its own name and glow
     for key,S in SET.items():
         for pc,(f,w,h,kind) in PIECES.items():
             k={}
             if pc=="seat": k=dict(objectType="loungeable",sitFlipDirection=False,sitPosition=[8,14 if S["seat"]!="cushion" else 8],sitOrientation="sit",sitAngle=0)
             if pc=="bed": k=dict(objectType="loungeable",sitFlipDirection=False,sitPosition=[24,18],sitOrientation="lay",sitAngle=0,sitStatusEffects=["bed1"])
             lum=GCOL[S["g"]] if pc in("lamp","hang") else tuple(v//3 for v in GCOL[S["g"]]) if pc in("sign","desk") else None
-            for v in range(3 if pc in MORE else 1): write(out,dump,"sfld_%s_%s%s"%(key,pc,v or ""),[paint(key,pc,v)],w,h,kind,lum,T[key]+"的"+WORD[pc],NOTE[key],**k)
+            for v in range(3 if pc in MORE else 1):
+                n="sfld_%s_%s%s"%(key,pc,v or ""); a=own.get(n); glow=a and a["has_lit"]=="1"
+                write(out,dump,n,[paint(key,pc,v)],w,h,kind,tuple(c//2 for c in GCOL[S["g"]]) if glow else lum,a["name"] if a else T[key]+"的"+WORD[pc],NOTE[key],**k,**(dict(lit=glow) if a else {}))
     for n,q in SIG.items(): write(out,dump,n,frames(q),q["w"],q["h"],q["kind"],q["light"] and (GCOL.get(q["light"]) or q["light"]),T[q["place"]],q["text"],q["cycle"])
 def frames(q):
     o=[]

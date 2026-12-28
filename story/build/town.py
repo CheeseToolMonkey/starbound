@@ -93,7 +93,7 @@ class Town(Arch):
                 for i,n in enumerate(g):
                     w=dims(n)[2]-dims(n)[0]
                     for d in range(3):
-                        if x+d+w<=b and s.put(n,x+d,y,"left" if i==len(g)-1 and i else "right"): got.append(n); x+=d+w; break
+                        if x+d+w<=b and s.put(n,x+d,y,"left" if i==len(g)-1 and i else "right"): got.append((n,x+d-dims(n)[0],y-base(n))); x+=d+w; break
         if not runs or max(b-a for a,b in runs)<3: return
         r=room; W=x1-x0; roof=next((c for c in range(ceil,min(ceil+3,s.H)) if s.m.fg[c,x0+W//2]),ceil)      # some callers give a height one row short
         if r["lamp"]:

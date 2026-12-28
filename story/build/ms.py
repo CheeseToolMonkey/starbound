@@ -14,7 +14,7 @@ def below(s):
     if s.name in UNDER: s.under(UNDER[s.name].split())
 def finish(s,kind="warm"):
     import anchors
-    below(s); s.link(); return anchors.check(s.m,s.name,prune=True)
+    below(s); s.link(); import interiors; [print("  no room for",n) for n in interiors.feature(s)]; return anchors.check(s.m,s.name,prune=True)
 def homes():
     W,H=1500,400; s=Town("homes",W,H,CREAM,31); S=s.s; m=s.m; Y0=46
     s.hull(Y0,372); s.levels=[Y0]; street=["mi:metroBench","or:deco_11","or:deco_12","mi:vendingMachine_1+mi:vendingMachine_4","xp:deco_27","xp:deco_28","mi:urbanTallPlant_1+mi:metroBench","xp:deco_22","gi:deco_2","ro:deco_5+ro:deco_5","mi:newsStand" if 0 else "au:storage_2","xo:light_1","ro:light_4","sp:deco_1"]
