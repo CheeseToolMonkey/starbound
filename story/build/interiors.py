@@ -38,7 +38,7 @@ def rows(name):
     p=TABLES+name+".csv"
     return list(csv.DictReader(open(p,encoding="utf-8-sig"))) if os.path.exists(p) else []
 @functools.lru_cache(None)
-def table(kind): return [r for r in rows("rooms") if r["kind"]==kind]
+def table(kind,place=None): return [r for r in rows("rooms") if r["kind"]==kind and (r.get("世界") or place or "")==(place or "")]
 @functools.lru_cache(None)
 def shape(name): return next(({k:int(v) if v.isdigit() else v for k,v in r.items()} for r in rows("layouts") if r["shape"]==name),None)
 def named(q,place):
@@ -47,6 +47,16 @@ def named(q,place):
     from own import ok
     g=[full(n) for n in q.split("+")] if q else []
     return g if g and all(ok(n,place) for n in g) else None
+def cell(r,col,place):
+    """groups of one of the table's Chinese columns: 'own:x' is the place's own piece, everything else a name as in rooms2.py"""
+    import tiles
+    out=[]
+    for q in (r.get(col) or "").split():
+        if q.startswith("own:"): out+=own(place,"+".join(n[4:] for n in q.split("+")))
+        else:
+            g=named(q,place)
+            if g and all(n in tiles.OBJS() for n in g): out.append(g)
+    return out
 class Rooms:
     """remembers the rooms of one map"""
     def __init__(s,name): s.name=name; s.L=[]; s.use={}
@@ -70,10 +80,10 @@ class Rooms:
         first=ro=="berth" or ro=="sleep" and not any(r["home"]==home and r["bed"] for r in s.L if home is not None)
         # a version of this kind of room that nobody near has yet; when all are taken the general rules below take over
         t=None; best_=9
-        for q in table(kind):
-            G=[named(q["primary"],place)]+own(place,q["local_primary"]); G=[g for g in G if g and fits(g)]
+        for q in table(kind,place):
+            G=cell(q,"主物",place)+[named(q["primary"],place)]+own(place,q["local_primary"]); G=[g for g in G if g and fits(g)]
             if not G or not shape(q["shape"]): continue
-            c=sum(w for w,r in N if r["row"]==q["variant"])+.4*sum(w for w,r in N if r["layout"]==q["shape"])+.05*s.use.get(q["variant"],0)+.3*rng.random()-(.6 if first and bed(G[0]) else 0)
+            c=sum(w for w,r in N if r["row"]==q["variant"])+.4*sum(w for w,r in N if r["layout"]==q["shape"])+.05*s.use.get(q["variant"],0)+.3*rng.random()-(.6 if first and bed(G[0]) else 0)-(.25 if q.get("世界") else 0)
             if c<min(best_,1.2): t,best_,tg=q,c,G
         borrowed=[g for g in R["floor"] if all(ok(n,place) for n in g)]
         side=[(g,.12 if i<5 else 0) for i,g in enumerate(borrowed)]+[(g,-.05) for q in SIDE[ro].split() for g in own(place,q)]
@@ -121,7 +131,7 @@ class Rooms:
                 q=a+d
                 if 0<=q<=W-w and all(q+w<=u or q>=v for u,v,_ in busy): busy.append((q,q+w,g)); return True
         at(main,pc(S["main_pct"])); seen=set(main)
-        second=[g for g in [named(t["secondary"],place)]+own(place,t["local_secondary"]) if g and low(g,h) and not seen&set(g)]
+        second=[g for g in cell(t,"配角",place)[:3]+[named(t["secondary"],place)]+own(place,t["local_secondary"]) if g and low(g,h) and not seen&set(g)]
         for g in second[:1]+sorted(second[1:],key=lambda g:s.cost(g,N)):
             if sum(width(q) for *_,q in busy)+width(g)<=W*.9 and at(g,pc(S["side_pct"])): seen|=set(g); break
         lo,hi=int(round(lo)),int(round(hi))
@@ -143,7 +153,7 @@ class Rooms:
         seq=[]; p=0
         for u,v,g in sorted(busy,key=lambda q:q[0]): seq+=[u-p,g]; p=v
         r=dict(kind=kind,x0=x0,x1=x1,y=y,h=h,home=home,seq=seq,lead=0,layout=t["shape"],main=main,bed=bed(main),row=t["variant"],flip=flip); s.use[t["variant"]]=s.use.get(t["variant"],0)+1
-        return s.finish(r,R,place,rng,N,best,named(t["wall"],place),named(t["lamp"],place),named(t["top"],place),S)
+        return s.finish(r,R,place,rng,N,best,(cell(t,"墙面",place) or [None])[0] or named(t["wall"],place),named(t["lamp"],place),named(t["top"],place),S)
     def finish(s,r,R,place,rng,N,best,wall=None,lamp=None,top=None,S=None):
         """walls and light; what the table asks for goes first"""
         from own import ok

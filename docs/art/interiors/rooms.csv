@@ -1,178 +1,238 @@
-variant,kind,title,shape,primary,secondary,wall,top,lamp,local_primary,local_secondary
-home0,home,刚搬来的两口子,alcove,ro:bed_1+ro:storage_5,ro:storage_2,ro:deco_6,,ro:light_3,bed,lamp
-home1,home,等晚班的饭桌,table,ro:chair_1+ro:table_3+ro:chair_2,mi:urbanTallPlant_1,st:painting_2,,ro:light_2,seat+table+seat,plant
-home2,home,旧衣缝补间,work,ro:chair_3,ro:storage_3,st:painting_1,,ro:light_3,seat,crate
-homeblue0,homeblue,轮休潜水员,bunk,bl:bed_1+bl:light_1,bl:storage_9,bl:painting_1,,bl:light_3,bed,cab
-homeblue1,homeblue,潮汐观察窗,window,bl:chair_2,bl:deco_7,bl:painting_2,,bl:light_3,plant,crate
-homeblue2,homeblue,拼船模的父女,table,bl:chair_1+bl:table_1+bl:chair_1,bl:deco_1,bl:painting_3,,bl:light_3,table,plant
-homelunar0,homelunar,茶师卧铺,alcove,lu:bed_1,lu:pot_2,lu:walldeco_3,,lu:light_4,bed,lamp
-homelunar1,homelunar,来客席,island,lu:chair_1+lu:table_1+lu:chair_1,lu:deco_3,lu:walldeco_4,,lu:light_5,seat,crate
-homelunar2,homelunar,晒陶土的阳台,window,lu:pot_2,lu:light_2,lu:walldeco_5,,lu:light_1,plant,crate
-homesand0,homesand,沙民行囊,bay,ru:storage_12,ru:bed_1,ru:deco_15,,ru:light_3,crate,cab
-homesand1,homesand,避暑长桌,table,ru:chair_2+ru:table_2+ru:chair_3,ru:storage_1,ru:deco_16,,ru:light_3,table,plant
-homesand2,homesand,取水人空床,split,ru:bed_1,ru:chair_5,ru:deco_18,,ru:light_3,bed,div
-homecity0,homecity,窗台花匠,window,mi:urbanTallPlant_1,xo:chair_1,mi:poster_1,,st:light_4,plant,crate
-homecity1,homecity,合租早餐,island,mi:urbanChair_1+mi:urbanTable_2+mi:urbanChair_2,mi:tablePlant_1,mi:poster_2,,st:light_4,table+seat,crate
-homecity2,homecity,搬家前一夜,split,mi:urbanBed_1+mi:urbanTallPlant_2,xo:storage_7,mi:poster_3,,st:light_4,crate,div
-kitchen0,kitchen,后厨备料,work,mi:urbanFridge_1+mi:urbanStoveCounter_1+xo:storage_1,mi:cerealBox_1,xo:storage_3,,st:light_4,desk,crate
-kitchen1,kitchen,值夜小灶,window,mi:urbanLongTable_1+mi:urbanChair_1,mi:urbanTallPlant_2,mi:urbanCabinet_3,,st:light_4,table,plant
-kitchen2,kitchen,冷藏发货,bay,xo:fridge_1+xo:storage_2,st:storage_3,mi:calendar_1,,st:light_4,cratel,crate
-bunk0,bunk,机修员下铺,bunk,or:bed_1,or:storage_1,or:poster_1,,or:light_6,bed,cab
-bunk1,bunk,夜读人的书角,alcove,or:bookcase_1,or:chair_1+or:table_3,or:poster_2,,or:light_6,seat,lamp
-bunk2,bunk,轮换班交接桌,desk,or:chair_1+or:table_3,or:storage_13,or:poster_4,,or:light_6,desk,seat
-cabin0,cabin,领航员单间,window,au:bed_1,au:storage_1+au:deco_6,au:storage_14,,au:light_2,bed,plant
-cabin1,cabin,伤员家属等候,split,au:chair_1+au:table_2+au:chair_1,au:deco_5,or:poster_4,,au:light_2,seat+seat,div
-cabin2,cabin,随船行李房,bay,au:storage_9,au:storage_6,wo:poster_2,,au:light_2,crate,cab
-cafe0,cafe,外带窗口,counter,mi:cafeVendor,xo:storage_2,mi:poster_4,,st:light_4,seat,shelf
-cafe1,cafe,藤蔓下的约会桌,window,mi:urbanChair_1+mi:urbanTable_1+mi:urbanChair_2,mi:urbanTallPlant_1,mi:poster_1,,ne:light_1,seat+table+seat,plant
-cafe2,cafe,无人咖啡角,split,mi:vendingMachine_4,mi:urbanChair_2+mi:urbanTable_2+mi:urbanChair_1,mi:directionSign_1,,st:light_4,cab,div
-noodle0,noodle,深夜独座,alcove,lu:chair_4,lu:storage_2,lu:walldeco_4,,lu:light_4,seat,lamp
-noodle1,noodle,船工拼桌,table,lu:chair_5+lu:table_1+lu:chair_5,lu:deco_11,lu:walldeco_5,mi:traditionalLantern_1,lu:light_5,seat+table+seat,plant
-noodle2,noodle,取餐长台,counter,lu:chair_5+lu:storage_5+lu:chair_5,lu:storage_7,lu:walldeco_6,mi:traditionalLantern_1,lu:light_4,cab,shelf
-bar0,bar,熟客角桌,alcove,sc:chair_1+cy:table_1+sc:chair_1,sc:storage_6,sc:poster_1,,sc:clublight_1,table,lamp
-bar1,bar,舞池旁的卡座,split,cy:chair_1+cy:table_2+cy:chair_2,sc:deco_3,sc:poster_2,,sc:clublight_2,seat,div
-bar2,bar,关店清点,bay,sc:storage_2,sc:deco_2,ne:deco_2,sc:deco_7,cy:light_1,crate,cab
-records0,records,试听角,window,ne:chair_2,ne:deco_1,ne:deco_3,,ne:light_1,cab,plant
-records1,records,旧碟寄卖,counter,ne:storage_4,ne:deco_4,ne:deco_8,ne:deco_5,ne:light_1,shelf,crate
-records2,records,修唱针的桌子,work,ne:table_3+ne:chair_1,ne:storage_3,ne:deco_2,,ne:light_1,desk,crate
-grocer0,grocer,鲜蔬早市,counter,ly:vendor_2,ly:storage_7,ly:walldeco_5,,st:light_4,plant,shelf
-grocer1,grocer,夜间自助取货,bay,mi:vendingMachine_1,ly:storage_1,ly:walldeco_7,,st:light_4,cratel,crate
-grocer2,grocer,周末散摊,island,ly:vendor_3,ly:vendor_6,mi:poster_3,,st:light_4,crate,seat
-boutique0,boutique,橱窗新品,window,em:display_1,em:chair_1,em:deco_1,,em:light_1,div,plant
-boutique1,boutique,试穿帘外,alcove,em:display_3,em:chair_3,em:sign_1,,em:light_1,cab,lamp
-boutique2,boutique,打包寄送,work,em:table_4,em:storage_1,em:shelf_1,,em:light_1,table,crate
-spice0,spice,沿街香料档,counter,nt:stall_1,as:pot_1,ru:deco_15,as:walldeco_3,ru:light_3,plant,shelf
-spice1,spice,晾晒罐阵,window,as:pot_2,ru:storage_7,ru:deco_17,,ru:light_3,cratel,plant
-spice2,spice,秤量台,island,ru:table_6,ru:storage_10,ru:deco_19,as:walldeco_3,ru:light_3,crate,seat
-cloth0,cloth,裁衣长案,work,as:table_1,as:chair_2,ru:deco_15,,ru:light_3,div,crate
-cloth1,cloth,布卷存放,bay,as:storage_3,as:deco_1,ru:deco_16,ru:light_3,ru:light_3,cab,crate
-cloth2,cloth,织补小摊,window,as:chair_2,as:deco_10,ru:deco_18,,ru:light_3,table,plant
-potion0,potion,煎药台,work,nt:stall_2,nt:potion_5,nt:scroll_5,,nt:light_3,desk,crate
-potion1,potion,温室草药,window,nt:plant_1,nt:potion_1,nt:storage_2,,nt:light_4,plant,crate
-potion2,potion,药师留方,desk,nt:chair_2+nt:table_1,nt:scroll_3,nt:scroll_7,,nt:light_3,shelf,seat
-arms0,arms,回收口,bay,xg:crate_1,sy:deco_2,xp:deco_13,,xe:light_5,cratel,crate
-arms1,arms,护具试装,split,xg:storage_5,mo:deco_10,xp:deco_14,,xe:light_5,div,crate
-arms2,arms,零件拆解,work,as:deco_12,wo:deco_7,or:poster_3,,xe:light_5,desk,crate
-gadget0,gadget,模型展示,island,or:model_1,or:storage_2,or:poster_1,or:console_2,or:light_6,cab,seat
-gadget1,gadget,芯片测试,work,or:wireddeco_1,or:table_2,or:poster_2,,or:light_6,shelf,crate
-gadget2,gadget,寄修取货,counter,or:server_1,or:wireddeco_7,or:walldeco_1,or:console_2,or:light_6,desk,shelf
-florist0,florist,悬挂枝条,window,xp:deco_25,xp:deco_23,or:walldeco_1,,st:light_4,plant,crate
-florist1,florist,小盆移栽,work,or:deco_8,sp:deco_1,or:walldeco_2,,st:light_4,desk,crate
-florist2,florist,节日花环,island,xp:deco_27,or:deco_7,or:walldeco_1,lu:deco_13,st:light_4,plant+crate,seat
-studio0,studio,画家临窗,window,st:chair_1,st:table_2,st:painting_1,,st:light_4,desk,plant
-studio1,studio,相框装配,work,st:table_2,st:storage_6,st:painting_2,,st:light_4,table,crate
-studio2,studio,储画间,bay,st:storage_7,st:deco_3,bl:painting_3,,st:light_4,cab,crate
-pets0,pets,领养台,counter,ly:vendor_3,xp:deco_28,mi:poster_1,,st:light_4,plant,shelf
-pets1,pets,宠物午睡,alcove,sp:deco_1,or:deco_4,mi:poster_2,,st:light_4,cratel,lamp
-pets2,pets,饲料补给,bay,ly:storage_1,xp:deco_26,mi:poster_1,,st:light_4,crate,cab
-laundry0,laundry,潮湿洗衣房,work,wo:deco_13,xo:deco_2,mi:notice_1,,xe:light_5,desk,crate
-laundry1,laundry,干衣廊,window,wo:deco_14,sb:storage_6,mi:notice_2,,xe:light_5,table,plant
-laundry2,laundry,衣物认领台,counter,st:storage_7,wo:deco_18,mi:notice_1,,xe:light_5,cratel,shelf
-office0,office,面向大厅的接待,counter,xo:storage_6+xt:wireddeco_1+xo:chair_2,xo:storage_10,xp:deco_10,,xs:light_1,desk+seat,shelf
-office1,office,夜班审计,desk,xt:wireddeco_7,xo:storage_11,xo:painting_1,,xs:light_1,div,seat
-office2,office,无人值守档案柜,bay,xo:storage_11,xo:deco_2,xt:wireddeco_10,,xs:light_1,cab,crate
-clinic0,clinic,急诊床,split,xm:bed_1,xm:storage_1,au:storage_14,,xs:light_2,bed,div
-clinic1,clinic,隔离观察,alcove,ho:bed_1,xm:storage_2,el:poster_4,,xs:light_2,bed+div,lamp
-clinic2,clinic,探视病床,window,ly:bed_2,xs:chair_1,xp:deco_11,,xs:light_2,bed+seat,plant
-lab0,lab,显微观察,work,xs:table_1+xs:deco_1,xs:storage_3,or:deco_13,,xs:light_2,desk,crate
-lab1,lab,封存样品,bay,xs:crate_1,or:storage_9,or:wireddeco_8,an:deco_3,xs:light_1,cab,crate
-lab2,lab,双人复核,desk,xs:chair_1+xs:table_2,xs:deco_2,xt:wireddeco_9,,xs:light_2,desk+seat,crate
-class0,class,投影讲堂,split,or:console_1,or:chair_1+or:table_1,or:wireddeco_8,,or:light_6,desk,div
-class1,class,观星课,window,as:telescope_1,ar:deco_1,or:poster_4,,or:light_6,plant,crate
-class2,class,课后自习,alcove,or:chair_1+or:table_1,or:bookcase_1,wo:poster_2,,or:light_6,seat,lamp
-library0,library,合读桌,table,as:chair_1+as:table_1+as:chair_1,as:bookcase_1,ar:deco_11,,ru:light_3,table+seat,plant
-library1,library,禁阅柜,bay,mo:bookcase_2,nt:scroll_3,nt:scroll_5,,bl:light_3,shelf,crate
-library2,library,借书台,counter,bl:storage_5,bl:light_1,bl:deco_14,,ru:light_3,cab,shelf
-stacks0,stacks,清点书目,desk,ru:chair_2+ru:table_2,nt:scroll_1,ru:deco_8,,ru:light_3,desk,seat
-stacks1,stacks,古卷隔间,alcove,nt:scroll_2,ru:storage_13,ru:deco_9,,ru:light_10,shelf,lamp
-stacks2,stacks,搬迁过道,split,ru:storage_21,ru:storage_12,ru:deco_16,,ru:light_3,div,crate
-server0,server,主机列,bay,or:server_2,or:deco_14,or:deco_16,or:console_2,or:light_6,cab,crate
-server1,server,隔窗值守,desk,or:console_4,or:wireddeco_7,xt:wireddeco_8,,or:light_5,desk,seat
-server2,server,备用机房,split,or:server_1,wo:deco_8,xt:wireddeco_10,,or:light_6,div,crate
-control0,control,驾驶席,window,au:deco_8+au:chair_1,xt:console_1,or:wireddeco_8,,au:light_2,desk,plant
-control1,control,演习推演,island,wo:console_2,au:storage_9,xt:wireddeco_11,or:console_3,au:light_2,table,seat
-control2,control,断电备份,alcove,or:console_4,xt:wireddeco_4,wo:wireddeco_6,,au:light_2,cab,lamp
-barracks0,barracks,整装待命,bunk,xg:bed_1,xg:storage_5,xp:deco_13,,xe:light_5,bed+lamp,cab
-barracks1,barracks,空出的下铺,split,xg:bed_2,xg:crate_2,xp:deco_14,,xe:light_3,bed,div
-barracks2,barracks,轮班餐桌,table,xe:chair_1+xe:table_1+xe:chair_1,xg:storage_6,xp:deco_18,,xe:light_5,seat+table+seat,plant
-armory0,armory,弹药发放,counter,xg:crate_1,xg:storage_5,xp:deco_10,,xe:light_3,cab,shelf
-armory1,armory,武备储存,bay,xg:storage_6,wo:container_7,xt:wireddeco_11,,xe:light_5,cratel,crate
-armory2,armory,故障隔离台,work,xs:deco_4,xg:crate_3,xh:storage_3,,xe:light_3,desk,crate
-mess0,mess,班组会餐,table,au:chair_1+au:table_2+au:chair_1,au:storage_2,mi:poster_5,,au:light_2,table+seat,plant
-mess1,mess,夜班自动餐,alcove,mi:vendingMachine_1,xo:fridge_2,mi:notice_1,,au:light_2,seat,lamp
-mess2,mess,庆功席,island,au:chair_1+gi:table_1+au:chair_1,gi:deco_2,mi:notice_2,,au:light_2,table,seat
-store0,store,入库台,counter,wo:container_15,xp:deco_8,mi:notice_1,,xe:light_5,desk,shelf
-store1,store,高架拣选,bay,mi:steelShelf_1,or:storage_11,wo:poster_1,,wo:light_2,cratel,crate
-store2,store,空出的退货区,split,wo:container_16,mi:steelShelf_2,ly:deco_8,,xe:light_5,crate,div
-cargo0,cargo,待起吊,island,wo:container_12,wo:deco_11,mi:notice_2,sb:storage_11,xe:light_3,cratel,seat
-cargo1,cargo,靠墙捆扎,bay,wo:container_9,ly:storage_9,wo:poster_1,sb:storage_11,wo:light_1,crate,cab
-cargo2,cargo,破损验收,work,wo:container_16,wo:deco_13,mi:notice_2,,xe:light_3,desk,crate
-work0,work,车床间,work,auto:lathe_1,sb:storage_5,wo:poster_1,,wo:light_1,desk,crate
-work1,work,装配站,split,auto:assembler_1,wo:console_2,xp:deco_16,,wo:light_2,div,crate
-work2,work,零件打样,island,mi:crafting_1,sb:table_2,sb:wireddeco_1,sb:storage_11,xe:light_3,table,seat
-foundry0,foundry,浇铸口,work,auto:foundry_1,sb:canister_1,sb:wireddeco_1,,wo:light_1,desk,crate
-foundry1,foundry,燃料预热,bay,auto:coalgenerator_1,sb:storage_7,sb:wireddeco_2,sb:storage_11,xe:light_2,cratel,crate
-foundry2,foundry,校准台,split,au:crafting_3,wo:deco_10,wo:light_3,,wo:light_1,div,crate
-engine0,engine,值班仪表,desk,xt:console_1,wo:deco_17,xt:wireddeco_8,,xe:light_3,desk,seat
-engine1,engine,应急机,alcove,auto:coalgenerator_1,wo:deco_3,xt:wireddeco_9,,xe:light_5,cab,lamp
-engine2,engine,冷却检修,work,wo:console_1,as:wireddeco_6,sb:wireddeco_1,,xe:light_3,crate,cab
-green0,green,育苗窗,window,or:deco_7,or:deco_10,or:walldeco_1,,or:light_6,plant,crate
-green1,green,灌溉管理,desk,or:console_1,or:deco_4,or:walldeco_2,,or:light_8,desk,seat
-green2,green,自然复生,island,ly:deco_2,xp:deco_29,or:walldeco_1,,or:light_6,plant+crate,seat
-tea0,tea,窗下双人席,window,lu:chair_1+lu:table_1+lu:chair_1,ly:deco_7,ly:walldeco_5,,lu:light_5,table+seat,plant
-tea1,tea,制茶工坊,work,ly:crafting_1,ly:storage_8,lu:walldeco_4,,lu:light_5,desk,crate
-tea2,tea,外卖凉茶,counter,ly:vendor_5,ly:deco_2,lu:walldeco_5,ly:walldeco_3,lu:light_5,cab,shelf
-dojo0,dojo,对练场,split,lu:deco_15,lu:deco_14,lu:walldeco_3,,lu:light_1,div,crate
-dojo1,dojo,器具清点,bay,lu:deco_10,lu:pot_1,lu:walldeco_4,,lu:light_4,cab,crate
-dojo2,dojo,静坐角,alcove,lu:deco_5,lu:deco_1,lu:walldeco_6,,lu:light_1,seat,lamp
-chapel0,chapel,告解椅,alcove,ha:chair_3,ha:deco_1,ha:painting_1,,bl:light_3,seat,lamp
-chapel1,chapel,守夜烛台,island,ha:light_1,as:deco_11,ha:painting_2,ha:deco_5,bl:light_3,lamp,seat
-chapel2,chapel,无名者长廊,split,ha:deco_7,au:deco_1,mo:deco_5,,bl:light_3,div,crate
-scribe0,scribe,代写家书,window,ha:table_3+ha:chair_2,ha:storage_1,ha:painting_1,,bl:light_3,desk+seat,plant
-scribe1,scribe,封存手稿,bay,ha:bookcase_1,nt:scroll_1,ar:deco_11,ha:deco_5,bl:light_3,shelf,crate
-scribe2,scribe,收件分发,counter,nt:scroll_1,ha:storage_3,nt:scroll_5,ha:deco_5,bl:light_3,cab,shelf
-noble0,noble,家主书房,desk,mo:storage_2+mo:chair_1,mo:bookcase_1,mo:deco_5,,mo:light_1,desk,seat
-noble1,noble,藏品会客厅,island,mo:table_2,mo:chair_2,mo:shelf_1,mo:deco_9,ro:light_3,table,seat
-noble2,noble,继承人的空房,split,mo:bookcase_2,mo:storage_1,em:walldisplay_1,,mo:light_1,div,crate
-dining0,dining,使团长桌,table,mo:chair_1+mo:table_2+mo:chair_1,mo:deco_8,ro:deco_6,mo:deco_9,ro:light_3,seat+table+seat,plant
-dining1,dining,迟到者座位,alcove,ro:chair_3,mo:deco_4,mo:deco_5,,ro:light_3,seat,lamp
-dining2,dining,撤席后的长厅,split,ro:deco_10,ro:deco_4,ro:deco_6,,ro:light_3,div,crate
-arcade0,arcade,排队试玩,counter,sc:deco_5,ne:chair_3,ne:deco_2,sc:deco_7,ne:light_1,cab,shelf
-arcade1,arcade,比赛决胜台,island,sc:chair_1+sc:table_1+sc:deco_5,sc:deco_1,ne:deco_9,ne:deco_5,cy:light_2,shelf,seat
-arcade2,arcade,投币休息角,alcove,mi:vendingMachine_2,ne:chair_2,sc:poster_1,,ne:light_1,desk,lamp
-sealab0,sealab,标本水槽,window,bl:deco_10,bl:storage_5,bl:deco_15,,bl:light_3,cab,plant
-sealab1,sealab,沉船样品,bay,bl:deco_11,bl:storage_7,bl:deco_14,bl:light_5,bl:light_3,shelf,crate
-sealab2,sealab,深潜准备,work,bl:deco_16,bl:storage_2,bl:deco_17,,bl:light_3,cratel,crate
-precursor0,precursor,档案检索,desk,precursorcomputer,ho:bookcase_1,ho:monitor_1,,ho:light_1,desk,seat
-precursor1,precursor,反应罐列,bay,ho:canister_2,ho:wireddeco_1,ho:monitor_2,,ho:light_1,cab,crate
-precursor2,precursor,遗址观测,island,precursorobelisk,ho:canister_1,ho:painting_2,,ho:light_1,plant,seat
-crypt0,crypt,孤灯壁龛,alcove,ca:light_2,ca:deco_1,ca:deco_15,,ca:light_3,lamp,crate
-crypt1,crypt,随葬陶器,bay,ca:pot_1,ca:deco_18,ca:deco_23,ca:deco_4,ca:light_5,crate,cab
-crypt2,crypt,守夜回廊,split,ca:light_6,ca:deco_8,ca:deco_15,,ca:light_3,div,crate
-ruin0,ruin,营火暂歇,alcove,ga:light_2,ga:deco_1,ga:painting_1,,ga:light_2,lamp,crate
-ruin1,ruin,废墟复原,work,ga:table_1,ga:deco_2,ga:painting_2,,ga:light_2,desk,crate
-ruin2,ruin,断墙之间,split,ga:storage_1,ga:deco_3,ga:painting_1,,ga:light_2,div,crate
-palace0,palace,空王座,island,ar:chair_2,ar:light_2,ar:deco_11,,ca:light_5,seat,crate
-palace1,palace,听证席,split,ar:chair_3,ar:table_2,ar:table_3,,ca:light_5,seat+seat,div
-palace2,palace,印玺交割,counter,ar:table_2,ar:storage_3,ar:deco_11,,ca:light_5,desk,shelf
-redoffice0,redoffice,身份核验,counter,xg:storage_1+xt:wireddeco_2+xt:chair_1,xg:storage_4,xp:deco_10,,xe:light_5,desk+seat,shelf
-redoffice1,redoffice,监控死角,alcove,xt:console_1,xt:deco_2,xp:deco_18,,xe:light_5,div,lamp
-redoffice2,redoffice,证物封存,bay,xg:storage_3,xt:wireddeco_4,xt:wireddeco_6,,xe:light_5,cab,crate
-keephome0,keephome,钟匠床边,bunk,medievalbed,medievalclock,medievalshelf,,medievalchandelier,bed,cab
-keephome1,keephome,裁缝学徒,window,medievalchair+medievaldesk,medievaldresser,medievalmap,,medievalchandelier,seat,plant
-keephome2,keephome,旧书收藏,bay,medievalbookcase,medievalbucket,medievalwallshelf,,medievalchandelier,shelf,crate
-keepkitchen0,keepkitchen,烤炉后场,work,medievalfurnace,medievalcabinet,medievalshelf,,medievalchandelier,desk,crate
-keepkitchen1,keepkitchen,赈济汤锅,counter,medievallargecookingpot,medievalbucket,medievalwallshelf,,medievalchandelier,cab,shelf
-keepkitchen2,keepkitchen,家庭晚饭,table,medievalchair+medievaldiningtable,medievaldresser,medievalplate,,medievalchandelier,table+seat,plant
-keephall0,keephall,盔甲壁龛,alcove,medievalarmorarmed,medievalbookcase,medievalaxedisplay,,medievalchandelier,div,lamp
-keephall1,keephall,议事长桌,table,medievalchair+medievaldiningtable,medievalclock,medievalsworddisplay,,medievalchandelier,seat+table+seat,plant
-keephall2,keephall,城门交接,counter,medievaldesk,medievalarmor,medievalmap,,medievalchandelier,cab,shelf
-redwork0,redwork,破损件回收,bay,xe:crate_1,xh:deco_4,xp:deco_16,,xe:light_3,cratel,crate
-redwork1,redwork,流水线中控,desk,xt:console_1,xh:storage_4,xt:wireddeco_8,,xe:light_2,desk,seat
-redwork2,redwork,值夜检修,work,xe:light_1,xp:deco_8,xt:wireddeco_11,,xe:light_3,cab,crate
-scrap0,scrap,零件拆检,work,wo:deco_4,sb:storage_1,sb:wireddeco_1,,an:light_1,desk,crate
-scrap1,scrap,旧罐回收,bay,sb:canister_1,sb:storage_9,mi:poster_5,sb:deco_4,an:light_1,crate,cab
-scrap2,scrap,废品交易,counter,sb:chair_1,xp:deco_8,xp:deco_12,sb:deco_3,an:light_1,table,shelf
-alchem0,alchem,配方抄写,desk,an:chair_1+an:table_1,an:storage_4,,,an:light_2,desk,seat
-alchem1,alchem,原料风干,window,an:deco_2,an:storage_8,,,an:light_1,plant,crate
-alchem2,alchem,蒸馏冷却,work,an:deco_1,an:light_3,,,an:light_2,cab,crate
+variant,kind,title,shape,primary,secondary,wall,top,lamp,local_primary,local_secondary,房型,世界,布局,主物,配角,墙面,灯
+home0,home,刚搬来的两口子,alcove,ro:bed_1+ro:storage_5,ro:storage_2,ro:deco_6,,ro:light_3,bed,lamp,home,,left,,,,
+home1,home,等晚班的饭桌,table,ro:chair_1+ro:table_3+ro:chair_2,mi:urbanTallPlant_1,st:painting_2,,ro:light_2,seat+table+seat,plant,home,,centre,,own:seat+own:table+own:seat,,
+home2,home,旧衣缝补间,work,ro:chair_3,ro:storage_3,st:painting_1,,ro:light_3,seat,crate,home,,split,,yarnbasket,,
+homeblue0,homeblue,轮休潜水员,bunk,bl:bed_1+bl:light_1,bl:storage_9,bl:painting_1,,bl:light_3,bed,cab,homeblue,,left,,,,
+homeblue1,homeblue,潮汐观察窗,window,bl:chair_2,bl:deco_7,bl:painting_2,,bl:light_3,plant,crate,homeblue,,right,,own:plant,,
+homeblue2,homeblue,拼船模的父女,table,bl:chair_1+bl:table_1+bl:chair_1,bl:deco_1,bl:painting_3,,bl:light_3,table,plant,homeblue,,centre,,own:table,,
+homelunar0,homelunar,茶师卧铺,alcove,lu:bed_1,lu:pot_2,lu:walldeco_3,,lu:light_4,bed,lamp,homelunar,,left,,,,
+homelunar1,homelunar,来客席,island,lu:chair_1+lu:table_1+lu:chair_1,lu:deco_3,lu:walldeco_4,,lu:light_5,seat,crate,homelunar,,centre,,own:seat,,
+homelunar2,homelunar,晒陶土的阳台,window,lu:pot_2,lu:light_2,lu:walldeco_5,,lu:light_1,plant,crate,homelunar,,right,,own:plant,,
+homesand0,homesand,沙民行囊,bay,ru:storage_12,ru:bed_1,ru:deco_15,,ru:light_3,crate,cab,homesand,,right,,own:crate,,
+homesand1,homesand,避暑长桌,table,ru:chair_2+ru:table_2+ru:chair_3,ru:storage_1,ru:deco_16,,ru:light_3,table,plant,homesand,,centre,,own:table,,
+homesand2,homesand,取水人空床,split,ru:bed_1,ru:chair_5,ru:deco_18,,ru:light_3,bed,div,homesand,,split,,,,
+homecity0,homecity,窗台花匠,window,mi:urbanTallPlant_1,xo:chair_1,mi:poster_1,,st:light_4,plant,crate,homecity,,right,,dinosaurplush,,
+homecity1,homecity,合租早餐,island,mi:urbanChair_1+mi:urbanTable_2+mi:urbanChair_2,mi:tablePlant_1,mi:poster_2,,st:light_4,table+seat,crate,homecity,,centre,,own:table+own:seat,,
+homecity2,homecity,搬家前一夜,split,mi:urbanBed_1+mi:urbanTallPlant_2,xo:storage_7,mi:poster_3,,st:light_4,crate,div,homecity,,split,,own:crate,,
+kitchen0,kitchen,后厨备料,work,mi:urbanFridge_1+mi:urbanStoveCounter_1+xo:storage_1,mi:cerealBox_1,xo:storage_3,,st:light_4,desk,crate,kitchen,,left,,dishstack,,
+kitchen1,kitchen,值夜小灶,window,mi:urbanLongTable_1+mi:urbanChair_1,mi:urbanTallPlant_2,mi:urbanCabinet_3,,st:light_4,table,plant,kitchen,,right,,,,
+kitchen2,kitchen,冷藏发货,bay,xo:fridge_1+xo:storage_2,st:storage_3,mi:calendar_1,,st:light_4,cratel,crate,kitchen,,split,,,,
+bunk0,bunk,机修员下铺,bunk,or:bed_1,or:storage_1,or:poster_1,,or:light_6,bed,cab,bunk,,left,,,,
+bunk1,bunk,夜读人的书角,alcove,or:bookcase_1,or:chair_1+or:table_3,or:poster_2,,or:light_6,seat,lamp,bunk,,right,,own:seat,,
+bunk2,bunk,轮换班交接桌,desk,or:chair_1+or:table_3,or:storage_13,or:poster_4,,or:light_6,desk,seat,bunk,,centre,,own:desk,,
+cabin0,cabin,领航员单间,window,au:bed_1,au:storage_1+au:deco_6,au:storage_14,,au:light_2,bed,plant,cabin,,right,,own:plant,,
+cabin1,cabin,伤员家属等候,split,au:chair_1+au:table_2+au:chair_1,au:deco_5,or:poster_4,,au:light_2,seat+seat,div,cabin,,split,,own:seat+own:seat,,
+cabin2,cabin,随船行李房,bay,au:storage_9,au:storage_6,wo:poster_2,,au:light_2,crate,cab,cabin,,left,,own:crate,,
+cafe0,cafe,外带窗口,counter,mi:cafeVendor,xo:storage_2,mi:poster_4,,st:light_4,seat,shelf,cafe,,right,,own:shelf,,
+cafe1,cafe,藤蔓下的约会桌,window,mi:urbanChair_1+mi:urbanTable_1+mi:urbanChair_2,mi:urbanTallPlant_1,mi:poster_1,,ne:light_1,seat+table+seat,plant,cafe,,left,own:seat+own:table+own:seat,own:plant,,
+cafe2,cafe,无人咖啡角,split,mi:vendingMachine_4,mi:urbanChair_2+mi:urbanTable_2+mi:urbanChair_1,mi:directionSign_1,,st:light_4,cab,div,cafe,,split,,own:div,,
+noodle0,noodle,深夜独座,alcove,lu:chair_4,lu:storage_2,lu:walldeco_4,,lu:light_4,seat,lamp,noodle,,left,,,,
+noodle1,noodle,船工拼桌,table,lu:chair_5+lu:table_1+lu:chair_5,lu:deco_11,lu:walldeco_5,mi:traditionalLantern_1,lu:light_5,seat+table+seat,plant,noodle,,centre,own:seat+own:table+own:seat,,,
+noodle2,noodle,取餐长台,counter,lu:chair_5+lu:storage_5+lu:chair_5,lu:storage_7,lu:walldeco_6,mi:traditionalLantern_1,lu:light_4,cab,shelf,noodle,,right,,,,
+bar0,bar,熟客角桌,alcove,sc:chair_1+cy:table_1+sc:chair_1,sc:storage_6,sc:poster_1,,sc:clublight_1,table,lamp,bar,,left,own:table,own:lamp,,
+bar1,bar,舞池旁的卡座,split,cy:chair_1+cy:table_2+cy:chair_2,sc:deco_3,sc:poster_2,,sc:clublight_2,seat,div,bar,,split,,own:div,,
+bar2,bar,关店清点,bay,sc:storage_2,sc:deco_2,ne:deco_2,sc:deco_7,cy:light_1,crate,cab,bar,,right,,own:cab,,
+records0,records,试听角,window,ne:chair_2,ne:deco_1,ne:deco_3,,ne:light_1,cab,plant,records,,right,,,musicposter,
+records1,records,旧碟寄卖,counter,ne:storage_4,ne:deco_4,ne:deco_8,ne:deco_5,ne:light_1,shelf,crate,records,,centre,,,,
+records2,records,修唱针的桌子,work,ne:table_3+ne:chair_1,ne:storage_3,ne:deco_2,,ne:light_1,desk,crate,records,,left,,,,
+grocer0,grocer,鲜蔬早市,counter,ly:vendor_2,ly:storage_7,ly:walldeco_5,,st:light_4,plant,shelf,grocer,,right,,own:shelf,,
+grocer1,grocer,夜间自助取货,bay,mi:vendingMachine_1,ly:storage_1,ly:walldeco_7,,st:light_4,cratel,crate,grocer,,left,own:cratel,own:crate,,
+grocer2,grocer,周末散摊,island,ly:vendor_3,ly:vendor_6,mi:poster_3,,st:light_4,crate,seat,grocer,,centre,,own:seat,,
+boutique0,boutique,橱窗新品,window,em:display_1,em:chair_1,em:deco_1,,em:light_1,div,plant,boutique,,right,,,,
+boutique1,boutique,试穿帘外,alcove,em:display_3,em:chair_3,em:sign_1,,em:light_1,cab,lamp,boutique,,left,,clothingrack,,
+boutique2,boutique,打包寄送,work,em:table_4,em:storage_1,em:shelf_1,,em:light_1,table,crate,boutique,,split,,,,
+spice0,spice,沿街香料档,counter,nt:stall_1,as:pot_1,ru:deco_15,as:walldeco_3,ru:light_3,plant,shelf,spice,,right,,,,
+spice1,spice,晾晒罐阵,window,as:pot_2,ru:storage_7,ru:deco_17,,ru:light_3,cratel,plant,spice,,left,,,,
+spice2,spice,秤量台,island,ru:table_6,ru:storage_10,ru:deco_19,as:walldeco_3,ru:light_3,crate,seat,spice,,centre,,,,
+cloth0,cloth,裁衣长案,work,as:table_1,as:chair_2,ru:deco_15,,ru:light_3,div,crate,cloth,,left,,,,
+cloth1,cloth,布卷存放,bay,as:storage_3,as:deco_1,ru:deco_16,ru:light_3,ru:light_3,cab,crate,cloth,,right,,,,
+cloth2,cloth,织补小摊,window,as:chair_2,as:deco_10,ru:deco_18,,ru:light_3,table,plant,cloth,,split,,,,
+potion0,potion,煎药台,work,nt:stall_2,nt:potion_5,nt:scroll_5,,nt:light_3,desk,crate,potion,,left,,,,
+potion1,potion,温室草药,window,nt:plant_1,nt:potion_1,nt:storage_2,,nt:light_4,plant,crate,potion,,right,,,,
+potion2,potion,药师留方,desk,nt:chair_2+nt:table_1,nt:scroll_3,nt:scroll_7,,nt:light_3,shelf,seat,potion,,centre,,,,
+arms0,arms,回收口,bay,xg:crate_1,sy:deco_2,xp:deco_13,,xe:light_5,cratel,crate,arms,,right,,,,
+arms1,arms,护具试装,split,xg:storage_5,mo:deco_10,xp:deco_14,,xe:light_5,div,crate,arms,,split,,,,
+arms2,arms,零件拆解,work,as:deco_12,wo:deco_7,or:poster_3,,xe:light_5,desk,crate,arms,,left,,,,
+gadget0,gadget,模型展示,island,or:model_1,or:storage_2,or:poster_1,or:console_2,or:light_6,cab,seat,gadget,,centre,,own:seat,,
+gadget1,gadget,芯片测试,work,or:wireddeco_1,or:table_2,or:poster_2,,or:light_6,shelf,crate,gadget,,left,,own:crate,,
+gadget2,gadget,寄修取货,counter,or:server_1,or:wireddeco_7,or:walldeco_1,or:console_2,or:light_6,desk,shelf,gadget,,right,,own:shelf,,
+florist0,florist,悬挂枝条,window,xp:deco_25,xp:deco_23,or:walldeco_1,,st:light_4,plant,crate,florist,,right,,,,
+florist1,florist,小盆移栽,work,or:deco_8,sp:deco_1,or:walldeco_2,,st:light_4,desk,crate,florist,,left,,,,
+florist2,florist,节日花环,island,xp:deco_27,or:deco_7,or:walldeco_1,lu:deco_13,st:light_4,plant+crate,seat,florist,,centre,,,,
+studio0,studio,画家临窗,window,st:chair_1,st:table_2,st:painting_1,,st:light_4,desk,plant,studio,,right,,own:plant,,
+studio1,studio,相框装配,work,st:table_2,st:storage_6,st:painting_2,,st:light_4,table,crate,studio,,left,,own:crate,,
+studio2,studio,储画间,bay,st:storage_7,st:deco_3,bl:painting_3,,st:light_4,cab,crate,studio,,split,,own:crate,,
+pets0,pets,领养台,counter,ly:vendor_3,xp:deco_28,mi:poster_1,,st:light_4,plant,shelf,pets,,right,,beetleenclosure,,
+pets1,pets,宠物午睡,alcove,sp:deco_1,or:deco_4,mi:poster_2,,st:light_4,cratel,lamp,pets,,left,,cattower,,
+pets2,pets,饲料补给,bay,ly:storage_1,xp:deco_26,mi:poster_1,,st:light_4,crate,cab,pets,,split,,own:cab,,
+laundry0,laundry,潮湿洗衣房,work,wo:deco_13,xo:deco_2,mi:notice_1,,xe:light_5,desk,crate,laundry,,left,,,,
+laundry1,laundry,干衣廊,window,wo:deco_14,sb:storage_6,mi:notice_2,,xe:light_5,table,plant,laundry,,right,,,,
+laundry2,laundry,衣物认领台,counter,st:storage_7,wo:deco_18,mi:notice_1,,xe:light_5,cratel,shelf,laundry,,centre,,,hangingcoatrack,
+office0,office,面向大厅的接待,counter,xo:storage_6+xt:wireddeco_1+xo:chair_2,xo:storage_10,xp:deco_10,,xs:light_1,desk+seat,shelf,office,,right,,own:shelf,,
+office1,office,夜班审计,desk,xt:wireddeco_7,xo:storage_11,xo:painting_1,,xs:light_1,div,seat,office,,centre,,paperstack,,
+office2,office,无人值守档案柜,bay,xo:storage_11,xo:deco_2,xt:wireddeco_10,,xs:light_1,cab,crate,office,,left,,own:crate,,
+clinic0,clinic,急诊床,split,xm:bed_1,xm:storage_1,au:storage_14,,xs:light_2,bed,div,clinic,,split,,own:div,,
+clinic1,clinic,隔离观察,alcove,ho:bed_1,xm:storage_2,el:poster_4,,xs:light_2,bed+div,lamp,clinic,,left,,own:lamp,,
+clinic2,clinic,探视病床,window,ly:bed_2,xs:chair_1,xp:deco_11,,xs:light_2,bed+seat,plant,clinic,,right,,own:plant,,
+lab0,lab,显微观察,work,xs:table_1+xs:deco_1,xs:storage_3,or:deco_13,,xs:light_2,desk,crate,lab,,left,,testtubes,,
+lab1,lab,封存样品,bay,xs:crate_1,or:storage_9,or:wireddeco_8,an:deco_3,xs:light_1,cab,crate,lab,,right,,own:crate,,
+lab2,lab,双人复核,desk,xs:chair_1+xs:table_2,xs:deco_2,xt:wireddeco_9,,xs:light_2,desk+seat,crate,lab,,centre,,own:crate,periodictable,
+class0,class,投影讲堂,split,or:console_1,or:chair_1+or:table_1,or:wireddeco_8,,or:light_6,desk,div,class,,split,,own:div,,
+class1,class,观星课,window,as:telescope_1,ar:deco_1,or:poster_4,,or:light_6,plant,crate,class,,right,,own:crate,,
+class2,class,课后自习,alcove,or:chair_1+or:table_1,or:bookcase_1,wo:poster_2,,or:light_6,seat,lamp,class,,left,own:seat,own:lamp,corkboard,
+library0,library,合读桌,table,as:chair_1+as:table_1+as:chair_1,as:bookcase_1,ar:deco_11,,ru:light_3,table+seat,plant,library,,centre,,own:plant,,
+library1,library,禁阅柜,bay,mo:bookcase_2,nt:scroll_3,nt:scroll_5,,bl:light_3,shelf,crate,library,,right,,own:crate,,
+library2,library,借书台,counter,bl:storage_5,bl:light_1,bl:deco_14,,ru:light_3,cab,shelf,library,,left,,own:shelf,,
+stacks0,stacks,清点书目,desk,ru:chair_2+ru:table_2,nt:scroll_1,ru:deco_8,,ru:light_3,desk,seat,stacks,,centre,,,,
+stacks1,stacks,古卷隔间,alcove,nt:scroll_2,ru:storage_13,ru:deco_9,,ru:light_10,shelf,lamp,stacks,,left,own:shelf,,,
+stacks2,stacks,搬迁过道,split,ru:storage_21,ru:storage_12,ru:deco_16,,ru:light_3,div,crate,stacks,,split,,,,
+server0,server,主机列,bay,or:server_2,or:deco_14,or:deco_16,or:console_2,or:light_6,cab,crate,server,,right,,own:crate,,
+server1,server,隔窗值守,desk,or:console_4,or:wireddeco_7,xt:wireddeco_8,,or:light_5,desk,seat,server,,centre,,own:seat,,
+server2,server,备用机房,split,or:server_1,wo:deco_8,xt:wireddeco_10,,or:light_6,div,crate,server,,split,,own:crate,,
+control0,control,驾驶席,window,au:deco_8+au:chair_1,xt:console_1,or:wireddeco_8,,au:light_2,desk,plant,control,,right,,,largebridgesign,
+control1,control,演习推演,island,wo:console_2,au:storage_9,xt:wireddeco_11,or:console_3,au:light_2,table,seat,control,,centre,,,,
+control2,control,断电备份,alcove,or:console_4,xt:wireddeco_4,wo:wireddeco_6,,au:light_2,cab,lamp,control,,left,,,,
+barracks0,barracks,整装待命,bunk,xg:bed_1,xg:storage_5,xp:deco_13,,xe:light_5,bed+lamp,cab,barracks,,left,,,,
+barracks1,barracks,空出的下铺,split,xg:bed_2,xg:crate_2,xp:deco_14,,xe:light_3,bed,div,barracks,,split,,,,
+barracks2,barracks,轮班餐桌,table,xe:chair_1+xe:table_1+xe:chair_1,xg:storage_6,xp:deco_18,,xe:light_5,seat+table+seat,plant,barracks,,centre,,own:seat+own:table+own:seat,,
+armory0,armory,弹药发放,counter,xg:crate_1,xg:storage_5,xp:deco_10,,xe:light_3,cab,shelf,armory,,right,,own:shelf,,
+armory1,armory,武备储存,bay,xg:storage_6,wo:container_7,xt:wireddeco_11,,xe:light_5,cratel,crate,armory,,stock,,own:crate,,
+armory2,armory,故障隔离台,work,xs:deco_4,xg:crate_3,xh:storage_3,,xe:light_3,desk,crate,armory,,left,,own:crate,,
+mess0,mess,班组会餐,table,au:chair_1+au:table_2+au:chair_1,au:storage_2,mi:poster_5,,au:light_2,table+seat,plant,mess,,centre,own:table+own:seat,,,
+mess1,mess,夜班自动餐,alcove,mi:vendingMachine_1,xo:fridge_2,mi:notice_1,,au:light_2,seat,lamp,mess,,left,,,,
+mess2,mess,庆功席,island,au:chair_1+gi:table_1+au:chair_1,gi:deco_2,mi:notice_2,,au:light_2,table,seat,mess,,split,,,,
+store0,store,入库台,counter,wo:container_15,xp:deco_8,mi:notice_1,,xe:light_5,desk,shelf,store,,right,,own:shelf,,
+store1,store,高架拣选,bay,mi:steelShelf_1,or:storage_11,wo:poster_1,,wo:light_2,cratel,crate,store,,stock,,rollingcart,,
+store2,store,空出的退货区,split,wo:container_16,mi:steelShelf_2,ly:deco_8,,xe:light_5,crate,div,store,,split,own:crate,own:div,,
+cargo0,cargo,待起吊,island,wo:container_12,wo:deco_11,mi:notice_2,sb:storage_11,xe:light_3,cratel,seat,cargo,,centre,own:cratel,,,
+cargo1,cargo,靠墙捆扎,bay,wo:container_9,ly:storage_9,wo:poster_1,sb:storage_11,wo:light_1,crate,cab,cargo,,right,,girderpile,,
+cargo2,cargo,破损验收,work,wo:container_16,wo:deco_13,mi:notice_2,,xe:light_3,desk,crate,cargo,,left,,,,
+work0,work,车床间,work,auto:lathe_1,sb:storage_5,wo:poster_1,,wo:light_1,desk,crate,work,,left,,own:crate,,
+work1,work,装配站,split,auto:assembler_1,wo:console_2,xp:deco_16,,wo:light_2,div,crate,work,,split,,emptymechpod,,
+work2,work,零件打样,island,mi:crafting_1,sb:table_2,sb:wireddeco_1,sb:storage_11,xe:light_3,table,seat,work,,centre,own:table,own:seat,,
+foundry0,foundry,浇铸口,work,auto:foundry_1,sb:canister_1,sb:wireddeco_1,,wo:light_1,desk,crate,foundry,,left,,own:crate,,
+foundry1,foundry,燃料预热,bay,auto:coalgenerator_1,sb:storage_7,sb:wireddeco_2,sb:storage_11,xe:light_2,cratel,crate,foundry,,right,,own:crate,,
+foundry2,foundry,校准台,split,au:crafting_3,wo:deco_10,wo:light_3,,wo:light_1,div,crate,foundry,,split,,own:crate,,
+engine0,engine,值班仪表,desk,xt:console_1,wo:deco_17,xt:wireddeco_8,,xe:light_3,desk,seat,engine,,centre,,,,
+engine1,engine,应急机,alcove,auto:coalgenerator_1,wo:deco_3,xt:wireddeco_9,,xe:light_5,cab,lamp,engine,,left,,,,
+engine2,engine,冷却检修,work,wo:console_1,as:wireddeco_6,sb:wireddeco_1,,xe:light_3,crate,cab,engine,,split,,,,
+green0,green,育苗窗,window,or:deco_7,or:deco_10,or:walldeco_1,,or:light_6,plant,crate,green,,right,,gardeningtools,,
+green1,green,灌溉管理,desk,or:console_1,or:deco_4,or:walldeco_2,,or:light_8,desk,seat,green,,centre,,own:seat,,
+green2,green,自然复生,island,ly:deco_2,xp:deco_29,or:walldeco_1,,or:light_6,plant+crate,seat,green,,split,,own:seat,,
+tea0,tea,窗下双人席,window,lu:chair_1+lu:table_1+lu:chair_1,ly:deco_7,ly:walldeco_5,,lu:light_5,table+seat,plant,tea,,right,own:table+own:seat,own:plant,,
+tea1,tea,制茶工坊,work,ly:crafting_1,ly:storage_8,lu:walldeco_4,,lu:light_5,desk,crate,tea,,left,,own:crate,,
+tea2,tea,外卖凉茶,counter,ly:vendor_5,ly:deco_2,lu:walldeco_5,ly:walldeco_3,lu:light_5,cab,shelf,tea,,centre,,own:shelf,,
+dojo0,dojo,对练场,split,lu:deco_15,lu:deco_14,lu:walldeco_3,,lu:light_1,div,crate,dojo,,split,,own:crate,,
+dojo1,dojo,器具清点,bay,lu:deco_10,lu:pot_1,lu:walldeco_4,,lu:light_4,cab,crate,dojo,,right,,own:crate,,
+dojo2,dojo,静坐角,alcove,lu:deco_5,lu:deco_1,lu:walldeco_6,,lu:light_1,seat,lamp,dojo,,left,own:seat,own:lamp,,
+chapel0,chapel,告解椅,alcove,ha:chair_3,ha:deco_1,ha:painting_1,,bl:light_3,seat,lamp,chapel,,left,,,,
+chapel1,chapel,守夜烛台,island,ha:light_1,as:deco_11,ha:painting_2,ha:deco_5,bl:light_3,lamp,seat,chapel,,centre,,,,
+chapel2,chapel,无名者长廊,split,ha:deco_7,au:deco_1,mo:deco_5,,bl:light_3,div,crate,chapel,,split,,,,
+scribe0,scribe,代写家书,window,ha:table_3+ha:chair_2,ha:storage_1,ha:painting_1,,bl:light_3,desk+seat,plant,scribe,,right,,,,
+scribe1,scribe,封存手稿,bay,ha:bookcase_1,nt:scroll_1,ar:deco_11,ha:deco_5,bl:light_3,shelf,crate,scribe,,left,,,,
+scribe2,scribe,收件分发,counter,nt:scroll_1,ha:storage_3,nt:scroll_5,ha:deco_5,bl:light_3,cab,shelf,scribe,,centre,,,,
+noble0,noble,家主书房,desk,mo:storage_2+mo:chair_1,mo:bookcase_1,mo:deco_5,,mo:light_1,desk,seat,noble,,centre,,,,
+noble1,noble,藏品会客厅,island,mo:table_2,mo:chair_2,mo:shelf_1,mo:deco_9,ro:light_3,table,seat,noble,,split,,,,
+noble2,noble,继承人的空房,split,mo:bookcase_2,mo:storage_1,em:walldisplay_1,,mo:light_1,div,crate,noble,,left,,,,
+dining0,dining,使团长桌,table,mo:chair_1+mo:table_2+mo:chair_1,mo:deco_8,ro:deco_6,mo:deco_9,ro:light_3,seat+table+seat,plant,dining,,centre,own:seat+own:table+own:seat,,,
+dining1,dining,迟到者座位,alcove,ro:chair_3,mo:deco_4,mo:deco_5,,ro:light_3,seat,lamp,dining,,left,,,,
+dining2,dining,撤席后的长厅,split,ro:deco_10,ro:deco_4,ro:deco_6,,ro:light_3,div,crate,dining,,split,,dishstackdirty,,
+arcade0,arcade,排队试玩,counter,sc:deco_5,ne:chair_3,ne:deco_2,sc:deco_7,ne:light_1,cab,shelf,arcade,,right,,own:shelf,,
+arcade1,arcade,比赛决胜台,island,sc:chair_1+sc:table_1+sc:deco_5,sc:deco_1,ne:deco_9,ne:deco_5,cy:light_2,shelf,seat,arcade,,centre,,own:seat,,
+arcade2,arcade,投币休息角,alcove,mi:vendingMachine_2,ne:chair_2,sc:poster_1,,ne:light_1,desk,lamp,arcade,,left,,own:lamp,,
+sealab0,sealab,标本水槽,window,bl:deco_10,bl:storage_5,bl:deco_15,,bl:light_3,cab,plant,sealab,,right,,,,
+sealab1,sealab,沉船样品,bay,bl:deco_11,bl:storage_7,bl:deco_14,bl:light_5,bl:light_3,shelf,crate,sealab,,left,,,,
+sealab2,sealab,深潜准备,work,bl:deco_16,bl:storage_2,bl:deco_17,,bl:light_3,cratel,crate,sealab,,split,,,lifepreserver,
+precursor0,precursor,档案检索,desk,precursorcomputer,ho:bookcase_1,ho:monitor_1,,ho:light_1,desk,seat,precursor,,centre,,,,
+precursor1,precursor,反应罐列,bay,ho:canister_2,ho:wireddeco_1,ho:monitor_2,,ho:light_1,cab,crate,precursor,,right,,,,
+precursor2,precursor,遗址观测,island,precursorobelisk,ho:canister_1,ho:painting_2,,ho:light_1,plant,seat,precursor,,split,,,,
+crypt0,crypt,孤灯壁龛,alcove,ca:light_2,ca:deco_1,ca:deco_15,,ca:light_3,lamp,crate,crypt,,left,,own:crate,,
+crypt1,crypt,随葬陶器,bay,ca:pot_1,ca:deco_18,ca:deco_23,ca:deco_4,ca:light_5,crate,cab,crypt,,right,,own:cab,,
+crypt2,crypt,守夜回廊,split,ca:light_6,ca:deco_8,ca:deco_15,,ca:light_3,div,crate,crypt,,split,,own:crate,,
+ruin0,ruin,营火暂歇,alcove,ga:light_2,ga:deco_1,ga:painting_1,,ga:light_2,lamp,crate,ruin,,left,,,,
+ruin1,ruin,废墟复原,work,ga:table_1,ga:deco_2,ga:painting_2,,ga:light_2,desk,crate,ruin,,split,,,,
+ruin2,ruin,断墙之间,split,ga:storage_1,ga:deco_3,ga:painting_1,,ga:light_2,div,crate,ruin,,right,,,,
+palace0,palace,空王座,island,ar:chair_2,ar:light_2,ar:deco_11,,ca:light_5,seat,crate,palace,,centre,,,,
+palace1,palace,听证席,split,ar:chair_3,ar:table_2,ar:table_3,,ca:light_5,seat+seat,div,palace,,split,,,,
+palace2,palace,印玺交割,counter,ar:table_2,ar:storage_3,ar:deco_11,,ca:light_5,desk,shelf,palace,,right,,,,
+redoffice0,redoffice,身份核验,counter,xg:storage_1+xt:wireddeco_2+xt:chair_1,xg:storage_4,xp:deco_10,,xe:light_5,desk+seat,shelf,redoffice,,right,,,,
+redoffice1,redoffice,监控死角,alcove,xt:console_1,xt:deco_2,xp:deco_18,,xe:light_5,div,lamp,redoffice,,left,,,,
+redoffice2,redoffice,证物封存,bay,xg:storage_3,xt:wireddeco_4,xt:wireddeco_6,,xe:light_5,cab,crate,redoffice,,split,,,,
+keephome0,keephome,钟匠床边,bunk,medievalbed,medievalclock,medievalshelf,,medievalchandelier,bed,cab,keephome,,left,,,,
+keephome1,keephome,裁缝学徒,window,medievalchair+medievaldesk,medievaldresser,medievalmap,,medievalchandelier,seat,plant,keephome,,right,,own:seat,,
+keephome2,keephome,旧书收藏,bay,medievalbookcase,medievalbucket,medievalwallshelf,,medievalchandelier,shelf,crate,keephome,,split,,own:shelf,,
+keepkitchen0,keepkitchen,烤炉后场,work,medievalfurnace,medievalcabinet,medievalshelf,,medievalchandelier,desk,crate,keepkitchen,,left,,firewood,,
+keepkitchen1,keepkitchen,赈济汤锅,counter,medievallargecookingpot,medievalbucket,medievalwallshelf,,medievalchandelier,cab,shelf,keepkitchen,,right,,,,
+keepkitchen2,keepkitchen,家庭晚饭,table,medievalchair+medievaldiningtable,medievaldresser,medievalplate,,medievalchandelier,table+seat,plant,keepkitchen,,centre,,,,
+keephall0,keephall,盔甲壁龛,alcove,medievalarmorarmed,medievalbookcase,medievalaxedisplay,,medievalchandelier,div,lamp,keephall,,left,,,,
+keephall1,keephall,议事长桌,table,medievalchair+medievaldiningtable,medievalclock,medievalsworddisplay,,medievalchandelier,seat+table+seat,plant,keephall,,centre,own:seat+own:table+own:seat,,,
+keephall2,keephall,城门交接,counter,medievaldesk,medievalarmor,medievalmap,,medievalchandelier,cab,shelf,keephall,,right,,,,
+redwork0,redwork,破损件回收,bay,xe:crate_1,xh:deco_4,xp:deco_16,,xe:light_3,cratel,crate,redwork,,right,,own:crate,,
+redwork1,redwork,流水线中控,desk,xt:console_1,xh:storage_4,xt:wireddeco_8,,xe:light_2,desk,seat,redwork,,centre,,own:seat,,
+redwork2,redwork,值夜检修,work,xe:light_1,xp:deco_8,xt:wireddeco_11,,xe:light_3,cab,crate,redwork,,left,,own:crate,,
+scrap0,scrap,零件拆检,work,wo:deco_4,sb:storage_1,sb:wireddeco_1,,an:light_1,desk,crate,scrap,,left,,own:crate,,
+scrap1,scrap,旧罐回收,bay,sb:canister_1,sb:storage_9,mi:poster_5,sb:deco_4,an:light_1,crate,cab,scrap,,right,,own:cab,,
+scrap2,scrap,废品交易,counter,sb:chair_1,xp:deco_8,xp:deco_12,sb:deco_3,an:light_1,table,shelf,scrap,,centre,,own:shelf,,
+alchem0,alchem,配方抄写,desk,an:chair_1+an:table_1,an:storage_4,,,an:light_2,desk,seat,alchem,,centre,,,,
+alchem1,alchem,原料风干,window,an:deco_2,an:storage_8,,,an:light_1,plant,crate,alchem,,right,,,,
+alchem2,alchem,蒸馏冷却,work,an:deco_1,an:light_3,,,an:light_2,cab,crate,alchem,,left,,,,
+dock_cabin0,cabin,领航员单间,window,au:bed_1,au:storage_1+au:deco_6,au:storage_14,,au:light_2,bed,plant,cabin,dock,right,own:bed+own:plant,own:lamp own:seat own:shelf,,
+dock_cabin1,cabin,伤员家属等候,split,au:chair_1+au:table_2+au:chair_1,au:deco_5,or:poster_4,,au:light_2,seat+seat,div,cabin,dock,split,own:bed+own:seat,own:div own:plant own:lamp,,
+dock_cabin2,cabin,随船行李房,bay,au:storage_9,au:storage_6,wo:poster_2,,au:light_2,crate,cab,cabin,dock,left,own:bed+own:cab,own:crate own:cratel own:lamp,,
+dock_mess0,mess,班组会餐,table,au:chair_1+au:table_2+au:chair_1,au:storage_2,mi:poster_5,,au:light_2,table+seat,plant,mess,dock,centre,own:table+own:seat,own:plant own:crate own:lamp,,
+dock_mess1,mess,夜班自动餐,alcove,mi:vendingMachine_1,xo:fridge_2,mi:notice_1,,au:light_2,seat,lamp,mess,dock,left,own:cab+own:seat,own:table own:lamp own:div,,
+dock_mess2,mess,庆功席,island,au:chair_1+gi:table_1+au:chair_1,gi:deco_2,mi:notice_2,,au:light_2,table,seat,mess,dock,split,own:seat+own:table+own:seat,own:shelf own:plant own:cab,,
+dock_engine0,engine,值班仪表,desk,xt:console_1,wo:deco_17,xt:wireddeco_8,,xe:light_3,desk,seat,engine,dock,centre,own:desk+own:lamp,own:cab own:crate own:seat,,
+dock_engine1,engine,应急机,alcove,auto:coalgenerator_1,wo:deco_3,xt:wireddeco_9,,xe:light_5,cab,lamp,engine,dock,left,own:div+own:cab,own:cratel own:lamp own:shelf,,
+dock_engine2,engine,冷却检修,work,wo:console_1,as:wireddeco_6,sb:wireddeco_1,,xe:light_3,crate,cab,engine,dock,split,own:shelf+own:crate,own:div own:desk own:lamp,,
+dock_armory0,armory,弹药发放,counter,xg:crate_1,xg:storage_5,xp:deco_10,,xe:light_3,cab,shelf,armory,dock,right,own:cab+own:crate,own:cratel own:lamp own:shelf,,
+dock_armory1,armory,武备储存,bay,xg:storage_6,wo:container_7,xt:wireddeco_11,,xe:light_5,cratel,crate,armory,dock,stock,own:shelf+own:cab,own:crate own:lamp own:div,,
+dock_armory2,armory,故障隔离台,work,xs:deco_4,xg:crate_3,xh:storage_3,,xe:light_3,desk,crate,armory,dock,left,own:desk+own:cratel,own:cab own:seat own:crate,,
+dock_server0,server,主机列,bay,or:server_2,or:deco_14,or:deco_16,or:console_2,or:light_6,cab,crate,server,dock,right,own:cab+own:cab,own:lamp own:desk own:crate,,
+dock_server1,server,隔窗值守,desk,or:console_4,or:wireddeco_7,xt:wireddeco_8,,or:light_5,desk,seat,server,dock,centre,own:desk+own:seat,own:cab own:lamp own:shelf,,
+dock_server2,server,备用机房,split,or:server_1,wo:deco_8,xt:wireddeco_10,,or:light_6,div,crate,server,dock,split,own:div+own:shelf,own:crate own:cab own:lamp,,
+market_noodle0,noodle,深夜独座,alcove,lu:chair_4,lu:storage_2,lu:walldeco_4,,lu:light_4,seat,lamp,noodle,market,left,own:seat+own:table,own:crate own:lamp own:plant,,
+market_noodle1,noodle,船工拼桌,table,lu:chair_5+lu:table_1+lu:chair_5,lu:deco_11,lu:walldeco_5,mi:traditionalLantern_1,lu:light_5,seat+table+seat,plant,noodle,market,centre,own:seat+own:table+own:seat,own:div own:plant own:lamp,,
+market_noodle2,noodle,取餐长台,counter,lu:chair_5+lu:storage_5+lu:chair_5,lu:storage_7,lu:walldeco_6,mi:traditionalLantern_1,lu:light_4,cab,shelf,noodle,market,right,own:table+own:cab,own:seat own:shelf own:crate,,
+market_bar0,bar,熟客角桌,alcove,sc:chair_1+cy:table_1+sc:chair_1,sc:storage_6,sc:poster_1,,sc:clublight_1,table,lamp,bar,market,left,own:table+own:plant,own:seat own:lamp own:div,,
+market_bar1,bar,舞池旁的卡座,split,cy:chair_1+cy:table_2+cy:chair_2,sc:deco_3,sc:poster_2,,sc:clublight_2,seat,div,bar,market,split,own:seat+own:seat+own:table,own:shelf own:lamp own:crate,,
+market_bar2,bar,关店清点,bay,sc:storage_2,sc:deco_2,ne:deco_2,sc:deco_7,cy:light_1,crate,cab,bar,market,right,own:crate+own:cab,own:desk own:seat own:cratel,,
+market_spice0,spice,沿街香料档,counter,nt:stall_1,as:pot_1,ru:deco_15,as:walldeco_3,ru:light_3,plant,shelf,spice,market,right,own:shelf+own:crate,own:plant own:lamp own:cab,,
+market_spice1,spice,晾晒罐阵,window,as:pot_2,ru:storage_7,ru:deco_17,,ru:light_3,cratel,plant,spice,market,split,own:cab+own:plant,own:shelf own:crate own:lamp,,
+market_spice2,spice,秤量台,island,ru:table_6,ru:storage_10,ru:deco_19,as:walldeco_3,ru:light_3,crate,seat,spice,market,centre,own:table+own:crate,own:seat own:lamp own:plant,,
+market_tea0,tea,窗下双人席,window,lu:chair_1+lu:table_1+lu:chair_1,ly:deco_7,ly:walldeco_5,,lu:light_5,table+seat,plant,tea,market,right,own:table+own:seat,own:lamp own:plant own:div,,
+market_tea1,tea,制茶工坊,work,ly:crafting_1,ly:storage_8,lu:walldeco_4,,lu:light_5,desk,crate,tea,market,left,own:desk+own:plant,own:shelf own:crate own:lamp,,
+market_tea2,tea,外卖凉茶,counter,ly:vendor_5,ly:deco_2,lu:walldeco_5,ly:walldeco_3,lu:light_5,cab,shelf,tea,market,centre,own:cab+own:table,own:plant own:seat own:crate,,
+market_arcade0,arcade,排队试玩,counter,sc:deco_5,ne:chair_3,ne:deco_2,sc:deco_7,ne:light_1,cab,shelf,arcade,market,right,own:desk+own:seat,own:lamp own:div own:crate,,
+market_arcade1,arcade,比赛决胜台,island,sc:chair_1+sc:table_1+sc:deco_5,sc:deco_1,ne:deco_9,ne:deco_5,cy:light_2,shelf,seat,arcade,market,centre,own:seat+own:desk+own:seat,own:cab own:lamp own:plant,,
+market_arcade2,arcade,投币休息角,alcove,mi:vendingMachine_2,ne:chair_2,sc:poster_1,,ne:light_1,desk,lamp,arcade,market,split,own:plant+own:seat,own:table own:lamp own:div,,
+homes_homeblue0,homeblue,轮休潜水员,bunk,bl:bed_1+bl:light_1,bl:storage_9,bl:painting_1,,bl:light_3,bed,cab,homeblue,homes,left,own:bed+own:cab,own:lamp own:div own:crate,,
+homes_homeblue1,homeblue,潮汐观察窗,window,bl:chair_2,bl:deco_7,bl:painting_2,,bl:light_3,plant,crate,homeblue,homes,right,own:bed+own:plant,own:seat own:lamp own:shelf,,
+homes_homeblue2,homeblue,拼船模的父女,table,bl:chair_1+bl:table_1+bl:chair_1,bl:deco_1,bl:painting_3,,bl:light_3,table,plant,homeblue,homes,centre,own:bed+own:table,own:seat own:crate own:plant,,
+homes_homelunar0,homelunar,茶师卧铺,alcove,lu:bed_1,lu:pot_2,lu:walldeco_3,,lu:light_4,bed,lamp,homelunar,homes,left,own:bed+own:lamp,own:shelf own:seat own:cab,,
+homes_homelunar1,homelunar,来客席,island,lu:chair_1+lu:table_1+lu:chair_1,lu:deco_3,lu:walldeco_4,,lu:light_5,seat,crate,homelunar,homes,centre,own:bed+own:table,own:seat own:div own:lamp,,
+homes_homelunar2,homelunar,晒陶土的阳台,window,lu:pot_2,lu:light_2,lu:walldeco_5,,lu:light_1,plant,crate,homelunar,homes,split,own:bed+own:plant,own:crate own:lamp own:cab,,
+homes_homesand0,homesand,沙民行囊,bay,ru:storage_12,ru:bed_1,ru:deco_15,,ru:light_3,crate,cab,homesand,homes,right,own:bed+own:crate,own:cratel own:cab own:lamp,,
+homes_homesand1,homesand,避暑长桌,table,ru:chair_2+ru:table_2+ru:chair_3,ru:storage_1,ru:deco_16,,ru:light_3,table,plant,homesand,homes,centre,own:bed+own:table,own:seat own:lamp own:plant,,
+homes_homesand2,homesand,取水人空床,split,ru:bed_1,ru:chair_5,ru:deco_18,,ru:light_3,bed,div,homesand,homes,split,own:bed+own:div,own:plant own:crate own:lamp,,
+homes_library0,library,合读桌,table,as:chair_1+as:table_1+as:chair_1,as:bookcase_1,ar:deco_11,,ru:light_3,table+seat,plant,library,homes,centre,own:seat+own:table,own:lamp own:shelf own:plant,,
+homes_library1,library,禁阅柜,bay,mo:bookcase_2,nt:scroll_3,nt:scroll_5,,bl:light_3,shelf,crate,library,homes,right,own:shelf+own:cab,own:crate own:lamp own:div,,
+homes_library2,library,借书台,counter,bl:storage_5,bl:light_1,bl:deco_14,,ru:light_3,cab,shelf,library,homes,left,own:desk+own:seat,own:shelf own:plant own:lamp,,
+homes_cafe0,cafe,外带窗口,counter,mi:cafeVendor,xo:storage_2,mi:poster_4,,st:light_4,seat,shelf,cafe,homes,right,own:table+own:crate,own:seat own:lamp own:cab,,
+homes_cafe1,cafe,藤蔓下的约会桌,window,mi:urbanChair_1+mi:urbanTable_1+mi:urbanChair_2,mi:urbanTallPlant_1,mi:poster_1,,ne:light_1,seat+table+seat,plant,cafe,homes,left,own:table+own:seat+own:plant,own:lamp own:div own:shelf,,
+homes_cafe2,cafe,无人咖啡角,split,mi:vendingMachine_4,mi:urbanChair_2+mi:urbanTable_2+mi:urbanChair_1,mi:directionSign_1,,st:light_4,cab,div,cafe,homes,split,own:cab+own:lamp,own:plant own:seat own:div,,
+c5_keephome0,keephome,钟匠床边,bunk,medievalbed,medievalclock,medievalshelf,,medievalchandelier,bed,cab,keephome,c5,left,own:bed+own:lamp,own:cab own:crate own:plant,,
+c5_keephome1,keephome,裁缝学徒,window,medievalchair+medievaldesk,medievaldresser,medievalmap,,medievalchandelier,seat,plant,keephome,c5,right,own:bed+own:seat,own:plant own:desk own:lamp,,
+c5_keephome2,keephome,旧书收藏,bay,medievalbookcase,medievalbucket,medievalwallshelf,,medievalchandelier,shelf,crate,keephome,c5,split,own:bed+own:shelf,own:lamp own:crate own:div,,
+c5_keephall0,keephall,盔甲壁龛,alcove,medievalarmorarmed,medievalbookcase,medievalaxedisplay,,medievalchandelier,div,lamp,keephall,c5,left,own:div+own:seat,own:lamp own:plant own:shelf,,
+c5_keephall1,keephall,议事长桌,table,medievalchair+medievaldiningtable,medievalclock,medievalsworddisplay,,medievalchandelier,seat+table+seat,plant,keephall,c5,centre,own:seat+own:table+own:seat,own:cab own:lamp own:div,,
+c5_keephall2,keephall,城门交接,counter,medievaldesk,medievalarmor,medievalmap,,medievalchandelier,cab,shelf,keephall,c5,right,own:cab+own:crate,own:cratel own:lamp own:seat,,
+c5_noble0,noble,家主书房,desk,mo:storage_2+mo:chair_1,mo:bookcase_1,mo:deco_5,,mo:light_1,desk,seat,noble,c5,centre,own:desk+own:seat,own:shelf own:lamp own:plant,,
+c5_noble1,noble,藏品会客厅,island,mo:table_2,mo:chair_2,mo:shelf_1,mo:deco_9,ro:light_3,table,seat,noble,c5,split,own:table+own:div,own:seat own:lamp own:cab,,
+c5_noble2,noble,继承人的空房,split,mo:bookcase_2,mo:storage_1,em:walldisplay_1,,mo:light_1,div,crate,noble,c5,left,own:seat+own:cab,own:plant own:div own:lamp,,
+c5_library0,library,合读桌,table,as:chair_1+as:table_1+as:chair_1,as:bookcase_1,ar:deco_11,,ru:light_3,table+seat,plant,library,c5,centre,own:seat+own:table+own:lamp,own:plant own:div own:shelf,,
+c5_library1,library,禁阅柜,bay,mo:bookcase_2,nt:scroll_3,nt:scroll_5,,bl:light_3,shelf,crate,library,c5,right,own:shelf+own:crate,own:lamp own:seat own:cab,,
+c5_library2,library,借书台,counter,bl:storage_5,bl:light_1,bl:deco_14,,ru:light_3,cab,shelf,library,c5,split,own:desk+own:cab,own:seat own:shelf own:lamp,,
+c5_scribe0,scribe,代写家书,window,ha:table_3+ha:chair_2,ha:storage_1,ha:painting_1,,bl:light_3,desk+seat,plant,scribe,c5,right,own:table+own:seat,own:lamp own:plant own:shelf,,
+c5_scribe1,scribe,封存手稿,bay,ha:bookcase_1,nt:scroll_1,ar:deco_11,ha:deco_5,bl:light_3,shelf,crate,scribe,c5,left,own:cab+own:shelf,own:seat own:lamp own:crate,,
+c5_scribe2,scribe,收件分发,counter,nt:scroll_1,ha:storage_3,nt:scroll_5,ha:deco_5,bl:light_3,cab,shelf,scribe,c5,centre,own:desk+own:crate,own:seat own:lamp own:div,,
