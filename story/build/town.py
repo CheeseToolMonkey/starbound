@@ -36,6 +36,8 @@ TRAIT=dict(engine=("pipe","vent","wide"),dock=("chain","grid","round"),forge=("a
  c1=("vine","slit","slit"),c2=("pipe","vent","round"),c3=("arch","round","round"),c4=("vine","mixed","arch"),c5=("gothic","lancet","lancet"),c6=("step","arch","arch"),c7=("vee","strip","tall"),c8=("fin","diamond","diamond"),c9=("pipe","slit","wide"),c10=("fang","spark","lancet"),c11=("truss","grid","slit"),c12=("fin","wide","tall"))   # braces under a deck, far windows, house windows
 PANE=dict(square=(4,3,["####","####","####"]),wide=(7,2,["#######","#######"]),round=(4,4,[".##.","####","####",".##."]),slit=(2,4,["##"]*4),lancet=(3,5,[".#.","###","###","###","###"]),arch=(5,4,[".###.","#####","#####","#####"]),cross=(5,4,["##.##","##.##",".....","##.##"]),diamond=(5,5,["..#..",".###.","#####",".###.","..#.."]),tall=(3,5,["###"]*5))
 FAR=dict(square=(4,4,["##","##"]),vent=(9,3,["#######"]),grid=(3,3,["#"]),slit=(4,7,["#"]*5),strip=(6,30,["#"]*26),lancet=(6,9,[".#.","###","###","###","###","###"]),arch=(6,6,[".##.","####","####"]),band=(20,6,["#"*17]*2),round=(6,6,[".##.","####","####",".##."]),spark=(7,7,["#"]),wide=(12,5,["#"*9]*2),diamond=(7,7,["..#..",".###.","..#.."]))
+def m_near(s,x,w,y):
+    return bool((s.m.fg[y:y+14,max(0,x-9):x-1]!=0).any() or (s.m.fg[y:y+14,x+w+1:x+w+9]!=0).any())
 class Town(Arch):
     place=None      # key of the furniture set in decor.py
     def __init__(s,name,W,H,style,seed):
@@ -68,16 +70,16 @@ class Town(Arch):
     def block(s,x,y,w,h): s.occ[max(0,int(y)):int(y+h),max(0,int(x)):int(x+w)]=True
     def pick(s,l): return l[int(s.rng.integers(len(l)))]
     # ---- rooms
-    def furnish(s,x0,x1,y,h,kind,gap=(0,2),full_=1.0,home=None):
+    def furnish(s,x0,x1,y,h,kind,gap=(0,2),full_=1.0,home=None,ceil=None):
         """fill the room x0..x1-1, floor y, h free cells; interiors.py decides what stands where. A long hall becomes several different bays"""
         import interiors
         x0,x1,y=int(x0),int(x1),int(y)
         if x1-x0>44:
             n=max(2,round((x1-x0)/32)); e=[x0+(x1-x0)*i//n for i in range(n+1)]
-            for a,b in zip(e,e[1:]): s.furnish(a,b,y,h,kind,gap,full_,home)
+            for a,b in zip(e,e[1:]): s.furnish(a,b,y,h,kind,gap,full_,home,ceil)
             return
         if not hasattr(s,"rooms"): s.rooms=interiors.Rooms(s.name)
-        rng=np.random.default_rng([x0,y,sum(map(ord,s.name+kind))]); ceil=y+h; free=[not s.occ[y:y+2,x].any() and not s.m.fg[y:y+2,x].any() for x in range(x0,x1)]+[False]; runs=[]; a=None
+        rng=np.random.default_rng([x0,y,sum(map(ord,s.name+kind))]); high=ceil; ceil=y+h; free=[not s.occ[y:y+2,x].any() and not s.m.fg[y:y+2,x].any() for x in range(x0,x1)]+[False]; runs=[]; a=None
         for i,v in enumerate(free):
             if v and a is None: a=i
             if not v and a is not None: runs.append((x0+a,x0+i)); a=None
@@ -95,7 +97,7 @@ class Town(Arch):
                     for d in range(3):
                         if x+d+w<=b and s.put(n,x+d,y,"left" if i==len(g)-1 and i else "right"): got.append((n,x+d-dims(n)[0],y-base(n))); x+=d+w; break
         if not runs or max(b-a for a,b in runs)<3: return
-        r=room; W=x1-x0; roof=next((c for c in range(ceil,min(ceil+3,s.H)) if s.m.fg[c,x0+W//2]),ceil)      # some callers give a height one row short
+        r=room; W=x1-x0; roof=high or next((c for c in range(ceil,min(ceil+3,s.H)) if s.m.fg[c,x0+W//2]),ceil)      # some callers give a height one row short
         if r["lamp"]:
             n=r["lamp"][0]; k=max(1,round(W/13))
             at=[x0+W*(i+.5)/k for i in range(k)] if r["hang"]=="even" or k>2 else [x0+W*.5] if r["hang"]=="one" and W<18 else [x0+W*.3] if r["hang"]=="side" and W<18 else [x0+W*.22,x0+W*.78] if r["hang"]=="one" else [x0+W*.3,x0+W*.55]
@@ -352,7 +354,7 @@ class Town(Arch):
         for x in(14,s.W-18): s.oct(x-(3 if x>14 else 0),y+12,7,6,2,S["shell"])
     def street_rooms(s,x0,x1,y,pool,styles,widths=(26,44),floors=(2,5),gap=(8,16),props=None,lamp=None,roofs=("flat",),keep=(),fh=(9,11),signs=(),up=.4,wins=True):
         """houses side by side from x0 to x1; keep = spans that stay free"""
-        x=x0; k=0; order=list(s.rng.permutation(len(pool)))
+        x=x0; k=0; draw=None; order=list(s.rng.permutation(len(pool)))
         def busy(a,b): return next((q for q in keep if a<q[1] and b>q[0]),None)
         while x<x1-widths[0]:
             w=int(s.rng.integers(*widths)); b=busy(x-1,x+w+1)
@@ -363,6 +365,16 @@ class Town(Arch):
                     x=b[1]+2; continue
             if x+w>x1: w=x1-x
             if w<widths[0]-4: break
+            if draw is None: draw=s.sections(); last=[]; crg=np.random.default_rng([int(x0),y,5]); used=s.__dict__.setdefault("built",{})
+            room=min([q for q in(b[0]-2 if b else x1,x1) if q>=x]+[next((q[0]-2 for q in sorted(keep) if q[0]>x),x1)])-x; lim=min([d[2]-d[3] for d in s.decks if d[2]>y and d[0]<x+44 and d[1]>x-2]+[s.H-30])
+            fit=[(d,v) for d in draw for v in(False,True) if d["width"]<=room and y+d["height"]+8<=lim and (d["id"],v) not in last and d["id"]!=(last[-1][0] if last else None)]
+            if fit and (used and crg.random()<.6 or not used):
+                d,v=min(fit,key=lambda q:(used.get((q[0]["id"],q[1]),0)+.8*crg.random())); first=not any(i==d["id"] for i,_ in used); used[d["id"],v]=used.get((d["id"],v),0)+1; last=(last+[(d["id"],v)])[-3:]
+                w=d["width"]; rf=s.pick([r for r in roofs if y+d["height"]+2+dict(gable=max(4,w//4)+1,dome=int(w*.35)+5,pagoda=10,step=10,flat=6)[r]<=lim] or ["flat"]); kd=[pool[order[(k+i)%len(order)]] for i in range(4)]; k+=len(d["decks"])+1
+                if m_near(s,x,w,y+d["height"]): rf="flat"                               # eaves against a lift shaft would trap whoever lands there
+                s.section(x,y,d,kd,styles[k%len(styles)],rf,v,first); g=int(s.rng.integers(*gap))
+                if props: s.scatter(x+w+2,min(x1,x+w+g-1),y,props,.95,(0,2))
+                x+=w+g; continue
             n=int(s.rng.integers(*floors)); f=int(s.rng.integers(*fh)); kd=[]; rf=s.pick(list(roofs)); rh=dict(gable=max(4,w//4)+1,dome=int(w*.35)+5,pagoda=10,step=10,flat=6)[rf]
             top=min([d[2]-d[3] for d in s.decks if d[2]>y and d[0]<x+w+2 and d[1]>x-2]+[s.H-30])
             while n>1 and y+n*f+rh>top: n-=1
@@ -374,6 +386,51 @@ class Town(Arch):
             if props: s.scatter(x+w+2,min(x1,x+w+g-1),y,props,.95,(0,2))
             if signs and g>7: pass
             x+=w+g
+    def section(s,x,y,d,kinds,st,roof,flip=False,own=False):
+        """a house after one of Codex's cross-sections (docs/art/interiors/sections.json): halls over two floors, half landings, attics.
+        flip mirrors it; own=True places the drawn furniture, otherwise every level is furnished like any other room"""
+        S=dict(s.s,**(st or {})); m=s.m; w,H=d["width"],d["height"]; hh=H+2; t=y+hh
+        fx=lambda a,b:(x+w-b,x+w-a) if flip else (x+a,x+b)                       # a span of columns
+        m.rect(x,y,w,hh,S["back"],"bg"); m.rect(x+2,y,w-4,H,None)
+        for a in(x,x+w-2): m.rect(a,y,2,hh,S["shell"]); m.rect(a,y,2,hh,S["shell"],"bg")
+        m.rect(x,y+H,w,2,S["shell"]); m.rect(x,y+H,w,2,S["shell"],"bg"); m.rect(x+2,y+H+1,w-4,1,S["slab"]); m.rect(x+2,y-1,w-4,1,S["slab"])
+        zones=[]; cuts=sorted(fx(a,b) for a,b,_,_ in d["walls"]); q=x+2
+        for a,b in cuts+[(x+w-2,x+w-2)]: zones.append((q,a,0)); q=b
+        zones+=[(*fx(a,b),h) for a,b,h in d["decks"]]
+        for a,b,h in zones: s.panels(a,b,y+h,11,S)
+        for a,b,h in((*fx(a,b),h) for a,b,h in d["decks"]):
+            m.rect(a,y+h-1,b-a,1,S["slab"]); m.rect(a,y+h-2,b-a,1,S["edge"],"bg")
+        for a,b,lo,hi in d["walls"]: a,b=fx(a,b); m.rect(a,y+lo,b-a,hi-lo,S["shell"]); m.rect(a,y,b-a,lo,S["shell"],"bg"); s.block(a-1,y,b-a+2,7)
+        for a,b,lo,hi in d["doors"]:
+            a,b=fx(a,b)
+            if a==x: a-=1
+            if b==x+w: b+=1
+            m.rect(a,y+lo,b-a,hi-lo,None); m.rect(max(a,x),y+lo,min(b,x+w)-max(a,x),hi-lo,S["skirt"],"bg"); s.block(a-1,y+lo,b-a+2,hi-lo+1)
+        for x0,y0,x1,y1 in d["stairs"]:
+            n=y1-y0; g=1 if x1>x0 else -1
+            for i in range(n):
+                c=x0+i if g>0 else x0-1-i; c,_=fx(c,c+1); m.rect(c,y+y0+i,1,1,S["plat"]); i and m.rect(c,y+y0+i-1,1,1,S["edge"],"bg"); s.block(c,y+y0+i,1,6)
+            c=x1 if g>0 else x1-2; s.block(fx(c,c+2)[0],y+y1,2,5)                    # room to step off at the top
+            c=x0-2 if g>0 else x0; s.block(fx(c,c+2)[0],y+y0,2,5)
+        for a,b,ww,wh in d["windows"]:                                              # open to the painted backdrop, with bars
+            a,_=fx(a,a+ww); m.rect(a-1,y+b-1,ww+2,wh+2,S["frame"],"bg"); m.rect(a,y+b,ww,wh,None,"bg"); [m.rect(c,y+b,1,wh,S["frame"],"bg") for c in range(a+5,a+ww-2,6)]; m.rect(a,y+b+wh//2,ww,1,S["frame"],"bg") if wh>7 else None
+        def ceiling(c,f): return next((r for r in range(f+2,t) if m.fg[r,c]),t-2)
+        things=[]
+        if own:
+            for a,h,n in d["objects"]: a,_=fx(a,a+dims(n)[2]-dims(n)[0]); s.put(n,a,y+h,"left" if flip else "right") and things.append((n,a-dims(n)[0],y+h))
+        for i,(a,b,h) in enumerate(zones):
+            f=y+h; c=min(ceiling(c,f) for c in range(a+1,b-1)); top=ceiling((a+b)//2,f)
+            [s.m.obj(q,min(f+7,ceiling(q,f)-1),"sfllight_warm") for q in range(a+5,b-3,10) if ceiling(q,f)-f>12 or ceiling(q,f)!=ceiling(q+1,f)]    # the lamps under a high ceiling do not reach the floor, and there are none under stairs
+            if own:
+                for q in range(a+4,b-3,11): s.hang("sfld_%s_hang"%s.place,q,ceiling(q,f)); 
+            else: s.furnish(a+1,b-1,f,min(c-f,10),kinds[i%len(kinds)].split("|")[0],home=(x,y),ceil=top)
+        if own and things: s.drawn=getattr(s,"drawn",set())|{n for n,_,_ in things if "cabl" in n}
+        s.houses.append((x,y,w,hh)); s.roof(x,t,w,roof,S,False,x,x)
+    def sections(s):
+        """the cross-sections drawn for this district"""
+        import json,os
+        p="/home/user/starbound/docs/art/interiors/sections.json"; k=dict(homes="H",market="M").get(s.place)
+        return [d for d in json.load(open(p,encoding="utf-8")) if d["id"][0]==k] if k and os.path.exists(p) else []
     # ---- people
     def person(s,x,y,char,**sc):
         import chars; s.m.npc(int(x),int(y)+3,chars.C[char]["species"],"sfl"+char,scriptConfig=sc)

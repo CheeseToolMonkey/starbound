@@ -203,10 +203,11 @@ def feature(s):
         for test in(lambda r:r["kind"]==kind,lambda r:role(r["kind"])==role(kind),lambda r:role(r["kind"]) not in("sleep","berth")):
             C=[(abs((r["x0"]+r["x1"])/2-want)+abs(r["y"]-street)*4+(r["bed"] and role(kind)!="sleep")*400+abs(q[1]-q[0]-need)*6,i,r,q) for i,(r,q) in enumerate(R) if test(r)]
             yield from (c[2:] for c in sorted(C,key=lambda c:c[:2])[:60])
-    kinds={r["world"]:r for r in rows("worlds")}.get(w); A=[r for r in rows("accents") if r["world"]==w]; samples={}
+    kinds={r["world"]:r for r in rows("worlds")}.get(w); A=[r for r in rows("accents") if r["world"]==w and r["object"] not in getattr(s,"drawn",())]; samples={}
     for r in rows("samples"):
         if r["world"]==w: samples.setdefault(r["slot"],[]).append(r)
     for slot,l in samples.items():
+        if any(r["object"] in getattr(s,"drawn",()) for r in l): continue          # already stands in a drawn house
         kind=kinds[("first","middle","last")[int(slot)-1]].rstrip("0123456789"); q=next(near(slot,kind,22),None)
         if not q: continue
         r,(a,b)=q; done.add(id(r)); take(s,r,r["x0"],r["x1"]); a+=(b-a-22)//2; got=[]
@@ -215,6 +216,7 @@ def feature(s):
             if t["anchor"]=="floor":
                 if s.put(n,x,r["y"],"right"): got.append((n,x-d[0],r["y"]))
             elif t["anchor"]=="wall": any(s.pin(n,x+d[2]/2+k,r["y"]+int(t["bottom"])-j) for j in range(0,5) for k in(0,2,-2,4,-4))
+            else: c=x+d[2]//2; s.hang(n,x+d[2]/2,next((q for q in range(r["y"]+3,r["y"]+30) if s.m.fg[q,c]),r["y"]+int(t["bottom"])+3))
         r["at"]=got; A=[q for q in A if q["object"] not in {g[0] for g in got}]
     for t in A:
         n=t["object"]; d=dims(n)[2]
