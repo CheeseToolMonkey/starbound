@@ -25,6 +25,15 @@ function init()
   monster.setDamageOnTouch(false)
   message.setHandler("sfl_remove", function() self.gone = true end)
   message.setHandler("sfl_break", function() status.clearPersistentEffects("sflturn") status.setResource("health", 0) end)
+  -- 场景机关打中：打断当前招式，停 time 秒，掉 part 比例的血，最少留一成。
+  message.setHandler("sfl_stagger", function(_, _, h)
+    self.co, self.hold, self.push, self.castGoal = nil, nil, nil, 0
+    animator.setAnimationState("glow", "idle")
+    self.rest = h.time
+    status.setResourcePercentage("health", math.max(0.1, status.resourcePercentage("health") - h.part))
+    animator.playSound("break")
+    shake(0.8, 1.5)
+  end)
   message.setHandler("sfl_titan", function() return {phase = self.phase, name = self.now, hp = status.resourcePercentage("health")} end)
   message.setHandler("sfl_try", function(_, _, n) self.co, self.force, self.hold, self.push = nil, n, nil, nil self.rest = 0 end)
   pose(0)

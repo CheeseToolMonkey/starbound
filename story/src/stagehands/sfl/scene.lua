@@ -16,6 +16,7 @@ function init()
   self.loadTimer = 0
   self.queue = {}
   self.ready = false
+  self.skyTimer = 0
   stagehand.setUniqueId("sfl_scene")
   message.setHandler("sfl_event", function(_, _, id) for _, e in ipairs(self.scene.events) do if e.id == id then fire(e) end end end)
   message.setHandler("sfl_act", function(_, _, a) act(a) end)
@@ -37,6 +38,11 @@ function update(dt)
     self.loadTimer = 1
     local p = entity.position()
     world.loadRegion({p[1] - 6, p[2] - 6, p[1] + 6, p[2] + 6})
+    -- 人物要在远处继续走动的关卡，用 keep 列出必须一直加载的范围。
+    for _, r in ipairs(self.scene.keep or {}) do
+      local a, b = cellPos({r[1], r[2]}), cellPos({r[3], r[4]})
+      world.loadRegion({a[1], a[2], b[1], b[2]})
+    end
     -- 远处的出生点要先加载几秒，否则刚生成的怪会随区块一起消失。
     for _, q in ipairs(self.queue) do
       if q.act.spawn then
@@ -58,14 +64,14 @@ function update(dt)
   pollFlags(dt, ps)
   if not self.ready then return end
   storage.time = storage.time + dt
+  holdSky(dt)
+  local due = {}
   for i = #self.queue, 1, -1 do
     local q = self.queue[i]
     q.wait = q.wait - dt
-    if q.wait <= 0 then
-      table.remove(self.queue, i)
-      act(q.act)
-    end
+    if q.wait <= 0 then table.insert(due, 1, table.remove(self.queue, i)) end
   end
+  for _, q in ipairs(due) do act(q.act) end
   for _, e in ipairs(self.scene.events) do
     if not storage.fired[e.id] and check(e.when or {}, ps) then fire(e) end
   end
@@ -171,6 +177,31 @@ function check(w, ps)
   return true
 end
 
+-- 固定昼夜：storage.sky 是一天里的时刻，0 是清晨，0.25 是正午，0.75 是午夜。
+function holdSky(dt)
+  self.skyTimer = self.skyTimer - dt
+  if not storage.sky or self.skyTimer > 0 then return end
+  self.skyTimer = 5
+  world.setSkyTime((10 + storage.sky) * world.dayLength())
+end
+
+-- 把一批事件恢复成没发生过，连同还在排队的动作。names 里写事件编号，或者以 * 结尾的前缀。
+function rearm(names)
+  local function hit(id)
+    for _, n in ipairs(names) do
+      if n == id or (n:sub(-1) == "*" and id:sub(1, #n - 1) == n:sub(1, -2)) then return true end
+    end
+  end
+  for id in pairs(copy(storage.fired)) do if hit(id) then storage.fired[id] = nil end end
+  self.queue = util.filter(self.queue, function(q) return not (q.id and hit(q.id)) end)
+end
+
+function clearGroup(name)
+  alive(name)
+  for _, id in ipairs((storage.groups[name] or {ids = {}}).ids) do world.sendEntityMessage(id, "sfl_remove") end
+  storage.groups[name] = nil
+end
+
 function pending(name)
   for _, q in ipairs(self.queue) do if q.act.spawn and q.act.group == name then return true end end
   return false
@@ -180,13 +211,37 @@ function fire(e)
   storage.fired[e.id] = storage.time
   sb.logInfo("[sfl] event %s", e.id)
   for _, a in ipairs(e.act or {}) do
-    if a.delay then table.insert(self.queue, {wait = a.delay, act = a}) else act(a) end
+    if a.delay then table.insert(self.queue, {wait = a.delay, act = a, id = e.id}) else act(a) end
   end
 end
 
 function act(a)
-  if a.flag then self.flags[a.flag] = true tell("sfl_flag", a.flag) end
-  if a.radio then tell("sfl_radio", a.radio) end
+  if a.when and not check(a.when, world.players()) then return end
+  if a.unflag then
+    -- 正在路上的标记查询带的是旧值，丢掉重查。
+    self.promises = nil
+    for _, f in ipairs(a.unflag) do
+      self.flags[f] = nil
+      tell("sfl_flag", f, false)
+    end
+  end
+  if a.rearm then rearm(a.rearm) end
+  for _, g in ipairs(a.clear or {}) do clearGroup(g) end
+  if a.sky then storage.sky = a.sky self.skyTimer = 0 end
+  if a.place then for _, p in ipairs(a.place) do world.sendEntityMessage(p[1], "sfl_place", cellPos(p[2]), p[3]) end end
+  if a.path then world.sendEntityMessage(a.path[1], "sfl_path", route(a.path[2]), a.path[3]) end
+  if a.carry then
+    alive(a.carry[1])
+    for _, id in ipairs((storage.groups[a.carry[1]] or {ids = {}}).ids) do world.sendEntityMessage(id, "sfl_path", route(a.carry[2]), a.carry[3]) end
+  end
+  if a.go then world.sendEntityMessage(a.go[1], "sfl_mode", "goto", cellPos(a.go[2])) end
+  if a.move then
+    for _, id in ipairs(world.players()) do
+      if not a.from or inside(a.from, world.entityPosition(id)) then world.sendEntityMessage(id, "sfl_move", cellPos(a.move)) end
+    end
+  end
+  if a.flag then self.promises = nil self.flags[a.flag] = true tell("sfl_flag", a.flag) end
+  if a.radio then tell("sfl_radio", a.radio, a.fresh) end
   if a.objective then tell("sfl_objective", a.objective) end
   if a.dialog then tell("sfl_dialog", a.dialog) end
   if a.effect then tell("sfl_effect", a.effect[1], a.effect[2]) end
@@ -219,6 +274,12 @@ function act(a)
     end
   end
   if a.spawn then spawn(a) end
+end
+
+function route(cells)
+  local r = {}
+  for i, c in ipairs(cells) do r[i] = cellPos(c) end
+  return r
 end
 
 function spawn(a)

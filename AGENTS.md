@@ -21,7 +21,7 @@ Claude 承担约 80% 的工作。Codex 负责美术、绘画表现和剧情修�
 
 | 工作 | Codex 改 | Claude 改 |
 | --- | --- | --- |
-| 剧情 | `docs/story/` 里的剧本和对话 | `build/story.py`、`dialogs.py`、`jobs.py`、`c02.py` 到 `c12.py`、`src/quests`、`src/stagehands` |
+| 剧情 | `docs/story/` 里的剧本和对话 | `build/story.py`、`dialogs.py`、`jobs.py`、`c02.py` 到 `c12.py`、`loaf.py`、`src/quests`、`src/stagehands` |
 | 战舰 | `build/yard.py`、`fleet.py`、`art.py` | `src/monsters/sfl/ship.lua`、`src/vehicles`、`build/nav.py`、`battles.py` |
 | Boss 和机械 | `build/bosses.py`、`machines.py`、`pix.py` 的绘制部分 | `src/monsters/sfl/*.lua` |
 | 武器和特效 | `build/fx.py`、`arms_art.py` 的绘制部分 | `src/projectiles`、`src/scripts/sfl/arms.*` |
@@ -54,7 +54,7 @@ Claude 承担约 80% 的工作。Codex 负责美术、绘画表现和剧情修�
 - 建筑不能只在 `house()` 上换参数。每个城区要有自己的结构和走法：Codex 出设计图，Claude 照图搭建。
 - 玩家没有任何移动科技也要走得通：身体宽 2 格、高 4 格，能跳 5 格高。
 - 不复制奥法秘境的图片和地图，只能按名字引用它的方块和物件。
-- 单个安装包不能超过 25 MB，现在是 24.3 MB。新增大图前先告诉 Claude，由它拆成两个包。
+- 单个安装包不能超过 25 MB，现在是 24.5 MB。新增大图前先告诉 Claude，由它拆成两个包。
 
 ## 没有游戏素材时怎么看效果
 
@@ -77,8 +77,9 @@ python3 decor.py
 1. 从最新的 `main` 开分支，名字用 `codex/…` 或 `claude/…`。
 2. 一个分支只做一件事，例如一艘船、一个 Boss 或一个城区。
 3. 在 `CHANGELOG.md` 最上面写一条：改了什么、为什么改、测过什么、没测什么。
-4. 开合并请求。Codex 的改动由 Claude 构建、跑检查、进游戏看过，再合并。
-5. 合并后，由 Claude 打包并装到玩家电脑，请玩家试玩。
+4. 成品贴图放进 `docs/art/<主题>/`，按模组里的相对路径放，构建时自动覆盖。见 [说明](docs/art/README.md)。
+5. 开合并请求。Codex 的改动由 Claude 构建、跑检查、进游戏看过，再合并。
+6. 合并后，由 Claude 打包并装到玩家电脑，请玩家试玩。
 
 ## 绝对不能提交
 

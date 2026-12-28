@@ -1,3 +1,5 @@
+require "/scripts/vec2.lua"
+
 -- 剧情人物：站在原地、看向玩家、可以对话，也能按剧情跟随玩家或走到指定位置。
 function init()
   local uid = config.getParameter("uid")
@@ -7,6 +9,7 @@ function init()
   npc.setDisplayNametag(true)
   self.home = mcontroller.position()
   self.mode = config.getParameter("mode", "stand")
+  self.rest = self.mode
   self.stuck = 0
   self.look = 0
   self.wander = 0
@@ -15,7 +18,15 @@ function init()
   message.setHandler("sfl_dialogId", function(_, _, id) self.dialogId = id npc.setInteractive(true) end)
   message.setHandler("sfl_poke", function(_, _, id) interact({sourceId = id}) end)
   message.setHandler("sfl_say", function(_, _, text) npc.say(text) end)
+  message.setHandler("sfl_place", function(_, _, at, face)
+    mcontroller.setPosition(at)
+    mcontroller.setVelocity({0, 0})
+    self.home, self.mode, self.route, self.goal = at, self.rest or "stand", nil, nil
+    if face then mcontroller.controlFace(face) end
+  end)
+  message.setHandler("sfl_path", function(_, _, points, speed) self.mode, self.route, self.speed = "path", points, speed or 8 end)
   message.setHandler("sfl_vanish", function() self.gone = true end)
+  message.setHandler("sfl_remove", function() self.gone = true end)
 end
 
 function shouldDie() return self.gone == true end
@@ -53,7 +64,28 @@ function walkTo(target, stop, run)
   return false
 end
 
+-- 沿着给定的点移动：爬梯子、坐吊篮。途中不受重力和墙壁影响。
+function followRoute(dt)
+  local at, to = mcontroller.position(), self.route[1]
+  if not to then
+    self.mode, self.route, self.home = "stand", nil, at
+    return
+  end
+  mcontroller.controlParameters({gravityEnabled = false, collisionEnabled = false})
+  mcontroller.setVelocity({0, 0})
+  local d = world.distance(to, at)
+  local far, step = vec2.mag(d), self.speed * dt
+  if math.abs(d[1]) > 0.2 then mcontroller.controlFace(d[1] > 0 and 1 or -1) end
+  if far <= step then
+    mcontroller.setPosition(to)
+    table.remove(self.route, 1)
+  else
+    mcontroller.setPosition(vec2.add(at, vec2.mul(d, step / far)))
+  end
+end
+
 function update(dt)
+  if self.mode == "path" then return followRoute(dt) end
   local pid = nearestPlayer(self.mode == "follow" and 200 or 14)
   local ppos = pid and world.entityPosition(pid)
   if self.mode == "follow" and ppos then

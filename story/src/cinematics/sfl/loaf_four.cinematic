@@ -1,0 +1,55 @@
+{
+ "muteSfx": false,
+ "muteMusic": false,
+ "letterbox": false,
+ "skippable": false,
+ "backgroundColor": [
+  250,
+  246,
+  236,
+  255
+ ],
+ "backgroundFadeTime": 0.7,
+ "panels": [
+  {
+   "text": "第四天",
+   "textPosition": {
+    "position": [
+     480,
+     270
+    ],
+    "horizontalAnchor": "mid",
+    "verticalAnchor": "mid"
+   },
+   "fontColor": [
+    120,
+    84,
+    48,
+    255
+   ],
+   "fontSize": 22,
+   "keyframes": [
+    {
+     "timecode": 0,
+     "alpha": 0,
+     "position": [
+      0,
+      0
+     ]
+    },
+    {
+     "timecode": 0.4,
+     "alpha": 1
+    },
+    {
+     "timecode": 2.2,
+     "alpha": 1
+    },
+    {
+     "timecode": 2.6,
+     "alpha": 0
+    }
+   ]
+  }
+ ]
+}

@@ -1,6 +1,9 @@
 -- 剧情物件：终端、黑匣子、闸门、零件。行为全部由参数决定。
 function init()
   self.p = config.getParameter("sfl") or {}
+  -- track：外观一直跟着剧情标记走，标记撤掉就变回原样。
+  self.track = self.p.track
+  if self.track then storage.on = nil end
   local uid = config.getParameter("uniqueId") or self.p.uid
   if uid and not object.uniqueId() then object.setUniqueId(uid) end
   object.setInteractive(self.p.interactive ~= false and not self.p.gate)
@@ -30,6 +33,20 @@ function setGate(open)
   end
 end
 
+-- 平时只是背景，标记亮起以后，mat 列出的几行才能站上去。
+function setTrack(on)
+  if storage.on == on then return end
+  storage.on = on
+  setState(on and "used" or "idle")
+  local m = {}
+  if on then
+    for _, s in ipairs(object.spaces()) do
+      for _, y in ipairs(self.p.mat or {}) do if s[2] == y then table.insert(m, {s, "metamaterial:objectplatform"}) end end
+    end
+  end
+  object.setMaterialSpaces(m)
+end
+
 function onInteraction(args)
   local id = args.sourceId
   if storage.used and not self.p.reuse then
@@ -42,6 +59,17 @@ end
 function update(dt)
   -- 剧情已经推进过的物件，重新进图时直接显示为完成状态。
   self.poll = self.poll - dt
+  if self.track then
+    if self.look and self.look:finished() then
+      if self.look:succeeded() and self.look:result() then setTrack(self.look:result()[self.track] == true) end
+      self.look = nil
+    end
+    if self.poll <= 0 and not self.look then
+      self.poll = 0.5
+      local pid = world.players()[1]
+      if pid then self.look = world.sendEntityMessage(pid, "sfl_flags") end
+    end
+  end
   if self.poll <= 0 and self.p.doneFlag and not storage.used then
     self.poll = 1
     local pid = world.players()[1]
@@ -61,7 +89,8 @@ function update(dt)
   local flags = w.prom:succeeded() and w.prom:result() or {}
   for _, f in ipairs(self.p.need or {}) do
     if not flags[f] then
-      if self.p.needText then world.sendEntityMessage(w.id, "sfl_radio", self.p.needText, true) end
+      local text = self.p.needTexts and self.p.needTexts[f] or self.p.needText
+      if text then world.sendEntityMessage(w.id, "sfl_radio", text, true) end
       if animator.hasSound("deny") then animator.playSound("deny") end
       return
     end
@@ -74,6 +103,7 @@ function update(dt)
   if self.p.give then world.sendEntityMessage(w.id, "sfl_give", self.p.give) end
   if self.p.warp then world.sendEntityMessage(w.id, "sfl_warp", self.p.warp) end
   if self.p.mark then world.sendEntityMessage("sfl_scene", "sfl_mark", self.p.mark) end
+  if self.p.event then world.sendEntityMessage("sfl_scene", "sfl_event", self.p.event) end
   if self.p.opens then world.sendEntityMessage(self.p.opens, "sfl_open", true) end
   if self.p.vanish then object.smash(true) end
 end

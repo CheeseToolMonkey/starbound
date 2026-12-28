@@ -41,4 +41,14 @@ function init()
     end
   end
   baseInit()
+  -- 导演收场时让小兵直接退场，不掉东西。
+  if npc then
+    local baseDie = shouldDie
+    message.setHandler("sfl_remove", function()
+      npc.setDropPools({})
+      npc.setDeathParticleBurst(nil)
+      self.sflGone = true
+    end)
+    shouldDie = function() return self.sflGone or (baseDie and baseDie()) end
+  end
 end
