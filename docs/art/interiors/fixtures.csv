@@ -1,0 +1,51 @@
+object,name,width_px,height_px,anchor,has_lit,kinds,note
+sfld_homes_plant,窗台绣球,24,32,floor,1,home homecity,蓝花靠暗墙，和蓝花被留一段距离
+sfld_homes_plant1,浅盆松,24,32,floor,0,homecity tea,压在窗下，不遮远景
+sfld_homes_hang,琥珀吊灯,24,24,top,1,home dining,灯心对着碗，旁边不用第二盏白灯
+sfld_homes_pics,海边合影,24,24,wall,1,home homecity,挂低，和玩具箱同侧
+sfld_market_crate,贴签橘筐,24,24,floor,0,grocer noodle,出餐口边放一筐，保留顾客站位
+sfld_market_crate2,冰鲜周转筐,24,24,floor,0,grocer,蓝伞下只占一侧，别在步道继续铺筐
+sfld_market_hang,金鲤纸灯,24,24,top,1,grocer cafe,照出鱼鳞，红色小灯留到转角
+sfld_dock_crate,斜纹工具箱,24,24,floor,1,cargo work,锁扣靠亮侧，和绞盘分开
+sfld_dock_dial,黄铜压力表,24,24,wall,1,work cabin,靠近管路或出舱口，避开提示图标
+sfld_c5_crate1,扎口面粉袋,24,24,floor,0,keepkitchen,放低，紧挨面包架，保留炉门
+sfld_market_lamp1,弯杆红灯,16,48,floor,1,noodle bar,竖杆置于摊位侧面，灯笼不压人脸
+sfld_c5_flag,破边翼旗,24,48,wall,0,keephall,成对仅限弃守厅，两旗之间留空
+sfld_homes_seat,蓝垫木椅,16,24,floor,0,home homecity,餐位成对，缝纫机配单座
+sfld_market_seat,梅色店椅,16,24,floor,0,records cafe,对着唱机留一个座位
+sfld_dock_seat,包边船椅,16,24,floor,0,work cabin,拆检台单座，等候室双座
+sfld_c5_seat,铜钉高背椅,16,24,floor,1,keephome keephall,钟窗下单座，空厅撤走
+sfld_homes_ledge,线轴墙板,40,24,wall,0,home,挂在缝纫机上方，边角露出剪刀
+sfld_homes_table,蓝边茶桌,40,32,floor,0,home,桌布压在暖灯下，保留左右落座点
+sfld_market_sign2,热面灯箱,48,24,wall,1,noodle,对准蒸笼，避免指向无路的门洞
+sfld_market_pic1,唱片灯牌,40,24,wall,1,records,唱机上方仅此一件，周边不叠招牌
+sfld_dock_cratel,船锚工具箱,40,24,floor,1,cargo,贴近卷盘，另一侧留给短箱
+sfld_dock_sign,拖船指路牌,48,24,wall,1,cargo,只在右侧确实能通向泊位时使用，方向不合就省略
+sfld_dock_ledge1,扳手挂板,40,24,wall,1,work,对齐工作台边缘，离开组装中的船头
+sfld_c5_ledge,面包与蜜罐,40,24,wall,0,keepkitchen,只在开炉营业时挂满
+sfld_c5_pic,钟楼夜景,40,24,wall,0,keephome,放在钟匠工位左侧，挂画避开真窗
+sfld_engine_shelf,铜管检修站,40,56,floor,1,engine,靠泵井的实墙，避开活塞行程
+sfld_dock_shelf,机修柜,40,56,floor,1,work,让开吊架下方净空
+sfld_forge_shelf,锻工架,40,56,floor,1,foundry,靠出件侧，不和炉火同亮
+sfld_homes_shelf,藤蔓书柜,40,56,floor,1,homecity home,放在背光角，与照片柜二选一
+sfld_market_shelf,饮料架,40,56,floor,1,bar cafe,退到后场，门口留给摊位
+sfld_races_shelf,青花茶柜,40,56,floor,1,tea homelunar,只放茶室，墙面不再挂大画
+sfld_garden_shelf,玻璃暖房,40,56,floor,1,green,贴在花圃侧墙，不要挡住树洞
+sfld_cathedral_shelf,彩窗祭台,40,56,floor,1,chapel,侧堂一处，正殿保留名字墙
+sfld_farm_shelf,鲜蔬架,40,56,floor,1,grocer,靠收菜口，与地面鲜筐错开
+sfld_academy_shelf,医药柜,40,56,floor,1,clinic,放在医护侧，不挡病床
+sfld_archive_shelf,卷宗柜,40,56,floor,1,stacks library,整面只用一组，其余用矮柜断开
+sfld_bridge_shelf,领航柜,40,56,floor,1,control cabin,靠内墙，舷窗前留空
+sfld_c1_shelf,考古架,40,56,floor,1,lab store,遗骨棚内，主肋骨标本已经可见就省略
+sfld_c2_shelf,低温舱,40,56,floor,1,lab server,靠失温机组，避开真实交互舱
+sfld_c3_shelf,珊瑚缸,40,56,floor,0,sealab,只在观察间，和落地珊瑚箱二选一
+sfld_c4_shelf,树洞储藏间,40,56,floor,1,green ruin,靠树根内侧，不挡捕猎绳
+sfld_c5_shelf2,面包柜,40,56,floor,1,keepkitchen,店内最深处，封城后不要继续堆满面包
+sfld_c6_shelf,投信柜,40,56,floor,0,scribe,山脚收件处，和信架隔室使用
+sfld_c7_shelf,监视柜,40,56,floor,1,redoffice server,只用于监控区，起义后的房间撤掉
+sfld_c8_shelf,条约柜,40,56,floor,1,palace noble,签约处侧室，不抢主厅天平
+sfld_c9_shelf,焊工柜,40,56,floor,1,redwork,置于换班区，不在两台焊臂间重复摆
+sfld_c10_shelf,守夜龛,40,56,floor,1,crypt,背光面用一次，留出落脚高亮边
+sfld_c11_shelf,前线药架,40,56,floor,1,clinic barracks,放在掩体背坡，前沿瞄准线内禁用
+sfld_c12_shelf,玩具柜,40,56,floor,1,class home,留在空教室或住处，避开核心环
+sfld_c5_shelf,钟匠柜,40,56,floor,1,keephome,安排在钟楼后室，与传动机构分开
