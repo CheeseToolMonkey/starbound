@@ -127,10 +127,8 @@ def dock():
     # your berth
     c=770; s.mid("sflfrigatedock",c,Y,force=True); s.block(c-30,Y,60,25); s.mid("sflcontrol",c+40,Y,uid="ms_launch",reuse=True,dialog="ms_launch"); s.person(c+50,Y,"wrench",uid="sfl_wrench",dialogId="wrench_ms"); s.mid("sflarmory",c+66,Y,uid="ms_armory"); m.start(c+90,Y+1); s.mid("sflbeacon",c+98,Y,uid="ms_beacon",interactive=False); s.block(c+30,Y,74,16)
     s.scatter(590,720,Y,["au:deco_20","au:mission_2","au:chair_2","gi:deco_2","au:storage_9"],.9,(2,6)); s.scatter(964,1028,Y,["au:deco_20","au:chair_2","gi:deco_2","au:store_1","au:storage_12"],.9,(2,6))
-    # 十五号空泊位：只有托架、黄鸭灯和一位清扫员。右边是医疗登舰坡道，画在背景里，前面照常走路
+    # 十五号空泊位：只有托架、黄鸭灯和一位清扫员。右边的医疗登舰坡道是一张贴图，见摆放表，前面照常走路
     s.block(720,Y,156,60); s.block(872,Y,76,60); s.person(905,Y,"sweeper",uid="dock_sweeper",dialogId="dock_sweeper")
-    s.poly([(1160,Y),(1262,Y),(1262,Y+30),(1250,Y+30)],AU+"13",fg=False); s.beam(1160,Y,1250,Y+30,2,AU+"4"); m.rect(1250,Y+30,30,2,AU+"4","bg")
-    for x in range(1180,1250,18): m.rect(x,Y,2,(x-1160)//3,E_+"15","bg")
     for x,y in((480,Y+44),(680,Y+48),(860,Y+42),(980,Y+52)): s.pin(["mi:flyingVan_1","mi:flyingVan_2","mi:flyingCar_1"][x%3],x,y,force=True)
     s.skyline(14,470,Y,150,330,[AU+"13",AU+"6",E_+"17"],[E_+"28",O_+"13"],lit=.35); s.skyline(1190,W-14,Y,150,330,[AU+"13",AU+"6",E_+"17"],[E_+"28",O_+"13"],lit=.35); s.ends(Y); return s
 def forge():
