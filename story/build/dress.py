@@ -45,6 +45,9 @@ def box(s,T,x,y,uid,items,text):
     """a locker with supplies, once per character"""
     T.clear(x-3,y,8,5); s.place("sfllocker",x,y,uid=uid,give=[{"name":n,"count":c} for n,c in items],radio=[["none",text]])
 def log(s,T,x,y,uid): T.clear(x-3,y,7,6); s.place("sflterminal",x,y,uid=uid,reuse=True,dialog=uid)
+def features(T,world):
+    """the one-off pieces Codex drew for this map"""
+    import interiors; T.world=world; [print("  no room for",n) for n in interiors.feature(T)]
 CARGO=["sb:storage_10","mi:tallOutpostCrate","mi:largeOutpostCrate","wo:container_12","xp:deco_8","wo:deco_17"]
 def k17(s):
     y,B=90,216; HO,LI=106,154
@@ -74,6 +77,7 @@ def huie(s,lz,w1,cy,y3,yb):
     # under the battery
     cellar(s,T,1586,1716,y3,13,["redwork","armory","bunk","redoffice"],(1594,1690),DARK,light="fire")
     T.skyline(284,486,min(int(v) for v in (yb,))-14,18,46,["sandstoneblock","moonrock"],["precursorpanel"],10,24,.12,(8,40)); T.skyline(908,1008,yb-14,20,44,["sandstoneblock","moonrock"],["precursorpanel"],10,22,.12,(6,26))
+    features(T,"sflhuie")
 def dig(s):
     T=kit(s,DARK,8); rooms(T,28,132,390,20,["redwork","bunk","redoffice"])
     # the ring's barracks half way down the first shaft
@@ -84,8 +88,10 @@ def dig(s):
     # the sealed library beside the last shaft
     port(s,818,240); T.s=dict(T.s,dark="precursorpanel",street="precursorfloor2",rib="precursorsloped",line="slopedshinygold"); quarter(s,T,848,934,240,52,["library","precursor","crypt","scribe","ruin"],[dict(DARK,shell="precursorsloped",back="precursorwall",skirt="precursorpanel",edge="slopedshinygold",post="precursordetail",slab="precursorfloor2",trim2="precursordetail")],"slopedshinygold",floors=(3,5),widths=(30,38),light="cool")
     T.block(140,280,22,130); log(s,T,30,330,"dig_barrack"); log(s,T,928,240,"dig_vault"); box(s,T,126,390,"dig_box",[("bandage",8),("salve",3),("torch",20)],"赤环的补给柜。最上面压着一张纸条：“给下来的人。上来的人不用。”")
+    features(T,"sfldig")
 def front(s,F,hx):
     T=kit(s,CREAM,19,'c1'); rooms(T,126,172,F,13,["mess"]); rooms(T,172,238,F,30,["control","armory"]); rooms(T,126,168,F+15,17,["office"])
     f=cellar(s,T,122,280,F,14,["bunk","clinic","mess","armory","store","kitchen"],(140,268),TITAN); log(s,T,200,f,"front_mess")
     for x,c in((170,"huie_s1"),(222,"huie_s2")): s.person(x,f,"allysoldier",dialogId=c,mode="wander",wanderRange=6)
     T.skyline(338,900,F-8,16,58,["exousia_tile17","moonrock","exousia_tile21"],["sulphurbrick" if 0 else "aurea_tile11"],12,30,.06,(6,44))
+    features(T,"sflfront")

@@ -98,10 +98,23 @@ def castle(world,name,night,out,dump,wf,sky):
         for x in(180,330,470,900,1010): s.mid("sfllight_fire",x,Y+12,force=True)
         s.out(out,dump,wf,sky,"/parallax/surface/arcana_nightmist.parallax",110,((60,20,40),(190,70,50)),"/music/stg_bs010.ogg",ambient=.6,lights="fire",step=40,surface=80)
 CASTLE=dict(ROYAL,mass=ROYAL['slab'],street=ROYAL['slab'],rib=ROYAL['skirt'],line=ROYAL['trim2'])
+def morning(s,x,y,i):
+    """the same room every day, to the last chair; only what the voice speaks of has changed"""
+    m=s.m; S=CASTLE; m.rect(x+2,y,72,2,S["skirt"],"bg"); m.rect(x+2,y+2,72,1,S["edge"],"bg")
+    for q in(x+22,x+50): m.rect(q,y,2,16,S["post"],"bg")
+    put=lambda n,q,d="right": s.put(n,x+q,y,d)
+    put("medievalbed",6); put("medievaldresser",13); put("medievalbookcase",19); put("craftinganvil",27); put("medievalcabinet",46); put("medievalarmorarmed" if i==6 else "medievalarmor",35)
+    if i<6: put("medievalfurnace",54); put("medievalchair",61); put("medievaldiningtable",63); put("medievallargecookingpot",51)
+    for n,q,h in(("medievalshelf",12,7),("medievalaxedisplay",30,8),("medievalmap",42,7),("medievalclock",59,9)): s.pin(n,x+q,y+h)
+    for q in(15,36,62): s.hang("medievalchandelier",x+q,y+16)
+    if i==2: s.pin("medievalplate",x+66,y+6); put("sflloafsack",40)                                   # the burnt loaf's flour stands ready again
+    if i>=3: [m.rect(x+44+2*k,y+4,1,3,S["win"],"bg") for k in range(i-2)]                               # he starts to count on the wall
+    if i==4: put("medievalbucket",42)                                                                  # the hammer fell, the bucket with it
+    if i>=5: [m.rect(x+38+k,y+14-k//2,2,2,WOOD["shell"],"bg") for k in range(16 if i==5 else 26)]           # the beam: held on the last day but one
 def maps(out,dump,world,sky):
     castle("sflking","第一千零一个王国",False,out,dump,world,sky); castle("sflsiege","王国的第三夜",True,out,dump,world,sky)
     W,H=760,150; s=Level("sflmemfour","第一千次醒来",W,H,CASTLE,15); m=s.m; Y=40; s.hull(Y,120,ribs=95); s.levels=[Y]
-    for i in range(7): s.house(50+i*92,Y,76,["work|keepkitchen" if i<6 else "work"],18,CASTLE if i%2==0 else WOOD,"flat"); 
+    for i in range(7): s.house(50+i*92,Y,76,[""],18,CASTLE,"gable",side=0); morning(s,50+i*92,Y,i)
     for i in range(6): s.enter("d%d"%i,(60+i*92,Y,80+i*92,Y+12),{"radio":[["wrench",("第九百九十四次。醒来，拿起锤子，修盔甲。","第九百九十五次。醒来，拿起锤子，修盔甲。","第九百九十六次。面包有点糊。我以为我记错了。","第九百九十七次。面包没有糊。原来我没有记错，我记得昨天。","第九百九十八次。我问榫头记不记得。他把锤子掉在了脚上。","第九百九十九次。房梁倒下来的时候，我没有躲开，我扶住了它。")[i]]]})
     m.start(30,Y+1); s.log(20,Y,"ark_home","mem_leave","sflbeacon"); s.log(720,Y,"mem4_door","mem4","sflterminal"); s.enter("mw",(650,Y,690,Y+12),{"flag":"m4_walk"}); s.first=[["wrench","这是我的早晨。请不要拿错锤子。"]]
     s.out(out,dump,world,sky,"/parallax/surface/arcana_goldenForest.parallax",170,((90,140,210),(250,220,170)),"/music/frozen-in-time.ogg",ambient=.8,lights="warm",step=24)

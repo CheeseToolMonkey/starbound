@@ -17,3 +17,4 @@
 - [fleet](fleet/)：晨星号、护卫舰和赤环舰队，已接入。`arbiter_*` 是裁定者的外观，放在第一层，由 `build.py` 单独复制。
 - [morningstar-kit](morningstar-kit/)：船坞和夜市，由 `build/kit.py` 按摆放表接入。
 - [worlds](worlds/)：全部地图的远景，由 `build/scenery.py` 按世界名接入。换图时文件名和尺寸（600 × 232）不变就行。
+- [interiors](interiors/)：相邻房间内饰放样、各地陈设和局部贴图，待接入摆位规则。
