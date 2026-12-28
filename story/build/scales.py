@@ -218,7 +218,7 @@ def hall_map():
     P("sfltcard",XC-1,"bt_cardat","bt_card",track="bt_card",**N); P("sfltcup",XC+3,"bt_cupat","bt_cup",track="bt_cup",**N); P("sfltstain",XC+7,"bt_staina",track="bt_dark"); P("sfltkettle",XC+14,"bt_kettle"); P("sflttest",XC+19,"bt_test"); P("sfltkey",229,"bt_key","bt_key",**N); P("sfltmic",235,"bt_mic","bt_mic"); P("sfltbattery",241,"bt_battery","bt_battery",track="bt_unplug",**N); P("sfltcupb",247,"bt_cupb","bt_cup",track="bt_cup",**N)
     for c,x,u in(("colonel",170,"bt_rosa"),("guild",180,"bt_guild"),("sande",202,"bt_sande"),("priest",262,"bt_priest"),("vilga",284,"bt_vilga")): s.person(x,Y,c,uid=u,dialogId=u)
     for x,u in LAMPS: s.m.obj(x-3,Y+20,"sflttlamp","right",uniqueId="bt_"+u,sfl={"uid":"bt_"+u,"interactive":False,"light":[190,164,120],"usedLight":[0,0,0]}); s.m.obj(x,Y+7,"sfltsconce","right",uniqueId="bt_w"+u,sfl={"uid":"bt_w"+u,"interactive":False,"light":[176,150,110],"usedLight":[0,0,0]})     # 壁灯照桌面和人，跟着厅灯一起灭
-    for a,b in((184,196),(264,276),(284,298)): s.scatter(a,b,Y,["mo:deco_1","mo:chair_1","wflowerpot"],.7)
+    for a,b in((184,196),(264,276),(284,298)): s.scatter(a,b,Y,["mo:deco_1","wflowerpot"],.7)      # 棋盘格的方椅远看像缺贴图，不用
     s.block(136,Y,164,24)                                                                               # 天平一类会发光的摆设不进宴会厅，熄灯时要真的黑
     s.log(326,Y,"bt_letter","bt_letter","sflstele",need=["bt_dark"],needText=N["needText"]); s.furnish(332,349,Y,14,"library"); s.furnish(307,323,Y,14,"noble")
     s.thing("sflloafgate",352,Y,"bt_gate",gate=True,doneFlag="bt_accuse")
