@@ -1,0 +1,7 @@
+{
+  "name" : "sflride",
+  "effectConfig" : {},
+  "defaultDuration" : 1,
+  "scripts" : [ "/stats/sfl/ride.lua" ],
+  "scriptDelta" : 1
+}

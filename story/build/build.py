@@ -20,4 +20,14 @@ world("sflorbit",[3840,416],416,sky((150,150,190),light=205,planet={"pos":[.6,.2
 import extra; extra.run(OUT,world,dump)
 dump(IW,OUT,"/instance_worlds.config.patch"); dump(DW,OUT,"/dungeon_worlds.config.patch")
 
+# Codex 交付的成品图：docs/art/<主题>/ 下面按模组里的相对路径放，覆盖画图脚本的输出
+import glob
+from PIL import Image
+for root in sorted({os.path.realpath(p) for p in glob.glob(os.path.dirname(os.path.abspath(__file__))+"/../../docs/art/*/")+glob.glob("/home/user/starbound/docs/art/*/")}):
+    for f in glob.glob(root+"/*/**/*.png",recursive=True):
+        q=OUT+"/"+os.path.relpath(f,root)
+        if not os.path.exists(q): print("  ! art without a place in the mod:",os.path.relpath(f,root)); continue
+        a,b=Image.open(f).size,Image.open(q).size
+        if a!=b: print("  ! art of another size:",os.path.relpath(f,root),a,"instead of",b); continue
+        shutil.copy(f,q)
 import maplib; dump(maplib.PLACES,OUT,"/scripts/sfl/places.config")

@@ -1,0 +1,55 @@
+{
+ "muteSfx": false,
+ "muteMusic": false,
+ "letterbox": false,
+ "skippable": false,
+ "backgroundColor": [
+  8,
+  8,
+  18,
+  255
+ ],
+ "backgroundFadeTime": 0.7,
+ "panels": [
+  {
+   "text": "第三夜",
+   "textPosition": {
+    "position": [
+     480,
+     270
+    ],
+    "horizontalAnchor": "mid",
+    "verticalAnchor": "mid"
+   },
+   "fontColor": [
+    230,
+    214,
+    180,
+    255
+   ],
+   "fontSize": 22,
+   "keyframes": [
+    {
+     "timecode": 0,
+     "alpha": 0,
+     "position": [
+      0,
+      0
+     ]
+    },
+    {
+     "timecode": 0.4,
+     "alpha": 1
+    },
+    {
+     "timecode": 1.8000000000000003,
+     "alpha": 1
+    },
+    {
+     "timecode": 2.2,
+     "alpha": 0
+    }
+   ]
+  }
+ ]
+}

@@ -130,6 +130,13 @@ function buyArms(name)
 end
 
 function trackStory()
+  -- 试玩样板有自己的任务，进了那张图就先指它。
+  local own = self.cfg.worldQuest[(player.worldId() or ""):match("InstanceWorld:(%w+)") or ""]
+  if own and player.hasActiveQuest(own) then
+    if player.setTrackedQuest and player.trackedQuestId() ~= own then player.setTrackedQuest(own) end
+    self.track = false
+    return
+  end
   for _, q in ipairs(self.cfg.questOrder) do
     if player.hasActiveQuest(q) then
       if player.setTrackedQuest and player.trackedQuestId() ~= q then player.setTrackedQuest(q) end

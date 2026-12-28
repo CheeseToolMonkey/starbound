@@ -29,9 +29,19 @@ def lines(k):
     for q in sorted(SAY,key=len,reverse=True):
         if k.startswith(q): return SAY[q]
     return SAY["fence"] if k in("hunt","free") else SAY["omen"]
+def kit(b):
+    """借用的兵种里有人会放捕捉舱，凭空多出几只宠物。返回去掉捕捉舱的装备表，没有就返回空。"""
+    import glob, chars
+    for f in glob.glob("/home/user/arc/npcs/**/%s.npctype"%b,recursive=True):
+        t=chars.rj(f).get("items")
+        if t and "npcpetcapturepod" in json.dumps(t):
+            for l in t.get("override",[]):
+                for w in l[1]: w["primary"]=[q for q in w.get("primary",[]) if q!="npcpetcapturepod"] or w.get("sheathedprimary",[])
+            return {"items":t}
+    return {}
 def foes(out,dump):
     for k,(b,name,hp,pw,sp) in FOES.items():
-        L=lines(k); dump({"type":"sflf"+k,"baseType":b if b.startswith("arcana") else A+b,"scripts":["/npcs/bmain.lua","/scripts/sfl/scale.lua"],"persistent":False,"npcname":name,"nametagColor":[255,120,100],"levelVariance":[0,0],"dropPools":["sflsoldier"],"damageTeamType":"enemy","damageTeam":2,
+        L=lines(k); b=b if b.startswith("arcana") else A+b; dump({"type":"sflf"+k,"baseType":b,**kit(b),"scripts":["/npcs/bmain.lua","/scripts/sfl/scale.lua"],"persistent":False,"npcname":name,"nametagColor":[255,120,100],"levelVariance":[0,0],"dropPools":["sflsoldier"],"damageTeamType":"enemy","damageTeam":2,
           "scriptConfig":{"questGenerator":{"pools":[],"enableParticipation":False},"dialog":{x:{q:{"default":L} for q in ["default"]+S7+["gilten"]} for x in("attack","reattack","converse","greeting")}},
           "statusControllerSettings":{"stats":{"maxHealth":{"baseValue":hp},"powerMultiplier":{"baseValue":pw},"breathProtection":{"baseValue":1.0}}}},out,"/npcs/sfl/foes/%s.npctype"%k)
 def F(k,g,at,count=1,**e):
@@ -130,7 +140,7 @@ class Level(Town):
         p0=[k for k,v in s.m.ents.items() if ["playerstart"] in v][0]; walk.check(s.m,(p0[0],p0[1]),pl,s.world,lifts=s.lifts)
 CH=[]
 def modules():
-    import importlib; return [importlib.import_module(q[:-3]) for q in sorted(os.listdir(os.path.dirname(os.path.abspath(__file__)))) if q.startswith("c") and q[1:3].isdigit() and q.endswith(".py")]
+    import importlib; return [importlib.import_module(q[:-3]) for q in sorted(os.listdir(os.path.dirname(os.path.abspath(__file__)))) if q.startswith("c") and q[1:3].isdigit() and q.endswith(".py")]+[importlib.import_module("loaf")]
 def texts():
     """dialogue, quests and destinations of every chapter; maps come later"""
     for m in modules(): m.texts()
@@ -146,11 +156,13 @@ def finish_dialogs(D):
     now=[o(q["text"],flags=[q["need"]],no=[q["no"]] if q["no"] else [],**dst(q)) for q in R.dests]
     old=[("灰垩，沙海","c1_front","InstanceWorld:sflhuie"),("灰垩，白沙前线","c1_walker","InstanceWorld:sflfront")]+[(q["text"],q["no"],q) for q in R.dests if q["no"]]
     pages=[old[i:i+5] for i in range(0,len(old),5)]
-    nodes={"no":no,"orb":orb,"b":b,"a":n("星图上亮着的目的地：",*first,*now,o("重访去过的地方","old0"),o("重飞残骸带",warp="InstanceWorld:sflbelt"),o("离开。"))}
+    nodes={"no":no,"orb":orb,"b":b,"a":n("星图上亮着的目的地：",*first,*now,o("重访去过的地方","old0"),o("重飞残骸带",warp="InstanceWorld:sflbelt"),o("试玩样板：最后一炉","loaf"),o("离开。"))}
+    nodes["loaf"]=n("（第五章的试玩样板，和主线进度无关。一座每三天复位一次的王国，桥上有一个送面包的孩子。）",o("出发。",quest="sfl2_loaf",warp="InstanceWorld:sflloaf"),o("返回。","a"))
     for i,p in enumerate(pages): nodes["old%d"%i]=n("去过的地方（敌人可能已经回来了）：",*[o(t,flags=[f],**(dst(w) if isinstance(w,dict) else {"warp":w})) for t,f,w in p],*([o("下一页","old%d"%(i+1))] if i+1<len(pages) else []),o("返回。","a"))
     for q in R.dests: nodes.update(q.get("nodes",{}))
     D["home_beacon"]=d("none",[{"node":"a"}],a=n("（撤离信标。可以随时返回晨星号，进度会保留。）",o("返回晨星号",warp="InstanceWorld:sflmorningstar"),o("留下。")))
     D["mem_leave"]=d("none",[{"node":"a"}],a=n("（离开这段记忆？以后可以重新开始。）",o("离开",warp="InstanceWorld:sflmorningstar"),o("留下。")))
+    no["options"]=[o("试玩样板：最后一炉","loaf")]+no.get("options",[o("离开。")])
     D["ms_launch"]=d("none",[{"no":["c1_brief"],"node":"no"},{"node":"a"}],**nodes)
 def dst(q): return {"to":q["world"][1:]} if q["world"].startswith(">") else {"warp":"InstanceWorld:"+q["world"]}
 def copilot(node,world,text):
@@ -160,6 +172,7 @@ def copilot(node,world,text):
 def quests(out,dump):
     ids=[q[0] for q in R.quests]
     for i,(id,title,text,done,who,stages,money,rew,k) in enumerate(R.quests): story.quest(out,dump,id,title,text,done,who,stages,money,rewards=rew,nxt=ids[i+1] if i+1<len(ids) else None,**k)
+    for q in getattr(R,"extra",[]): story.quest(out,dump,*q)      # 试玩样板，不接在主线后面
     return ids
 def maps(out,dump,world,sky):
     foes(out,dump)
