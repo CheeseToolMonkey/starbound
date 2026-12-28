@@ -18,7 +18,7 @@
 | `sflloafclock` | 钟楼的大钟面，在背景层 | 钟面 | 同左 | 128 × 128 |
 | `sflloafoven` | 面包炉 | 有火 | 同左 | 72 × 72 |
 | `sflloafstretcher` | 桥头的担架 | 有伤员 | 空 | 56 × 24 |
-| `sflloafarmor` | 桥头的盔甲架 | 空 | 挂着盔甲 | 24 × 40 |
+| `sflloafarmor` | 面包店旁的盔甲架 | 空 | 挂着盔甲 | 24 × 40 |
 | `sflloafrack` | 面包架 | 摆满面包 | 同左 | 72 × 56 |
 | `sflloafsack` | 面粉袋 | 面粉袋 | 同左 | 40 × 32 |
 
