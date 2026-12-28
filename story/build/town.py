@@ -62,6 +62,15 @@ class Town(Arch):
         n=full(n); x0,_,x1,_=dims(n); X,Y=round(cx-(x1-x0)/2)-x0,int(ceil)-topc(n)
         if force or s.fits(n,X,Y): return s._set(n,X,Y,"right",{})
         return 0
+    def lamp(s,n,cx,ceil,j=0):
+        """n = the room's own lamp. Further hooks, and rooms that already see n on the same screen, take another make of this place"""
+        import interiors
+        hung=s.__dict__.setdefault("hung",[]); L=[n]+[g[0] for g in interiors.own(s.place,"hang") if g[0]!=n]
+        seen=lambda q: sum(m==q and abs(x-cx)<80 and abs(y-ceil)<24 for m,x,y in hung)
+        for q in sorted(L,key=lambda q:seen(q)+(0 if q==n and not j else .5)):
+            w=s.hang(q,cx,ceil)
+            if w: hung.append((q,cx,ceil)); return w
+        return 0
     def pin(s,n,cx,y,force=False):
         """on the back wall, lower edge at y"""
         n=full(n); x0,y0,x1,_=dims(n); X,Y=round(cx-(x1-x0)/2)-x0,int(y)-min(y0,0)
@@ -101,7 +110,7 @@ class Town(Arch):
         if r["lamp"]:
             n=r["lamp"][0]; k=max(1,round(W/13))
             at=[x0+W*(i+.5)/k for i in range(k)] if r["hang"]=="even" or k>2 else [x0+W*.5] if r["hang"]=="one" and W<18 else [x0+W*.3] if r["hang"]=="side" and W<18 else [x0+W*.22,x0+W*.78] if r["hang"]=="one" else [x0+W*.3,x0+W*.55]
-            if not any([s.hang(n,q,roof) for q in at]): any(s.hang(n,q,roof) for q in range(x0+2,x1-2,2))
+            if not any([s.lamp(n,q,roof,j) for j,q in enumerate(at)]): any(s.lamp(n,q,roof,0) for q in range(x0+2,x1-2,2))
         if r["top"]: s.hang(r["top"][0],rng.integers(x0+3,max(x0+4,x1-3)),roof)
         L=[g[0] for g in r["wall"]]; step=W/max(1,len(L)); w_=[]
         for i,n in enumerate(L):
@@ -428,7 +437,7 @@ class Town(Arch):
             [s.m.obj(q,min(f+7,ceiling(q,f)-1),"sfllight_warm") for q in range(a+5,b-3,10) if ceiling(q,f)-f>12 or ceiling(q,f)!=ceiling(q+1,f)]    # the lamps under a high ceiling do not reach the floor, and there are none under stairs
             if out: s.m.obj((a+b)//2,min(f+7,ceiling((a+b)//2,f)-1),"sfllight_warm")
             elif own:
-                for q in range(a+4,b-3,11): s.hang("sfld_%s_hang"%s.place,q,ceiling(q,f)); 
+                for j,q in enumerate(range(a+4,b-3,11)): s.lamp("sfld_%s_hang"%s.place,q,ceiling(q,f),j); 
             else: s.furnish(a+1,b-1,f,min(c-f,10),kinds[i%len(kinds)].split("|")[0],home=(x,y),ceil=top)
         if own and things: s.drawn=getattr(s,"drawn",set())|{n for n,_,_ in things if "cabl" in n}
         s.houses.append((x,y,w,hh)); out or s.roof(x,t,w,roof,S,False,x,x)
