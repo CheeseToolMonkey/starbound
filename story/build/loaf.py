@@ -6,7 +6,7 @@ from chap import *
 from ms import *
 from pix import *
 from arch import polymask
-from props import prop, feet
+from props import prop, feet, SPACES
 from c05 import CASTLE
 WORLD="sflloaf"
 # ---------------------------------------------------------------- 占位图
@@ -34,6 +34,7 @@ def _(p,u):
     if u: p.box(0,0,24,7,"iron",c=1,bevel=2); [p.poly([(x,6),(x+4,6),(x+2,11)],"steel",bevel=1) for x in(1,10,19)]; return
     [p.box(x,0,4,76,"iron",bevel=1.5) for x in(1,10,19)]; [p.poly([(x,74),(x+4,74),(x+2,80)],"steel",bevel=1) for x in(1,10,19)]
     [p.box(0,y,24,5,"steel",bevel=1.5) for y in(4,20,36,52,66)]; p.rivets([(x,y+2) for x in(3,12,21) for y in(4,20,36,52,66)],"gold"); p.box(4,34,16,10,"brass",c=2,bevel=2)
+SPACES["sflloafshaft"]=[[x,y] for x in range(1,6) for y in(0,1)]      # 两段轴在门闸后面接上，闸占的那三格让出来
 @prop("sflloafshaft",8,2,("background",))
 def _(p,u):
     """国王手里的钥匙、门闩和吊篮，接的是同一根杆"""
@@ -149,7 +150,7 @@ def town_map():
     for i,y in enumerate(range(G+3,RP,4)): m.rect(TX,y,8,1,wp)
     m.rect(TX,RP-1,8,1,wp)
     s.thing("sflloafgate",WX0+11,G,"loaf_gate",gate=True,open=True)
-    for n_,x,y,u in(("shaft",WX0+3,G+7,"shaft1"),("shaft",WX0+14,G+7,"shaft2"),("key",WX0+1,G+1,"key"),("latch",WX0+5,G+2,"latch")): s.m.obj(x,y,"sflloaf"+n_,"right",uniqueId="loaf_"+u,sfl={"uid":"loaf_"+u,"interactive":False})      # 钥匙影、传动杆、门闩：站在桥上就看得见
+    for n_,x,y,u in(("shaft",WX0+5,G+7,"shaft1"),("shaft",WX0+13,G+7,"shaft2"),("key",WX0+1,G+1,"key"),("latch",WX0+5,G+2,"latch")): s.m.obj(x,y,"sflloaf"+n_,"right",uniqueId="loaf_"+u,sfl={"uid":"loaf_"+u,"interactive":False})      # 钥匙影、传动杆、门闩：站在桥上就看得见
     s.thing("sflloafbell",WX0+5,RP,"loaf_bell",reuse=True,dialog="loaf_bell"); s.thing("sflloafreel",WX1-8,RP,"loaf_reel",need=["lo_crown","lo_ladder"],needTexts={"lo_crown":[["none","（一个线轮，嵌在钟的背面。紫色的线从缝里穿出去，看不见另一头拴着什么。）"]],"lo_ladder":[["none","（线轮在钟背后转。墙缝太窄，你的手伸不进去。要是有个小个子从外墙的梯子上来就好了。）"]]},usedText=[["none","（线轮还在倒转，等它停下。）"]],event="cut")
     s.thing("sflloafwinch",TX+11,G,"loaf_winch",reuse=True,track="lo_basket",dialog="loaf_winch")
     # ---- 广场：背后是不同人家的山墙，前面是集市
