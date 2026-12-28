@@ -67,7 +67,8 @@ class Town(Arch):
         import interiors
         hung=s.__dict__.setdefault("hung",[]); L=[n]+[g[0] for g in interiors.own(s.place,"hang") if g[0]!=n]
         seen=lambda q: sum(m==q and abs(x-cx)<80 and abs(y-ceil)<24 for m,x,y in hung)
-        for q in sorted(L,key=lambda q:seen(q)+(0 if q==n and not j else .5)):
+        same=lambda q: any(m==q and abs(x-cx)<30 and abs(y-ceil)<2 for m,x,y in hung)      # 同一间已经挂过的，最后才考虑
+        for q in sorted(L,key=lambda q:(same(q),seen(q)+(0 if q==n and not j else .5))):
             w=s.hang(q,cx,ceil)
             if w: hung.append((q,cx,ceil)); return w
         return 0
