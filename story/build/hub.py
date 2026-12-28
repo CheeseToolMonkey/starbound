@@ -53,10 +53,10 @@ def spot(s,w=36,want=None,y=None):
         if best is None or d<best[0]: best=(d,x)
     return best and best[1]
 def build(out,dump,world,sky):
-    import chap, kit
+    import chap, kit, interiors
     P=out+"/parallax/images/"; inner(out,dump); st=[]; import maplib
     for i,(key,name,text,top,hor,light,music,glow,folk,shops,lines,first) in enumerate(D):
-        s=ms.D[key](); w=WORLD[key]; Y=s.levels[0]; m=s.m; ms.below(s); s.link()
+        s=ms.D[key](); w=WORLD[key]; Y=s.levels[0]; m=s.m; ms.below(s); s.link(); [print("  no room for",n) for n in interiors.feature(s)]
         # portal
         x=spot(s,want={"dock":1050,"bridge":540}.get(key)); assert x,key+": no room for the portal"
         s.clear(x+2,Y,32,31); s.mid("sflportal",x+18,Y,uid="ark_portal",force=True,reuse=True,portal=i); s.block(x+2,Y,32,31); st.append({"name":name,"text":text,"world":w,"at":[x+20,Y+3]})
