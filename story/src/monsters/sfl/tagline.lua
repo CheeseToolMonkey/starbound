@@ -3,8 +3,9 @@
 local clock = 0
 local HOT, AMBER, RED = {255, 250, 230}, {255, 196, 92}, {255, 72, 56}
 
+-- 位置要用线头的真实坐标：地图首尾相接，写 {0, 0} 会被挪到另一头去
 local function draw(a, b, color, width, alpha)
-  localAnimator.addDrawable({position = {0, 0}, line = {a, b}, width = width, color = {color[1], color[2], color[3], alpha or 255}, fullbright = true}, "ForegroundEntity+5")
+  localAnimator.addDrawable({position = a, line = {{0, 0}, {b[1] - a[1], b[2] - a[2]}}, width = width, color = {color[1], color[2], color[3], alpha or 255}, fullbright = true}, "ForegroundEntity+5")
 end
 
 -- 目标上的框。open 时只画四个角，锁住以后合拢

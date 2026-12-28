@@ -95,17 +95,21 @@ end
 
 -- ---- 识别牌被夹到立柱上：跟随、锁住、击中，三段分开
 function lured(at)
-  self.hold = true
   animator.setAnimationState("glow", "warn")
   animator.playSound("warn")
   self.castGoal = -0.45
+  -- 站在立柱跟前会把柱子挡住：先往场地宽的那边让开，线才看得清
+  local x0, x1 = bounds()
+  local side = at[1] < (x0 + x1) / 2 and 1 or -1
   local from, t0 = self.id and world.entityExists(self.id) and world.entityPosition(self.id) or me(), self.t
-  while self.t < t0 + 0.9 do
-    local k = (self.t - t0) / 0.9
+  while self.t < t0 + 1.1 do
+    local k = (self.t - t0) / 1.1
+    self.push = side * world.distance(me(), at)[1] < 17 and {side * 24, 0} or {0, 0}
     k = k * k * (3 - 2 * k)
     self.line = {mode = "follow", to = vec2.add(from, vec2.mul(world.distance(at, from), k))}
     coroutine.yield()
   end
+  self.push, self.hold = nil, true
   self.line = {mode = "lock", to = at}
   animator.playSound("tick")
   wait(0.7)
