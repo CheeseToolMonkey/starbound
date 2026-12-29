@@ -255,6 +255,8 @@ def run(out,dump):
             for v in range(3 if pc in MORE else 1):
                 n="sfld_%s_%s%s"%(key,pc,v or ""); a=own.get(n); glow=a and a["has_lit"]=="1"
                 write(out,dump,n,[paint(key,pc,v)],w,h,kind,tuple(c//2 for c in GCOL[S["g"]]) if glow else lum,a["name"] if a else T[key]+"的"+WORD[pc],NOTE[key],**k,**(dict(lit=glow) if a else {}))
+    # 鱼缸旁的鱼食摊：占地和夜市柜台一样，单独一件，画面由 Codex 的成品图覆盖
+    write(out,dump,"sfld_market_feed",[paint("market","desk")],5,5,"floor",tuple(v//3 for v in GCOL[SET["market"]["g"]]),"鱼食摊","三只料罐，一把量勺。招牌上写着：别喂手指。",lit=True)
     import teahouse; teahouse.run(out,dump)
     for n,q in SIG.items(): write(out,dump,n,frames(q),q["w"],q["h"],q["kind"],q["light"] and (GCOL.get(q["light"]) or q["light"]),T[q["place"]],q["text"],q["cycle"])
 def frames(q):

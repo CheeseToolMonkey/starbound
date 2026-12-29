@@ -1,35 +1,39 @@
-"""How often does one screen (80x45 cells) show the same hanging lamp? python3 lamps.py <root with tools/ and story/> dock market homes"""
-import sys,io,contextlib,collections; R=sys.argv[1]; sys.path[:0]=[R+"/tools",R+"/story/build"]
-import ms
-from interiors import sort_of
-for n in sys.argv[2:]:
-    with contextlib.redirect_stdout(io.StringIO()): s=ms.D[n](); ms.finish(s)
-    L=s.rooms.L; print("==",n,"rooms",len(L)); ln={r["lamp"][0] for r in L if r["lamp"]}
-    P=collections.defaultdict(list)
-    for (x,y),l in s.m.ents.items():
-        for e in l:
-            if e[0]=="object" and (e[1] in ln or e[1].startswith("sfld_%s_hang"%n)): P[e[1]].append((x,y))
-    inr=lambda r:[q for q in P[r["lamp"][0]] if r["x0"]<=q[0]<r["x1"] and r["y"]<=q[1]<=r["y"]+22] if r["lamp"] else []
-    H=collections.Counter(len(inr(r)) for r in L); print("  same lamp per room",dict(sorted(H.items())))
-    # 上一条只数房间表里那一款，还会把楼上的灯算进来。这一条只数同一道天花板下的灯，所有款式都算
-    ln|={"sfld_%s_hang%s"%(n,v) for v in("",1,2)}; A=[(e[1],x,y) for (x,y),l in s.m.ents.items() for e in l if e[0]=="object" and e[1] in ln]
-    under=lambda r: collections.Counter(k for k,x,y in A if r["x0"]<=x<r["x1"] and r["y"]+2<=y<=r["y"]+r["h"]+1); M=[(max(c.values()),sum(c.values()),r) for r in L for c in [under(r)] if c]
-    print("  one ceiling: most lamps of one make",dict(sorted(collections.Counter(m for m,_,_ in M).items())),"lamps",dict(sorted(collections.Counter(k for _,k,_ in M).items())),"none",len(L)-len(M),[(r["kind"],r["x0"],r["y"]) for m,_,r in M if m>1][:6])
-    # 一屏 80x45 格里，同一款灯最多几盏
-    W=[]
-    for k,q in P.items():
-        for (x,y) in q: W.append((sum(0<=a-x<80 and abs(b-y)<22 for a,b in q),k,x,y))
-    W.sort(reverse=True); seen=set(); out=[]
-    for w in W:
-        if (w[1],w[2]//80,w[3]//40) in seen: continue
-        seen.add((w[1],w[2]//80,w[3]//40)); out.append(w)
-    print("  lamps",sum(map(len,P.values())),"kinds",len(P),"worst screens",out[:6])
-    print("  wide",[(r["x1"]-r["x0"],r.get("kind"),r["lamp"][0],len(inr(r)),r["x0"],r["y"]) for r in sorted(L,key=lambda r:-len(inr(r)))[:6] if r["lamp"]])
-    # 箱子：同一屏里最多几只。look 把尺寸不同、画面相同的算成一款
-    LOOK=dict(dock=dict(cratel1="crate1",cratel2="crate2"),market=dict(cratel1="crate1")).get(n,{}); B=collections.defaultdict(list)
-    for (x,y),l in s.m.ents.items():
-        for e in l:
-            q=e[1].split("_")[-1] if e[0]=="object" and e[1].startswith("sfld_"+n+"_crate") else None
-            if q: B[LOOK.get(q,q)].append((x,y))
-    top=lambda q: max((sum(0<=a-x<80 and abs(b-y)<22 for a,b in q),x,y) for x,y in q) if q else 0
-    print("  boxes",sum(map(len,B.values())),"worst screen per look",{k:(len(v),top(v)) for k,v in sorted(B.items())},"all",top([p for v in B.values() for p in v]))
+"""How often does one screen (80x45 cells) or one room show the same hanging lamp or box?
+python3 lamps.py <root with tools/ and story/> dock market homes
+Reads the finished maps in story/out, so build.py has to run first; only the list of rooms comes from the generators.
+The screen is a true sliding window: its left edge runs over the x of every piece and, independently, its lower edge over the y of every piece.
+A piece counts when its anchor cell lies in the window [left,left+80) x [bottom,bottom+45)."""
+import sys,io,json,contextlib,collections; R=sys.argv[1]; sys.path[:0]=[R+"/tools",R+"/story/build"]
+import numpy as np
+from PIL import Image
+W,H=80,45
+LOOK=dict(dock=dict(cratel1="crate1",cratel2="crate2"),market=dict(cratel1="crate1"))        # 尺寸不同、画面相同的箱子算一款
+def objects(w):
+    """[(name,x,y)] of a built map"""
+    p=R+"/story/out/StarforgedLegacy/dungeons/sfl/"+w+"/"+w; T={}
+    for t in json.load(open(p+".dungeon"))["tiles"]:
+        o=[b[1] for b in t.get("brush",[]) if b[0]=="object"]
+        if o: v=t["value"]; T[v[0]|v[1]<<8|v[2]<<16]=o
+    a=np.asarray(Image.open(p+".png").convert("RGBA")).astype(np.int64); k=(a[...,0]|a[...,1]<<8|a[...,2]<<16)[::-1]; ys,xs=np.nonzero(np.isin(k,list(T)))
+    return [(n,int(x),int(y)) for y,x in zip(ys,xs) for n in T[int(k[y,x])]]
+def peak(P):
+    """(most pieces in one window, left edge, lower edge)"""
+    if not P: return (0,0,0)
+    P=np.array(P); x,y=P[:,0],P[:,1]; X,Y=np.unique(x),np.unique(y)
+    n=((x>=X[:,None])&(x<X[:,None]+W)).astype(int)@((y>=Y[:,None])&(y<Y[:,None]+H)).astype(int).T
+    i,j=np.unravel_index(n.argmax(),n.shape); return int(n[i,j]),int(X[i]),int(Y[j])
+if __name__=="__main__":
+    with contextlib.redirect_stdout(io.StringIO()): import ms,hub
+    for n in sys.argv[2:]:
+        with contextlib.redirect_stdout(io.StringIO()): s=ms.D[n](); ms.finish(s)
+        L=s.rooms.L; E=objects(hub.WORLD[n]); print("==",n,"rooms",len(L))
+        lamps={r["lamp"][0] for r in L if r["lamp"]}|{"sfld_%s_hang%s"%(n,v) for v in("",1,2)}; A=[q for q in E if q[0] in lamps]
+        # 同一道天花板下的灯，所有款式都算，楼上的不算
+        under=lambda r: collections.Counter(k for k,x,y in A if r["x0"]<=x<r["x1"] and r["y"]+2<=y<=r["y"]+r["h"]+1); M=[(max(c.values()),r) for r in L for c in [under(r)] if c]
+        print("  rooms with a make twice under one ceiling",[(r["kind"],r["x0"],r["y"],m) for m,r in M if m>1],"rooms without a lamp",len(L)-len(M))
+        P=collections.defaultdict(list); B=collections.defaultdict(list)
+        for k,x,y in A: P[k].append((x,y))
+        for k,x,y in E:
+            if k.startswith("sfld_"+n+"_crate"): q=k.split("_")[-1]; B[LOOK.get(n,{}).get(q,q)].append((x,y))
+        for t,D in(("lamps",P),("boxes",B)):
+            top=sorted(((*peak(q),k,len(q)) for k,q in D.items()),reverse=True); print("  %s %d, one look on one screen (n, left, bottom, look, total):"%(t,sum(map(len,D.values()))),*top[:5]); print("    all looks together",peak([p for q in D.values() for p in q]))
