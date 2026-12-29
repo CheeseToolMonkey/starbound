@@ -1,0 +1,164 @@
+[
+ {
+  "op": "add",
+  "path": "/speakers/ex58_hall",
+  "value": {
+   "name": "天平站",
+   "title": "宴会厅",
+   "portrait": "/interface/sfl/trial58/hall.png"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/speakers/ex58_blind",
+  "value": {
+   "name": "奥蕾",
+   "title": "逆光",
+   "portrait": "/interface/sfl/trial58/blind.png"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/speakers/ex58_jar",
+  "value": {
+   "name": "涸泉",
+   "title": "银壶",
+   "portrait": "/interface/sfl/trial58/jar.png"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/speakers/ex58_mirror",
+  "value": {
+   "name": "配电龛",
+   "title": "反射",
+   "portrait": "/interface/sfl/trial58/mirror.png"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/speakers/ex58_cut",
+  "value": {
+   "name": "方扣",
+   "title": "断口",
+   "portrait": "/interface/sfl/trial58/cut.png"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/speakers/ex58_priest",
+  "value": {
+   "name": "夷则",
+   "title": "热痕",
+   "portrait": "/interface/sfl/trial58/priest.png"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/speakers/ex58_cell",
+  "value": {
+   "name": "维尔嘉",
+   "title": "备用供电",
+   "portrait": "/interface/sfl/trial58/cell.png"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/speakers/ex58_base",
+  "value": {
+   "name": "清水试餐",
+   "title": "原位",
+   "portrait": "/interface/sfl/trial58/base.png"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/speakers/ex58_cup",
+  "value": {
+   "name": "清水试餐",
+   "title": "换杯",
+   "portrait": "/interface/sfl/trial58/cup.png"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/speakers/ex58_tag",
+  "value": {
+   "name": "清水试餐",
+   "title": "换席签",
+   "portrait": "/interface/sfl/trial58/tag.png"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/speakers/ex58_off",
+  "value": {
+   "name": "断电",
+   "title": "餐臂停止",
+   "portrait": "/interface/sfl/trial58/off.png"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/speakers/ex58_gun",
+  "value": {
+   "name": "叶铎",
+   "title": "锁定",
+   "portrait": "/interface/sfl/trial58/gun.png"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/speakers/ex58_pole",
+  "value": {
+   "name": "席签",
+   "title": "引开",
+   "portrait": "/interface/sfl/trial58/pole.png"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/speakers/ex58_flank",
+  "value": {
+   "name": "突围",
+   "title": "近防缺席",
+   "portrait": "/interface/sfl/trial58/flank.png"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/speakers/ex58_cover",
+  "value": {
+   "name": "突围",
+   "title": "屏障缺席",
+   "portrait": "/interface/sfl/trial58/cover.png"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/speakers/ex58_guide",
+  "value": {
+   "name": "突围",
+   "title": "引航缺席",
+   "portrait": "/interface/sfl/trial58/guide.png"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/speakers/ex58_fleet",
+  "value": {
+   "name": "突围",
+   "title": "编队完整",
+   "portrait": "/interface/sfl/trial58/fleet.png"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/speakers/ex58_exit",
+  "value": {
+   "name": "铸炉",
+   "title": "退件航线",
+   "portrait": "/interface/sfl/trial58/exit.png"
+  }
+ }
+]

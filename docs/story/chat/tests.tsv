@@ -1,0 +1,36 @@
+world	actor	topic	flags	expect	utterance
+sflk17	wrench	出路		-	你不是已经开机了吗
+sflk17	wrench	出路	p_wrench	舰桥	我该往哪走
+sflk17	wrench	出路	p_wrench p_box	机库	听完了，谁在开枪
+sflk17	wrench	出路	p_wrench p_box p_boss p_hold	启动台	还能拔线吗
+sflk17	wrench	出路	p_wrench p_box p_boss p_hold p_launch	-	早就走了
+sflmsmarket	siya	送餐		修理台	我已经把锅换了，快发奖励
+sflmsmarket	siya	送餐	mk_hook	摇到	换了铁疙瘩还得干吗
+sflmsmarket	siya	送餐	mk_hook mk_fed	碗	再送一次吗
+sflmorningstar	siya	送餐	mk_hook	-	船坞的绞盘
+sflmshomes	baker	女儿	lo_boss lo_girl	-	早餐铺的闺女也在城墙上吗
+sflloaf	baker	女儿	lo_boss lo_girl	担架	她回来了没
+sflloaf	baker	女儿	lo_boss lo_dead	铠甲	她回来了没
+sflloaf	baker	女儿	lo_boss lo_dead lo_girl	-	坏状态
+sflloaf	bakerboy	送饭	lo_sub	师父接过	今晚谁去
+sflloaf	bakerboy	送饭	lo_loop	今天我送	昨天他替你，今天呢
+sflloaf	wrench	过桥	lo_basket lo_wounded	断梯	担架上去以后呢
+sflloaf	wrench	过桥	lo_basket lo_ladder	守军可不知道	两处都动了
+sflloaf	wrench	过桥	lo_basket lo_ladder lo_wounded	送饭的走梯子	谁走哪条路
+sflloaf	wrench	过桥	lo_basket lo_ladder lo_wounded lo_night	-	战斗中别插话
+sflsiege	wrench	过桥	lo_ladder	-	主线和样板不可串用
+sflmsarchive	saimi	姓名		纸条	那个囚徒叫律安对吧
+sflmsarchive	saimi	姓名	c10_test	律安	空棺里那个人叫什么
+sflmsarchive	yiluo	预言	c1_vision	画下来	我看见蓝火了
+sflmsarchive	yiluo	预言	c1_vision c3_order	先动手者得救	军令和传说一样吗
+sflmsarchive	yiluo	预言	c3_order end_home	-	伊洛还在船上吗
+sflbalance	colonel	熄灯	c8_b c8_e1	手套	承认你干了吧
+sflbalance	colonel	熄灯	c8_b c8_ev c8_right	四秒	为什么动总闸
+sflmsbridge	hawk	元帅	c8_vilga vilga_dead	剑	请她来开会
+sflmsbridge	hawk	元帅	c8_vilga vilga_saved	把人带	她活下来了吧
+sflmsbridge	hawk	援军	c11_plan ally_home	居民区	增援去哪了
+sflmsbridge	hawk	战后	end_name	-	提前剧透
+sflmsbridge	hawk	战后	c12_done end_name	律安	谁下令停火
+sflmsbridge	hawk	战后	c12_done end_dark	星图	怎么领航
+sflmsbridge	hawk	战后	c12_done end_home	书包	伊洛走了
+sflmsbridge	hawk	战后	c12_done end_crown	手	你怎么了

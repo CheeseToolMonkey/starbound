@@ -1,0 +1,345 @@
+[
+ {
+  "op": "test",
+  "path": "/events/0/id",
+  "value": "cp0"
+ },
+ {
+  "op": "test",
+  "path": "/events/1/id",
+  "value": "start"
+ },
+ {
+  "op": "test",
+  "path": "/events/2/id",
+  "value": "hello"
+ },
+ {
+  "op": "test",
+  "path": "/events/3/id",
+  "value": "test"
+ },
+ {
+  "op": "test",
+  "path": "/events/4/id",
+  "value": "n_in"
+ },
+ {
+  "op": "test",
+  "path": "/events/5/id",
+  "value": "n_w1"
+ },
+ {
+  "op": "test",
+  "path": "/events/6/id",
+  "value": "n_w2"
+ },
+ {
+  "op": "test",
+  "path": "/events/7/id",
+  "value": "n_turn"
+ },
+ {
+  "op": "test",
+  "path": "/events/8/id",
+  "value": "n_open"
+ },
+ {
+  "op": "test",
+  "path": "/events/9/id",
+  "value": "n_axe"
+ },
+ {
+  "op": "test",
+  "path": "/events/10/id",
+  "value": "n_ladder"
+ },
+ {
+  "op": "test",
+  "path": "/events/11/id",
+  "value": "n_both"
+ },
+ {
+  "op": "test",
+  "path": "/events/12/id",
+  "value": "n_basket"
+ },
+ {
+  "op": "test",
+  "path": "/events/13/id",
+  "value": "n_ride"
+ },
+ {
+  "op": "test",
+  "path": "/events/14/id",
+  "value": "n_fetch"
+ },
+ {
+  "op": "test",
+  "path": "/events/15/id",
+  "value": "n_dead"
+ },
+ {
+  "op": "test",
+  "path": "/events/16/id",
+  "value": "n_dead2"
+ },
+ {
+  "op": "test",
+  "path": "/events/17/id",
+  "value": "n_reset"
+ },
+ {
+  "op": "test",
+  "path": "/events/18/id",
+  "value": "n_crown"
+ },
+ {
+  "op": "test",
+  "path": "/events/19/id",
+  "value": "cut"
+ },
+ {
+  "op": "test",
+  "path": "/events/20/id",
+  "value": "cannon"
+ },
+ {
+  "op": "test",
+  "path": "/events/21/id",
+  "value": "n_beat"
+ },
+ {
+  "op": "test",
+  "path": "/events/22/id",
+  "value": "n_four"
+ },
+ {
+  "op": "test",
+  "path": "/events/23/id",
+  "value": "restart"
+ },
+ {
+  "op": "add",
+  "path": "/events/1/act/0/unflag/-",
+  "value": "lo_quick58"
+ },
+ {
+  "op": "add",
+  "path": "/events/17/act/2/unflag/-",
+  "value": "lo_quick58"
+ },
+ {
+  "op": "add",
+  "path": "/events/23/act/0/unflag/-",
+  "value": "lo_quick58"
+ },
+ {
+  "op": "add",
+  "path": "/events/5/when/no",
+  "value": [
+   "lo_quick58"
+  ]
+ },
+ {
+  "op": "add",
+  "path": "/events/4/act/13/when",
+  "value": {
+   "no": [
+    "lo_quick58"
+   ]
+  }
+ },
+ {
+  "op": "add",
+  "path": "/events/4/act/14/when",
+  "value": {
+   "no": [
+    "lo_quick58"
+   ]
+  }
+ },
+ {
+  "op": "add",
+  "path": "/events/4/act/-",
+  "value": {
+   "delay": 4.2,
+   "when": {
+    "flags": [
+     "lo_quick58"
+    ]
+   },
+   "objective": "看桥头，送饭的人回来了没有？",
+   "radio": [
+    [
+     "smith",
+     "最后一名影卫倒了。您看王手里那把钥匙。"
+    ]
+   ],
+   "fresh": true
+  }
+ },
+ {
+  "op": "add",
+  "path": "/events/4/act/-",
+  "value": {
+   "delay": 6,
+   "when": {
+    "flags": [
+     "lo_quick58",
+     "lo_night"
+    ]
+   },
+   "send": [
+    "sfl_scene",
+    "sfl_event",
+    "n_turn"
+   ]
+  }
+ },
+ {
+  "op": "replace",
+  "path": "/events/7/act/1/objective",
+  "value": "看城门与桥头，谁还在外面？"
+ },
+ {
+  "op": "replace",
+  "path": "/events/7/act/5/radio/1/1",
+  "value": "师父！把篮子给我，腾出一只手！"
+ },
+ {
+  "op": "replace",
+  "path": "/events/9/act/4",
+  "value": {
+   "when": {
+    "no": [
+     "lo_sub"
+    ]
+   },
+   "radio": [
+    [
+     "bakergirl",
+     "担架已上墙！"
+    ],
+    [
+     "king",
+     "孩子还在桥上。钥匙拉不动闩了，给我斧子！"
+    ]
+   ],
+   "fresh": true
+  }
+ },
+ {
+  "op": "add",
+  "path": "/events/9/act/-",
+  "value": {
+   "when": {
+    "flags": [
+     "lo_sub"
+    ]
+   },
+   "radio": [
+    [
+     "bakergirl",
+     "担架已上墙。等等……爸！"
+    ],
+    [
+     "king",
+     "面包师还在桥上。钥匙只拉得动篮子。拿斧子来！"
+    ]
+   ],
+   "fresh": true
+  }
+ },
+ {
+  "op": "replace",
+  "path": "/events/15/when",
+  "value": {
+   "flags": [
+    "lo_saved"
+   ],
+   "no": [
+    "lo_wounded",
+    "lo_girl"
+   ]
+  }
+ },
+ {
+  "op": "replace",
+  "path": "/events/16/when",
+  "value": {
+   "flags": [
+    "lo_never"
+   ]
+  }
+ },
+ {
+  "op": "add",
+  "path": "/events/17/act/22/when/no/-",
+  "value": "lo_rivet"
+ },
+ {
+  "op": "add",
+  "path": "/events/17/act/-",
+  "value": {
+   "delay": 4,
+   "when": {
+    "flags": [
+     "lo_rivet"
+    ],
+    "no": [
+     "lo_end"
+    ]
+   },
+   "radio": [
+    [
+     "wrench",
+     "街道复原了。看看那颗铆钉留住了什么，再决定今天要改哪儿。"
+    ]
+   ],
+   "fresh": true
+  }
+ },
+ {
+  "op": "add",
+  "path": "/events/22/act/13/when",
+  "value": {
+   "flags": [
+    "lo_girl"
+   ]
+  }
+ },
+ {
+  "op": "add",
+  "path": "/events/22/act/-",
+  "value": {
+   "delay": 4,
+   "when": {
+    "no": [
+     "lo_girl"
+    ]
+   },
+   "radio": [
+    [
+     "bakerboy",
+     "我留下陪师父。面种托你带上船，别忘了喂它。"
+    ],
+    [
+     "smith",
+     "天亮了。您想从头再试，可以来找我。"
+    ]
+   ],
+   "fresh": true
+  }
+ },
+ {
+  "op": "replace",
+  "path": "/events/7/act/5/radio/1/1",
+  "value": "师父别跳！我去喊守闸人！"
+ },
+ {
+  "op": "replace",
+  "path": "/events/17/act/23/radio/1/1",
+  "value": "（她推门进来，双手埋进面盆。你在门口站了好久，她只当你是一个等面包的客人。）"
+ }
+]

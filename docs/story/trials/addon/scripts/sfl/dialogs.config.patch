@@ -1,0 +1,7075 @@
+[
+ {
+  "op": "replace",
+  "path": "/loaf_king/nodes/ask",
+  "value": {
+   "text": [
+    "钟摆还悬着。往前，今晚没回来的人就回不来了。倒拨，街上的人会忘了今晚。"
+   ],
+   "options": [
+    {
+     "text": "让钟走下去，迎来第四天。",
+     "to": "confirm"
+    },
+    {
+     "text": "等一等。先看看什么能留下。",
+     "to": "pin"
+    },
+    {
+     "text": "我再去看看他们。"
+    }
+   ]
+  }
+ },
+ {
+  "op": "add",
+  "path": "/loaf_king/nodes/confirm",
+  "value": {
+   "text": [
+    "王把手摊开。钥匙在等你。"
+   ],
+   "options": [
+    {
+     "text": "转动钥匙。",
+     "set": [
+      "lo_end",
+      "lo_four"
+     ]
+    },
+    {
+     "text": "收回手。",
+     "to": "ask"
+    }
+   ]
+  }
+ },
+ {
+  "op": "add",
+  "path": "/loaf_king/nodes/pin",
+  "value": {
+   "text": [
+    [
+     "smith",
+     "门和街道都会复原，扳手手臂上的旧铆钉却一直没变。"
+    ],
+    [
+     "wrench",
+     "借你。别带走整条胳膊。"
+    ],
+    [
+     "smith",
+     "一颗铆钉只能留下一个改动。明早还得重新约谁送饭、谁运伤员。"
+    ]
+   ],
+   "options": [
+    {
+     "text": "留住梯子，拨回集市日。",
+     "flags": [
+      "lo_ladder"
+     ],
+     "set": [
+      "lo_rivet",
+      "lo_rl",
+      "lo_end",
+      "lo_back"
+     ],
+     "send": [
+      "sfl_scene",
+      "sfl_act",
+      {
+       "unflag": [
+        "lo_rb"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "留住吊篮挂钩，拨回集市日。",
+     "flags": [
+      "lo_basket"
+     ],
+     "set": [
+      "lo_rivet",
+      "lo_rb",
+      "lo_end",
+      "lo_back"
+     ],
+     "send": [
+      "sfl_scene",
+      "sfl_act",
+      {
+       "unflag": [
+        "lo_rl"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "保留原有铆接，直接倒拨。",
+     "set": [
+      "lo_end",
+      "lo_back"
+     ]
+    },
+    {
+     "text": "先不拨钟。",
+     "to": "ask"
+    }
+   ]
+  }
+ },
+ {
+  "op": "add",
+  "path": "/loaf_bell/nodes/again",
+  "value": {
+   "text": [
+    "钟摆上有你留下的粉印。重走那段路，或把钟拨到最后一个影卫倒下的时候。"
+   ],
+   "options": [
+    {
+     "text": "直接看桥头。",
+     "set": [
+      "lo_quick58",
+      "lo_rung"
+     ]
+    },
+    {
+     "text": "重新守桥。",
+     "set": [
+      "lo_rung"
+     ]
+    },
+    {
+     "text": "先改街上的东西。"
+    }
+   ]
+  }
+ },
+ {
+  "op": "add",
+  "path": "/loaf_bell/entries/2",
+  "value": {
+   "node": "again",
+   "flags": [
+    "lo_met",
+    "lo_loop"
+   ]
+  }
+ },
+ {
+  "op": "add",
+  "path": "/loaf_boy/entries/0",
+  "value": {
+   "node": "stay",
+   "flags": [
+    "lo_four"
+   ],
+   "no": [
+    "lo_girl"
+   ]
+  }
+ },
+ {
+  "op": "add",
+  "path": "/loaf_boy/nodes/stay",
+  "value": {
+   "text": [
+    "师父把她的围裙洗了又洗。我替他开店。你带面种去吧，找个暖和的地方。"
+   ]
+  }
+ },
+ {
+  "op": "add",
+  "path": "/loaf_boy/entries/2",
+  "value": {
+   "node": "wait",
+   "flags": [
+    "lo_sub",
+    "lo_boss"
+   ]
+  }
+ },
+ {
+  "op": "add",
+  "path": "/loaf_boy/nodes/wait",
+  "value": {
+   "text": [
+    "师父回来了！他还问我，给陛下的面包要不要记账。"
+   ]
+  }
+ },
+ {
+  "op": "replace",
+  "path": "/loaf_girl/nodes/no/text",
+  "value": [
+   "那就留给送饭的人吧。我们得在桥头多守一会儿。"
+  ]
+ },
+ {
+  "op": "replace",
+  "path": "/loaf_king/nodes/e/text",
+  "value": [
+   "那当然得开门。你问的是门，我得先问谁还在外面。"
+  ]
+ },
+ {
+  "op": "replace",
+  "path": "/loaf_king/nodes/c/options/0/text",
+  "value": "送饭的人还没进城。"
+ },
+ {
+  "op": "replace",
+  "path": "/loaf_king/nodes/again/options/0/text",
+  "value": "假如有人没回来，您会开门吗？"
+ },
+ {
+  "op": "replace",
+  "path": "/loaf_king/nodes/c/text",
+  "value": [
+   "就算影子在外面？先告诉我，桥上还有谁？"
+  ]
+ },
+ {
+  "op": "replace",
+  "path": "/loaf_wrench/nodes/short/text",
+  "value": [
+   "担架一上去，吊篮就满了。你站到梯子底下试试，手能够到上头吗？"
+  ]
+ },
+ {
+  "op": "replace",
+  "path": "/loaf_wrench/nodes/one/text",
+  "value": [
+   "送饭的人能回来了。可要抬一副担架，这条路还走得通吗？"
+  ]
+ },
+ {
+  "op": "replace",
+  "path": "/loaf_wrench/nodes/a/text",
+  "value": [
+   "门闩朝城里开。外边的影子碰不到它。先看看谁手里有钥匙。"
+  ]
+ },
+ {
+  "op": "replace",
+  "path": "/loaf_smith/nodes/a/text",
+  "value": [
+   "我只有一把夹具。夹住木板就腾不出手改绞盘。拆回来还能换。"
+  ]
+ },
+ {
+  "op": "replace",
+  "path": "/loaf_smith/nodes/know/text",
+  "value": [
+   "外来铆钉能让一处改建留到明天。换地方之前想好，原来那处就只撑到今晚。"
+  ]
+ },
+ {
+  "op": "replace",
+  "path": "/loaf_boy/nodes/again/text",
+  "value": [
+   "您怎么老看我？我脸上有面粉？"
+  ]
+ },
+ {
+  "op": "replace",
+  "path": "/loaf_boy/nodes/again/options/0/text",
+  "value": "昨晚……桥那边还有人吗？"
+ },
+ {
+  "op": "add",
+  "path": "/loaf_baker/entries/6",
+  "value": {
+   "node": "bench",
+   "flags": [
+    "lo_ladder",
+    "lo_met"
+   ]
+  }
+ },
+ {
+  "op": "add",
+  "path": "/loaf_baker/nodes/bench",
+  "value": {
+   "text": [
+    "我那条凳子都锯成梯档了。明晚宫里来借，我拿什么晾面包呀？"
+   ],
+   "options": [
+    {
+     "text": "今晚能换人送吗？",
+     "to": "swap"
+    },
+    {
+     "text": "我去看梯子。"
+    }
+   ]
+  }
+ },
+ {
+  "op": "add",
+  "path": "/loaf_boy/entries/4",
+  "value": {
+   "node": "rungs",
+   "flags": [
+    "lo_ladder"
+   ],
+   "no": [
+    "lo_night",
+    "lo_boss",
+    "lo_four",
+    "lo_sub"
+   ]
+  }
+ },
+ {
+  "op": "add",
+  "path": "/loaf_boy/nodes/rungs",
+  "value": {
+   "text": [
+    "钟窗上那只手印是我的。这回能爬到顶！"
+   ]
+  }
+ },
+ {
+  "op": "replace",
+  "path": "/loaf_f5/nodes/a/text",
+  "value": [
+   "桥头的人换不了岗。最后一炉给他们留着呢。"
+  ]
+ },
+ {
+  "op": "replace",
+  "path": "/loaf_ladder/nodes/on",
+  "value": {
+   "text": [
+    "（长凳补上了断档。从这里能一直爬到钟楼的窗口。）"
+   ],
+   "options": [
+    {
+     "text": "用扳手的铆钉铆死，留到明天。",
+     "to": "rv",
+     "flags": [
+      "lo_rivet"
+     ],
+     "no": [
+      "lo_rl"
+     ],
+     "set": [
+      "lo_rl"
+     ],
+     "send": [
+      "sfl_scene",
+      "sfl_act",
+      {
+       "unflag": [
+        "lo_rb"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "拆下来，改主意。",
+     "send": [
+      "sfl_scene",
+      "sfl_act",
+      {
+       "unflag": [
+        "lo_ladder",
+        "lo_rl",
+        "lo_work"
+       ]
+      }
+     ],
+     "no": [
+      "lo_basket"
+     ]
+    },
+    {
+     "text": "就这样。"
+    },
+    {
+     "text": "拆除这一处，先保留另一处。",
+     "send": [
+      "sfl_scene",
+      "sfl_act",
+      {
+       "unflag": [
+        "lo_ladder",
+        "lo_rl"
+       ]
+      }
+     ],
+     "flags": [
+      "lo_basket"
+     ],
+     "no": [
+      "lo_rb"
+     ]
+    },
+    {
+     "text": "拆下来，改主意。",
+     "send": [
+      "sfl_scene",
+      "sfl_act",
+      {
+       "unflag": [
+        "lo_ladder",
+        "lo_rl",
+        "lo_work"
+       ]
+      }
+     ],
+     "flags": [
+      "lo_basket",
+      "lo_rb"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "op": "replace",
+  "path": "/loaf_winch/nodes/on",
+  "value": {
+   "text": [
+    "（绞盘接着桥头的吊篮。）"
+   ],
+   "options": [
+    {
+     "text": "拉一次，看看什么会动。",
+     "send": [
+      "sfl_scene",
+      "sfl_event",
+      "test"
+     ]
+    },
+    {
+     "text": "用扳手的铆钉铆死，留到明天。",
+     "to": "rv",
+     "flags": [
+      "lo_rivet"
+     ],
+     "no": [
+      "lo_rb"
+     ],
+     "set": [
+      "lo_rb"
+     ],
+     "send": [
+      "sfl_scene",
+      "sfl_act",
+      {
+       "unflag": [
+        "lo_rl"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "换回门闩，改主意。",
+     "send": [
+      "sfl_scene",
+      "sfl_act",
+      {
+       "unflag": [
+        "lo_basket",
+        "lo_rb",
+        "lo_work",
+        "lo_wounded"
+       ]
+      }
+     ],
+     "no": [
+      "lo_ladder"
+     ]
+    },
+    {
+     "text": "就这样。"
+    },
+    {
+     "text": "拆除这一处，先保留另一处。",
+     "send": [
+      "sfl_scene",
+      "sfl_act",
+      {
+       "unflag": [
+        "lo_basket",
+        "lo_rb",
+        "lo_wounded"
+       ]
+      }
+     ],
+     "flags": [
+      "lo_ladder"
+     ],
+     "no": [
+      "lo_rl"
+     ]
+    },
+    {
+     "text": "换回门闩，改主意。",
+     "send": [
+      "sfl_scene",
+      "sfl_act",
+      {
+       "unflag": [
+        "lo_basket",
+        "lo_rb",
+        "lo_work",
+        "lo_wounded"
+       ]
+      }
+     ],
+     "flags": [
+      "lo_ladder",
+      "lo_rl"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "op": "add",
+  "path": "/loaf_baker/entries/6",
+  "value": {
+   "node": "already",
+   "flags": [
+    "lo_ladder"
+   ],
+   "no": [
+    "lo_met"
+   ]
+  }
+ },
+ {
+  "op": "add",
+  "path": "/loaf_baker/nodes/already",
+  "value": {
+   "text": [
+    "你把晾面包的凳子补到外墙了？行，我找块案板。最后一炉还得送出城，桥头的人没换班。"
+   ],
+   "options": [
+    {
+     "text": "今晚谁送？",
+     "to": "each",
+     "set": [
+      "lo_met",
+      "lo_hi"
+     ]
+    },
+    {
+     "text": "我去桥头看看。",
+     "set": [
+      "lo_met",
+      "lo_hi"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "op": "replace",
+  "path": "/loaf_boy/nodes/c/text",
+  "value": [
+   "昨天？我只记得今天早上师父把面盆交给我。"
+  ]
+ },
+ {
+  "op": "replace",
+  "path": "/loaf_f3/nodes/a/text",
+  "value": [
+   "明晚宫里宴客，桌椅不够。连我们这条街的铺子也来问过了。"
+  ]
+ },
+ {
+  "op": "replace",
+  "path": "/loaf_baker/nodes/again/text",
+  "value": [
+   "早啊。面包又出炉了。您手上怎么有铁锈？"
+  ]
+ },
+ {
+  "op": "replace",
+  "path": "/loaf_king/nodes/again/text",
+  "value": [
+   "欢迎！今天是集市日。您手里那截皮带，怎么跟守闸人的一样？"
+  ]
+ },
+ {
+  "op": "replace",
+  "path": "/loaf_king/nodes/again/text",
+  "value": [
+   "欢迎！今天是集市日。您的靴子上都是灰，可城墙刚刷过。"
+  ]
+ },
+ {
+  "op": "replace",
+  "path": "/loaf_wrench/nodes/loop/text",
+  "value": [
+   "看看王一直望着哪里。要是隔着门也能把人接进来，他也许就会松手。"
+  ]
+ },
+ {
+  "op": "replace",
+  "path": "/loaf_king/nodes/pin/options/2/text",
+  "value": "不挪铆钉，按原样倒拨。"
+ },
+ {
+  "op": "replace",
+  "path": "/loaf_baker/nodes/again/options/1/text",
+  "value": "帮他把凳子抬到门口。"
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/a/options/0",
+  "value": {
+   "text": "战术推演 · 天平站的空椅子",
+   "to": "x58_start"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/no/options/0",
+  "value": {
+   "text": "战术推演 · 天平站的空椅子",
+   "to": "x58_start"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_start",
+  "value": {
+   "text": [
+    "涸泉把水杯倒扣在席签前。奥蕾把自己的牌子往边上挪了挪，腾出地方放银壶。",
+    "灯灭了四秒。再亮时，涸泉的杯底多了个焦洞。奥蕾一口咬定是祭司关灯。",
+    "舰上推演只读本次操作。离开后重开此案，不改变主线。"
+   ],
+   "options": [
+    {
+     "text": "回放那四秒",
+     "to": "x58_h0"
+    },
+    {
+     "text": "退出推演"
+    }
+   ],
+   "who": "ex58_hall"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_h0",
+  "value": {
+   "text": [
+    "回放已暂停。大厅的灯连着验毒器。\n◇断扣   ◇席签   ◇电源   ◇杯子"
+   ],
+   "options": [
+    {
+     "text": "换到目击者的座位",
+     "to": "x58_s0"
+    },
+    {
+     "text": "用清水检查斟酒臂",
+     "to": "x58_w0"
+    },
+    {
+     "text": "核对证据，准备公放",
+     "to": "x58_todo0"
+    },
+    {
+     "text": "退出推演"
+    }
+   ],
+   "who": "ex58_hall"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_todo0",
+  "value": {
+   "text": [
+    "现在公放，会有人问我们凭什么。把壶转向总闸，找出能拿在手里的东西。"
+   ],
+   "options": [
+    {
+     "text": "再试一次",
+     "to": "x58_h0"
+    }
+   ],
+   "who": "sande"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_s0",
+  "value": {
+   "text": [
+    "屏风后是总闸。罗莎离席。其余四席都有录像，能用现场模型还原反光。"
+   ],
+   "options": [
+    {
+     "text": "坐奥蕾的位置",
+     "to": "x58_a0"
+    },
+    {
+     "text": "坐涸泉的位置",
+     "to": "x58_j0"
+    },
+    {
+     "text": "坐夷则的位置",
+     "to": "x58_k0"
+    },
+    {
+     "text": "坐维尔嘉的位置",
+     "to": "x58_v0"
+    },
+    {
+     "text": "站起来",
+     "to": "x58_h0"
+    }
+   ],
+   "who": "ex58_hall"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_a0",
+  "value": {
+   "text": [
+    "应急灯迎面照来。你看见一只手举起，听见闸响。屏风后面只有一片黑。"
+   ],
+   "options": [
+    {
+     "text": "把回放停在闸响前",
+     "to": "x58_a20"
+    },
+    {
+     "text": "换座",
+     "to": "x58_s0"
+    }
+   ],
+   "who": "ex58_blind"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_a20",
+  "value": {
+   "text": [
+    "我看见吊坠了……那只手在桌边。请把“我看见他拉闸”从记录里划掉。"
+   ],
+   "options": [
+    {
+     "text": "去看祭司的手",
+     "to": "x58_k0"
+    },
+    {
+     "text": "换座",
+     "to": "x58_s0"
+    }
+   ],
+   "who": "guild"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_j0",
+  "value": {
+   "text": [
+    "你背对开关。弧面银壶里有一点光，壶把压着一条细细的暗纹。"
+   ],
+   "options": [
+    {
+     "text": "转动壶把，让反光越过屏风",
+     "to": "x58_m0"
+    },
+    {
+     "text": "移走银壶",
+     "to": "x58_j20"
+    },
+    {
+     "text": "换座",
+     "to": "x58_s0"
+    }
+   ],
+   "who": "ex58_jar"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_j20",
+  "value": {
+   "text": [
+    "壶拿走，手也跟着没了。你刚看见的是桌边的人，还是身后的倒影？"
+   ],
+   "options": [
+    {
+     "text": "把壶放回去",
+     "to": "x58_j0"
+    },
+    {
+     "text": "换座",
+     "to": "x58_s0"
+    }
+   ],
+   "who": "sande"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_m0",
+  "value": {
+   "text": [
+    "光斑扫过总闸。一截袖口挂住齿槽，方形亮片崩开，一半还在闸上。"
+   ],
+   "options": [
+    {
+     "text": "取出碎片，调出入场时的袖口影像",
+     "to": "x58_b0"
+    },
+    {
+     "text": "先移开壶验证",
+     "to": "x58_j20"
+    }
+   ],
+   "who": "ex58_mirror"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_b0",
+  "value": {
+   "text": [
+    "入场时，罗莎袖口有颗补过的方扣。她回桌后只剩半枚。叠上碎片，连补线都接上了。"
+   ],
+   "options": [
+    {
+     "text": "记下断口",
+     "to": "x58_h1"
+    }
+   ],
+   "who": "ex58_cut"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_k0",
+  "value": {
+   "text": [
+    "你抬起腕绳。液滴从上方斜穿绳结，落到倒扣的杯底。闸在你够不到的地方。"
+   ],
+   "options": [
+    {
+     "text": "沿液滴查喷口",
+     "to": "x58_w0"
+    },
+    {
+     "text": "换座",
+     "to": "x58_s0"
+    }
+   ],
+   "who": "ex58_priest"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_v0",
+  "value": {
+   "text": [
+    "验毒灯熄灭，桌下电池却还在亮。餐臂转过来，送菜车挡住了杯口。"
+   ],
+   "options": [
+    {
+     "text": "拔掉电池重演",
+     "to": "x58_e0"
+    },
+    {
+     "text": "换座",
+     "to": "x58_s0"
+    }
+   ],
+   "who": "ex58_cell"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_w0",
+  "value": {
+   "text": [
+    "腐蚀液已回收。杯子和席签都在涸泉面前。熄灯试餐，清水落在杯底。每次试验前恢复原位。"
+   ],
+   "options": [
+    {
+     "text": "只把杯子移到空席",
+     "to": "x58_c0"
+    },
+    {
+     "text": "只把席签移到空席",
+     "to": "x58_t0"
+    },
+    {
+     "text": "拔出备用电池再熄灯",
+     "to": "x58_e0"
+    },
+    {
+     "text": "回到座位图",
+     "to": "x58_h0"
+    }
+   ],
+   "who": "ex58_base"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_c0",
+  "value": {
+   "text": [
+    "杯子在空席。水线仍在涸泉面前，把原来的桌布淋湿了。"
+   ],
+   "options": [
+    {
+     "text": "恢复原位，另试一次",
+     "to": "x58_w0"
+    },
+    {
+     "text": "记录杯子的结果",
+     "to": "x58_h8"
+    }
+   ],
+   "who": "ex58_cup"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_t0",
+  "value": {
+   "text": [
+    "涸泉没动，杯子也没动。喷口绕过她，把清水浇在空席的牌子上。"
+   ],
+   "options": [
+    {
+     "text": "把席签放回，再次核对",
+     "to": "x58_t20"
+    },
+    {
+     "text": "暂不记录",
+     "to": "x58_w0"
+    }
+   ],
+   "who": "ex58_tag"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_t20",
+  "value": {
+   "text": [
+    "水线回到原杯。"
+   ],
+   "options": [
+    {
+     "text": "记录水线",
+     "to": "x58_h2"
+    }
+   ],
+   "who": "ex58_base"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_e0",
+  "value": {
+   "text": [
+    "电池拔下，主灯断电。餐臂停住。"
+   ],
+   "options": [
+    {
+     "text": "保持黑暗，只接回电池",
+     "to": "x58_e20"
+    },
+    {
+     "text": "还原现场",
+     "to": "x58_h0"
+    }
+   ],
+   "who": "ex58_off"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_e20",
+  "value": {
+   "text": [
+    "餐臂重新送水，验毒灯仍然黑着。两个装置的电路是分开的。"
+   ],
+   "options": [
+    {
+     "text": "记录电源",
+     "to": "x58_h4"
+    }
+   ],
+   "who": "ex58_cell"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_h1",
+  "value": {
+   "text": [
+    "回放已暂停。大厅的灯连着验毒器。\n◆断扣   ◇席签   ◇电源   ◇杯子"
+   ],
+   "options": [
+    {
+     "text": "换到目击者的座位",
+     "to": "x58_s1"
+    },
+    {
+     "text": "用清水检查斟酒臂",
+     "to": "x58_w1"
+    },
+    {
+     "text": "核对证据，准备公放",
+     "to": "x58_todo1"
+    },
+    {
+     "text": "退出推演"
+    }
+   ],
+   "who": "ex58_hall"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_todo1",
+  "value": {
+   "text": [
+    "现在公放，会有人问我们凭什么。保持杯子原位，只换一样东西试试。"
+   ],
+   "options": [
+    {
+     "text": "再试一次",
+     "to": "x58_h1"
+    }
+   ],
+   "who": "sande"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_s1",
+  "value": {
+   "text": [
+    "屏风后是总闸。罗莎离席。其余四席都有录像，能用现场模型还原反光。"
+   ],
+   "options": [
+    {
+     "text": "坐奥蕾的位置",
+     "to": "x58_a1"
+    },
+    {
+     "text": "坐涸泉的位置",
+     "to": "x58_j1"
+    },
+    {
+     "text": "坐夷则的位置",
+     "to": "x58_k1"
+    },
+    {
+     "text": "坐维尔嘉的位置",
+     "to": "x58_v1"
+    },
+    {
+     "text": "站起来",
+     "to": "x58_h1"
+    }
+   ],
+   "who": "ex58_hall"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_a1",
+  "value": {
+   "text": [
+    "应急灯迎面照来。你看见一只手举起，听见闸响。屏风后面只有一片黑。"
+   ],
+   "options": [
+    {
+     "text": "把回放停在闸响前",
+     "to": "x58_a21"
+    },
+    {
+     "text": "换座",
+     "to": "x58_s1"
+    }
+   ],
+   "who": "ex58_blind"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_a21",
+  "value": {
+   "text": [
+    "我看见吊坠了……那只手在桌边。请把“我看见他拉闸”从记录里划掉。"
+   ],
+   "options": [
+    {
+     "text": "去看祭司的手",
+     "to": "x58_k1"
+    },
+    {
+     "text": "换座",
+     "to": "x58_s1"
+    }
+   ],
+   "who": "guild"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_j1",
+  "value": {
+   "text": [
+    "你背对开关。弧面银壶里有一点光，壶把压着一条细细的暗纹。"
+   ],
+   "options": [
+    {
+     "text": "转动壶把，让反光越过屏风",
+     "to": "x58_m1"
+    },
+    {
+     "text": "移走银壶",
+     "to": "x58_j21"
+    },
+    {
+     "text": "换座",
+     "to": "x58_s1"
+    }
+   ],
+   "who": "ex58_jar"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_j21",
+  "value": {
+   "text": [
+    "壶拿走，手也跟着没了。你刚看见的是桌边的人，还是身后的倒影？"
+   ],
+   "options": [
+    {
+     "text": "把壶放回去",
+     "to": "x58_j1"
+    },
+    {
+     "text": "换座",
+     "to": "x58_s1"
+    }
+   ],
+   "who": "sande"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_m1",
+  "value": {
+   "text": [
+    "光斑扫过总闸。一截袖口挂住齿槽，方形亮片崩开，一半还在闸上。"
+   ],
+   "options": [
+    {
+     "text": "取出碎片，调出入场时的袖口影像",
+     "to": "x58_b1"
+    },
+    {
+     "text": "先移开壶验证",
+     "to": "x58_j21"
+    }
+   ],
+   "who": "ex58_mirror"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_b1",
+  "value": {
+   "text": [
+    "入场时，罗莎袖口有颗补过的方扣。她回桌后只剩半枚。叠上碎片，连补线都接上了。"
+   ],
+   "options": [
+    {
+     "text": "记下断口",
+     "to": "x58_h1"
+    }
+   ],
+   "who": "ex58_cut"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_k1",
+  "value": {
+   "text": [
+    "你抬起腕绳。液滴从上方斜穿绳结，落到倒扣的杯底。闸在你够不到的地方。"
+   ],
+   "options": [
+    {
+     "text": "沿液滴查喷口",
+     "to": "x58_w1"
+    },
+    {
+     "text": "换座",
+     "to": "x58_s1"
+    }
+   ],
+   "who": "ex58_priest"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_v1",
+  "value": {
+   "text": [
+    "验毒灯熄灭，桌下电池却还在亮。餐臂转过来，送菜车挡住了杯口。"
+   ],
+   "options": [
+    {
+     "text": "拔掉电池重演",
+     "to": "x58_e1"
+    },
+    {
+     "text": "换座",
+     "to": "x58_s1"
+    }
+   ],
+   "who": "ex58_cell"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_w1",
+  "value": {
+   "text": [
+    "腐蚀液已回收。杯子和席签都在涸泉面前。熄灯试餐，清水落在杯底。每次试验前恢复原位。"
+   ],
+   "options": [
+    {
+     "text": "只把杯子移到空席",
+     "to": "x58_c1"
+    },
+    {
+     "text": "只把席签移到空席",
+     "to": "x58_t1"
+    },
+    {
+     "text": "拔出备用电池再熄灯",
+     "to": "x58_e1"
+    },
+    {
+     "text": "回到座位图",
+     "to": "x58_h1"
+    }
+   ],
+   "who": "ex58_base"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_c1",
+  "value": {
+   "text": [
+    "杯子在空席。水线仍在涸泉面前，把原来的桌布淋湿了。"
+   ],
+   "options": [
+    {
+     "text": "恢复原位，另试一次",
+     "to": "x58_w1"
+    },
+    {
+     "text": "记录杯子的结果",
+     "to": "x58_h9"
+    }
+   ],
+   "who": "ex58_cup"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_t1",
+  "value": {
+   "text": [
+    "涸泉没动，杯子也没动。喷口绕过她，把清水浇在空席的牌子上。"
+   ],
+   "options": [
+    {
+     "text": "把席签放回，再次核对",
+     "to": "x58_t21"
+    },
+    {
+     "text": "暂不记录",
+     "to": "x58_w1"
+    }
+   ],
+   "who": "ex58_tag"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_t21",
+  "value": {
+   "text": [
+    "水线回到原杯。"
+   ],
+   "options": [
+    {
+     "text": "记录水线",
+     "to": "x58_h3"
+    }
+   ],
+   "who": "ex58_base"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_e1",
+  "value": {
+   "text": [
+    "电池拔下，主灯断电。餐臂停住。"
+   ],
+   "options": [
+    {
+     "text": "保持黑暗，只接回电池",
+     "to": "x58_e21"
+    },
+    {
+     "text": "还原现场",
+     "to": "x58_h1"
+    }
+   ],
+   "who": "ex58_off"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_e21",
+  "value": {
+   "text": [
+    "餐臂重新送水，验毒灯仍然黑着。两个装置的电路是分开的。"
+   ],
+   "options": [
+    {
+     "text": "记录电源",
+     "to": "x58_h5"
+    }
+   ],
+   "who": "ex58_cell"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_h2",
+  "value": {
+   "text": [
+    "回放已暂停。大厅的灯连着验毒器。\n◇断扣   ◆席签   ◇电源   ◇杯子"
+   ],
+   "options": [
+    {
+     "text": "换到目击者的座位",
+     "to": "x58_s2"
+    },
+    {
+     "text": "用清水检查斟酒臂",
+     "to": "x58_w2"
+    },
+    {
+     "text": "核对证据，准备公放",
+     "to": "x58_todo2"
+    },
+    {
+     "text": "退出推演"
+    }
+   ],
+   "who": "ex58_hall"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_todo2",
+  "value": {
+   "text": [
+    "现在公放，会有人问我们凭什么。把壶转向总闸，找出能拿在手里的东西。"
+   ],
+   "options": [
+    {
+     "text": "再试一次",
+     "to": "x58_h2"
+    }
+   ],
+   "who": "sande"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_s2",
+  "value": {
+   "text": [
+    "屏风后是总闸。罗莎离席。其余四席都有录像，能用现场模型还原反光。"
+   ],
+   "options": [
+    {
+     "text": "坐奥蕾的位置",
+     "to": "x58_a2"
+    },
+    {
+     "text": "坐涸泉的位置",
+     "to": "x58_j2"
+    },
+    {
+     "text": "坐夷则的位置",
+     "to": "x58_k2"
+    },
+    {
+     "text": "坐维尔嘉的位置",
+     "to": "x58_v2"
+    },
+    {
+     "text": "站起来",
+     "to": "x58_h2"
+    }
+   ],
+   "who": "ex58_hall"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_a2",
+  "value": {
+   "text": [
+    "应急灯迎面照来。你看见一只手举起，听见闸响。屏风后面只有一片黑。"
+   ],
+   "options": [
+    {
+     "text": "把回放停在闸响前",
+     "to": "x58_a22"
+    },
+    {
+     "text": "换座",
+     "to": "x58_s2"
+    }
+   ],
+   "who": "ex58_blind"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_a22",
+  "value": {
+   "text": [
+    "我看见吊坠了……那只手在桌边。请把“我看见他拉闸”从记录里划掉。"
+   ],
+   "options": [
+    {
+     "text": "去看祭司的手",
+     "to": "x58_k2"
+    },
+    {
+     "text": "换座",
+     "to": "x58_s2"
+    }
+   ],
+   "who": "guild"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_j2",
+  "value": {
+   "text": [
+    "你背对开关。弧面银壶里有一点光，壶把压着一条细细的暗纹。"
+   ],
+   "options": [
+    {
+     "text": "转动壶把，让反光越过屏风",
+     "to": "x58_m2"
+    },
+    {
+     "text": "移走银壶",
+     "to": "x58_j22"
+    },
+    {
+     "text": "换座",
+     "to": "x58_s2"
+    }
+   ],
+   "who": "ex58_jar"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_j22",
+  "value": {
+   "text": [
+    "壶拿走，手也跟着没了。你刚看见的是桌边的人，还是身后的倒影？"
+   ],
+   "options": [
+    {
+     "text": "把壶放回去",
+     "to": "x58_j2"
+    },
+    {
+     "text": "换座",
+     "to": "x58_s2"
+    }
+   ],
+   "who": "sande"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_m2",
+  "value": {
+   "text": [
+    "光斑扫过总闸。一截袖口挂住齿槽，方形亮片崩开，一半还在闸上。"
+   ],
+   "options": [
+    {
+     "text": "取出碎片，调出入场时的袖口影像",
+     "to": "x58_b2"
+    },
+    {
+     "text": "先移开壶验证",
+     "to": "x58_j22"
+    }
+   ],
+   "who": "ex58_mirror"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_b2",
+  "value": {
+   "text": [
+    "入场时，罗莎袖口有颗补过的方扣。她回桌后只剩半枚。叠上碎片，连补线都接上了。"
+   ],
+   "options": [
+    {
+     "text": "记下断口",
+     "to": "x58_h3"
+    }
+   ],
+   "who": "ex58_cut"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_k2",
+  "value": {
+   "text": [
+    "你抬起腕绳。液滴从上方斜穿绳结，落到倒扣的杯底。闸在你够不到的地方。"
+   ],
+   "options": [
+    {
+     "text": "沿液滴查喷口",
+     "to": "x58_w2"
+    },
+    {
+     "text": "换座",
+     "to": "x58_s2"
+    }
+   ],
+   "who": "ex58_priest"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_v2",
+  "value": {
+   "text": [
+    "验毒灯熄灭，桌下电池却还在亮。餐臂转过来，送菜车挡住了杯口。"
+   ],
+   "options": [
+    {
+     "text": "拔掉电池重演",
+     "to": "x58_e2"
+    },
+    {
+     "text": "换座",
+     "to": "x58_s2"
+    }
+   ],
+   "who": "ex58_cell"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_w2",
+  "value": {
+   "text": [
+    "腐蚀液已回收。杯子和席签都在涸泉面前。熄灯试餐，清水落在杯底。每次试验前恢复原位。"
+   ],
+   "options": [
+    {
+     "text": "只把杯子移到空席",
+     "to": "x58_c2"
+    },
+    {
+     "text": "只把席签移到空席",
+     "to": "x58_t2"
+    },
+    {
+     "text": "拔出备用电池再熄灯",
+     "to": "x58_e2"
+    },
+    {
+     "text": "回到座位图",
+     "to": "x58_h2"
+    }
+   ],
+   "who": "ex58_base"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_c2",
+  "value": {
+   "text": [
+    "杯子在空席。水线仍在涸泉面前，把原来的桌布淋湿了。"
+   ],
+   "options": [
+    {
+     "text": "恢复原位，另试一次",
+     "to": "x58_w2"
+    },
+    {
+     "text": "记录杯子的结果",
+     "to": "x58_h10"
+    }
+   ],
+   "who": "ex58_cup"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_t2",
+  "value": {
+   "text": [
+    "涸泉没动，杯子也没动。喷口绕过她，把清水浇在空席的牌子上。"
+   ],
+   "options": [
+    {
+     "text": "把席签放回，再次核对",
+     "to": "x58_t22"
+    },
+    {
+     "text": "暂不记录",
+     "to": "x58_w2"
+    }
+   ],
+   "who": "ex58_tag"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_t22",
+  "value": {
+   "text": [
+    "水线回到原杯。"
+   ],
+   "options": [
+    {
+     "text": "记录水线",
+     "to": "x58_h2"
+    }
+   ],
+   "who": "ex58_base"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_e2",
+  "value": {
+   "text": [
+    "电池拔下，主灯断电。餐臂停住。"
+   ],
+   "options": [
+    {
+     "text": "保持黑暗，只接回电池",
+     "to": "x58_e22"
+    },
+    {
+     "text": "还原现场",
+     "to": "x58_h2"
+    }
+   ],
+   "who": "ex58_off"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_e22",
+  "value": {
+   "text": [
+    "餐臂重新送水，验毒灯仍然黑着。两个装置的电路是分开的。"
+   ],
+   "options": [
+    {
+     "text": "记录电源",
+     "to": "x58_h6"
+    }
+   ],
+   "who": "ex58_cell"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_h3",
+  "value": {
+   "text": [
+    "回放已暂停。大厅的灯连着验毒器。\n◆断扣   ◆席签   ◇电源   ◇杯子"
+   ],
+   "options": [
+    {
+     "text": "换到目击者的座位",
+     "to": "x58_s3"
+    },
+    {
+     "text": "用清水检查斟酒臂",
+     "to": "x58_w3"
+    },
+    {
+     "text": "核对证据，准备公放",
+     "to": "x58_todo3"
+    },
+    {
+     "text": "退出推演"
+    }
+   ],
+   "who": "ex58_hall"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_todo3",
+  "value": {
+   "text": [
+    "现在公放，会有人问我们凭什么。把杯子放到空座，牌子留着。看看水落在哪儿。"
+   ],
+   "options": [
+    {
+     "text": "再试一次",
+     "to": "x58_h3"
+    }
+   ],
+   "who": "sande"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_s3",
+  "value": {
+   "text": [
+    "屏风后是总闸。罗莎离席。其余四席都有录像，能用现场模型还原反光。"
+   ],
+   "options": [
+    {
+     "text": "坐奥蕾的位置",
+     "to": "x58_a3"
+    },
+    {
+     "text": "坐涸泉的位置",
+     "to": "x58_j3"
+    },
+    {
+     "text": "坐夷则的位置",
+     "to": "x58_k3"
+    },
+    {
+     "text": "坐维尔嘉的位置",
+     "to": "x58_v3"
+    },
+    {
+     "text": "站起来",
+     "to": "x58_h3"
+    }
+   ],
+   "who": "ex58_hall"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_a3",
+  "value": {
+   "text": [
+    "应急灯迎面照来。你看见一只手举起，听见闸响。屏风后面只有一片黑。"
+   ],
+   "options": [
+    {
+     "text": "把回放停在闸响前",
+     "to": "x58_a23"
+    },
+    {
+     "text": "换座",
+     "to": "x58_s3"
+    }
+   ],
+   "who": "ex58_blind"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_a23",
+  "value": {
+   "text": [
+    "我看见吊坠了……那只手在桌边。请把“我看见他拉闸”从记录里划掉。"
+   ],
+   "options": [
+    {
+     "text": "去看祭司的手",
+     "to": "x58_k3"
+    },
+    {
+     "text": "换座",
+     "to": "x58_s3"
+    }
+   ],
+   "who": "guild"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_j3",
+  "value": {
+   "text": [
+    "你背对开关。弧面银壶里有一点光，壶把压着一条细细的暗纹。"
+   ],
+   "options": [
+    {
+     "text": "转动壶把，让反光越过屏风",
+     "to": "x58_m3"
+    },
+    {
+     "text": "移走银壶",
+     "to": "x58_j23"
+    },
+    {
+     "text": "换座",
+     "to": "x58_s3"
+    }
+   ],
+   "who": "ex58_jar"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_j23",
+  "value": {
+   "text": [
+    "壶拿走，手也跟着没了。你刚看见的是桌边的人，还是身后的倒影？"
+   ],
+   "options": [
+    {
+     "text": "把壶放回去",
+     "to": "x58_j3"
+    },
+    {
+     "text": "换座",
+     "to": "x58_s3"
+    }
+   ],
+   "who": "sande"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_m3",
+  "value": {
+   "text": [
+    "光斑扫过总闸。一截袖口挂住齿槽，方形亮片崩开，一半还在闸上。"
+   ],
+   "options": [
+    {
+     "text": "取出碎片，调出入场时的袖口影像",
+     "to": "x58_b3"
+    },
+    {
+     "text": "先移开壶验证",
+     "to": "x58_j23"
+    }
+   ],
+   "who": "ex58_mirror"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_b3",
+  "value": {
+   "text": [
+    "入场时，罗莎袖口有颗补过的方扣。她回桌后只剩半枚。叠上碎片，连补线都接上了。"
+   ],
+   "options": [
+    {
+     "text": "记下断口",
+     "to": "x58_h3"
+    }
+   ],
+   "who": "ex58_cut"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_k3",
+  "value": {
+   "text": [
+    "你抬起腕绳。液滴从上方斜穿绳结，落到倒扣的杯底。闸在你够不到的地方。"
+   ],
+   "options": [
+    {
+     "text": "沿液滴查喷口",
+     "to": "x58_w3"
+    },
+    {
+     "text": "换座",
+     "to": "x58_s3"
+    }
+   ],
+   "who": "ex58_priest"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_v3",
+  "value": {
+   "text": [
+    "验毒灯熄灭，桌下电池却还在亮。餐臂转过来，送菜车挡住了杯口。"
+   ],
+   "options": [
+    {
+     "text": "拔掉电池重演",
+     "to": "x58_e3"
+    },
+    {
+     "text": "换座",
+     "to": "x58_s3"
+    }
+   ],
+   "who": "ex58_cell"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_w3",
+  "value": {
+   "text": [
+    "腐蚀液已回收。杯子和席签都在涸泉面前。熄灯试餐，清水落在杯底。每次试验前恢复原位。"
+   ],
+   "options": [
+    {
+     "text": "只把杯子移到空席",
+     "to": "x58_c3"
+    },
+    {
+     "text": "只把席签移到空席",
+     "to": "x58_t3"
+    },
+    {
+     "text": "拔出备用电池再熄灯",
+     "to": "x58_e3"
+    },
+    {
+     "text": "回到座位图",
+     "to": "x58_h3"
+    }
+   ],
+   "who": "ex58_base"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_c3",
+  "value": {
+   "text": [
+    "杯子在空席。水线仍在涸泉面前，把原来的桌布淋湿了。"
+   ],
+   "options": [
+    {
+     "text": "恢复原位，另试一次",
+     "to": "x58_w3"
+    },
+    {
+     "text": "记录杯子的结果",
+     "to": "x58_h11"
+    }
+   ],
+   "who": "ex58_cup"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_t3",
+  "value": {
+   "text": [
+    "涸泉没动，杯子也没动。喷口绕过她，把清水浇在空席的牌子上。"
+   ],
+   "options": [
+    {
+     "text": "把席签放回，再次核对",
+     "to": "x58_t23"
+    },
+    {
+     "text": "暂不记录",
+     "to": "x58_w3"
+    }
+   ],
+   "who": "ex58_tag"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_t23",
+  "value": {
+   "text": [
+    "水线回到原杯。"
+   ],
+   "options": [
+    {
+     "text": "记录水线",
+     "to": "x58_h3"
+    }
+   ],
+   "who": "ex58_base"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_e3",
+  "value": {
+   "text": [
+    "电池拔下，主灯断电。餐臂停住。"
+   ],
+   "options": [
+    {
+     "text": "保持黑暗，只接回电池",
+     "to": "x58_e23"
+    },
+    {
+     "text": "还原现场",
+     "to": "x58_h3"
+    }
+   ],
+   "who": "ex58_off"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_e23",
+  "value": {
+   "text": [
+    "餐臂重新送水，验毒灯仍然黑着。两个装置的电路是分开的。"
+   ],
+   "options": [
+    {
+     "text": "记录电源",
+     "to": "x58_h7"
+    }
+   ],
+   "who": "ex58_cell"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_h4",
+  "value": {
+   "text": [
+    "回放已暂停。大厅的灯连着验毒器。\n◇断扣   ◇席签   ◆电源   ◇杯子"
+   ],
+   "options": [
+    {
+     "text": "换到目击者的座位",
+     "to": "x58_s4"
+    },
+    {
+     "text": "用清水检查斟酒臂",
+     "to": "x58_w4"
+    },
+    {
+     "text": "核对证据，准备公放",
+     "to": "x58_todo4"
+    },
+    {
+     "text": "退出推演"
+    }
+   ],
+   "who": "ex58_hall"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_todo4",
+  "value": {
+   "text": [
+    "现在公放，会有人问我们凭什么。把壶转向总闸，找出能拿在手里的东西。"
+   ],
+   "options": [
+    {
+     "text": "再试一次",
+     "to": "x58_h4"
+    }
+   ],
+   "who": "sande"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_s4",
+  "value": {
+   "text": [
+    "屏风后是总闸。罗莎离席。其余四席都有录像，能用现场模型还原反光。"
+   ],
+   "options": [
+    {
+     "text": "坐奥蕾的位置",
+     "to": "x58_a4"
+    },
+    {
+     "text": "坐涸泉的位置",
+     "to": "x58_j4"
+    },
+    {
+     "text": "坐夷则的位置",
+     "to": "x58_k4"
+    },
+    {
+     "text": "坐维尔嘉的位置",
+     "to": "x58_v4"
+    },
+    {
+     "text": "站起来",
+     "to": "x58_h4"
+    }
+   ],
+   "who": "ex58_hall"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_a4",
+  "value": {
+   "text": [
+    "应急灯迎面照来。你看见一只手举起，听见闸响。屏风后面只有一片黑。"
+   ],
+   "options": [
+    {
+     "text": "把回放停在闸响前",
+     "to": "x58_a24"
+    },
+    {
+     "text": "换座",
+     "to": "x58_s4"
+    }
+   ],
+   "who": "ex58_blind"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_a24",
+  "value": {
+   "text": [
+    "我看见吊坠了……那只手在桌边。请把“我看见他拉闸”从记录里划掉。"
+   ],
+   "options": [
+    {
+     "text": "去看祭司的手",
+     "to": "x58_k4"
+    },
+    {
+     "text": "换座",
+     "to": "x58_s4"
+    }
+   ],
+   "who": "guild"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_j4",
+  "value": {
+   "text": [
+    "你背对开关。弧面银壶里有一点光，壶把压着一条细细的暗纹。"
+   ],
+   "options": [
+    {
+     "text": "转动壶把，让反光越过屏风",
+     "to": "x58_m4"
+    },
+    {
+     "text": "移走银壶",
+     "to": "x58_j24"
+    },
+    {
+     "text": "换座",
+     "to": "x58_s4"
+    }
+   ],
+   "who": "ex58_jar"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_j24",
+  "value": {
+   "text": [
+    "壶拿走，手也跟着没了。你刚看见的是桌边的人，还是身后的倒影？"
+   ],
+   "options": [
+    {
+     "text": "把壶放回去",
+     "to": "x58_j4"
+    },
+    {
+     "text": "换座",
+     "to": "x58_s4"
+    }
+   ],
+   "who": "sande"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_m4",
+  "value": {
+   "text": [
+    "光斑扫过总闸。一截袖口挂住齿槽，方形亮片崩开，一半还在闸上。"
+   ],
+   "options": [
+    {
+     "text": "取出碎片，调出入场时的袖口影像",
+     "to": "x58_b4"
+    },
+    {
+     "text": "先移开壶验证",
+     "to": "x58_j24"
+    }
+   ],
+   "who": "ex58_mirror"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_b4",
+  "value": {
+   "text": [
+    "入场时，罗莎袖口有颗补过的方扣。她回桌后只剩半枚。叠上碎片，连补线都接上了。"
+   ],
+   "options": [
+    {
+     "text": "记下断口",
+     "to": "x58_h5"
+    }
+   ],
+   "who": "ex58_cut"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_k4",
+  "value": {
+   "text": [
+    "你抬起腕绳。液滴从上方斜穿绳结，落到倒扣的杯底。闸在你够不到的地方。"
+   ],
+   "options": [
+    {
+     "text": "沿液滴查喷口",
+     "to": "x58_w4"
+    },
+    {
+     "text": "换座",
+     "to": "x58_s4"
+    }
+   ],
+   "who": "ex58_priest"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_v4",
+  "value": {
+   "text": [
+    "验毒灯熄灭，桌下电池却还在亮。餐臂转过来，送菜车挡住了杯口。"
+   ],
+   "options": [
+    {
+     "text": "拔掉电池重演",
+     "to": "x58_e4"
+    },
+    {
+     "text": "换座",
+     "to": "x58_s4"
+    }
+   ],
+   "who": "ex58_cell"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_w4",
+  "value": {
+   "text": [
+    "腐蚀液已回收。杯子和席签都在涸泉面前。熄灯试餐，清水落在杯底。每次试验前恢复原位。"
+   ],
+   "options": [
+    {
+     "text": "只把杯子移到空席",
+     "to": "x58_c4"
+    },
+    {
+     "text": "只把席签移到空席",
+     "to": "x58_t4"
+    },
+    {
+     "text": "拔出备用电池再熄灯",
+     "to": "x58_e4"
+    },
+    {
+     "text": "回到座位图",
+     "to": "x58_h4"
+    }
+   ],
+   "who": "ex58_base"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_c4",
+  "value": {
+   "text": [
+    "杯子在空席。水线仍在涸泉面前，把原来的桌布淋湿了。"
+   ],
+   "options": [
+    {
+     "text": "恢复原位，另试一次",
+     "to": "x58_w4"
+    },
+    {
+     "text": "记录杯子的结果",
+     "to": "x58_h12"
+    }
+   ],
+   "who": "ex58_cup"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_t4",
+  "value": {
+   "text": [
+    "涸泉没动，杯子也没动。喷口绕过她，把清水浇在空席的牌子上。"
+   ],
+   "options": [
+    {
+     "text": "把席签放回，再次核对",
+     "to": "x58_t24"
+    },
+    {
+     "text": "暂不记录",
+     "to": "x58_w4"
+    }
+   ],
+   "who": "ex58_tag"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_t24",
+  "value": {
+   "text": [
+    "水线回到原杯。"
+   ],
+   "options": [
+    {
+     "text": "记录水线",
+     "to": "x58_h6"
+    }
+   ],
+   "who": "ex58_base"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_e4",
+  "value": {
+   "text": [
+    "电池拔下，主灯断电。餐臂停住。"
+   ],
+   "options": [
+    {
+     "text": "保持黑暗，只接回电池",
+     "to": "x58_e24"
+    },
+    {
+     "text": "还原现场",
+     "to": "x58_h4"
+    }
+   ],
+   "who": "ex58_off"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_e24",
+  "value": {
+   "text": [
+    "餐臂重新送水，验毒灯仍然黑着。两个装置的电路是分开的。"
+   ],
+   "options": [
+    {
+     "text": "记录电源",
+     "to": "x58_h4"
+    }
+   ],
+   "who": "ex58_cell"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_h5",
+  "value": {
+   "text": [
+    "回放已暂停。大厅的灯连着验毒器。\n◆断扣   ◇席签   ◆电源   ◇杯子"
+   ],
+   "options": [
+    {
+     "text": "换到目击者的座位",
+     "to": "x58_s5"
+    },
+    {
+     "text": "用清水检查斟酒臂",
+     "to": "x58_w5"
+    },
+    {
+     "text": "核对证据，准备公放",
+     "to": "x58_todo5"
+    },
+    {
+     "text": "退出推演"
+    }
+   ],
+   "who": "ex58_hall"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_todo5",
+  "value": {
+   "text": [
+    "现在公放，会有人问我们凭什么。保持杯子原位，只换一样东西试试。"
+   ],
+   "options": [
+    {
+     "text": "再试一次",
+     "to": "x58_h5"
+    }
+   ],
+   "who": "sande"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_s5",
+  "value": {
+   "text": [
+    "屏风后是总闸。罗莎离席。其余四席都有录像，能用现场模型还原反光。"
+   ],
+   "options": [
+    {
+     "text": "坐奥蕾的位置",
+     "to": "x58_a5"
+    },
+    {
+     "text": "坐涸泉的位置",
+     "to": "x58_j5"
+    },
+    {
+     "text": "坐夷则的位置",
+     "to": "x58_k5"
+    },
+    {
+     "text": "坐维尔嘉的位置",
+     "to": "x58_v5"
+    },
+    {
+     "text": "站起来",
+     "to": "x58_h5"
+    }
+   ],
+   "who": "ex58_hall"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_a5",
+  "value": {
+   "text": [
+    "应急灯迎面照来。你看见一只手举起，听见闸响。屏风后面只有一片黑。"
+   ],
+   "options": [
+    {
+     "text": "把回放停在闸响前",
+     "to": "x58_a25"
+    },
+    {
+     "text": "换座",
+     "to": "x58_s5"
+    }
+   ],
+   "who": "ex58_blind"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_a25",
+  "value": {
+   "text": [
+    "我看见吊坠了……那只手在桌边。请把“我看见他拉闸”从记录里划掉。"
+   ],
+   "options": [
+    {
+     "text": "去看祭司的手",
+     "to": "x58_k5"
+    },
+    {
+     "text": "换座",
+     "to": "x58_s5"
+    }
+   ],
+   "who": "guild"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_j5",
+  "value": {
+   "text": [
+    "你背对开关。弧面银壶里有一点光，壶把压着一条细细的暗纹。"
+   ],
+   "options": [
+    {
+     "text": "转动壶把，让反光越过屏风",
+     "to": "x58_m5"
+    },
+    {
+     "text": "移走银壶",
+     "to": "x58_j25"
+    },
+    {
+     "text": "换座",
+     "to": "x58_s5"
+    }
+   ],
+   "who": "ex58_jar"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_j25",
+  "value": {
+   "text": [
+    "壶拿走，手也跟着没了。你刚看见的是桌边的人，还是身后的倒影？"
+   ],
+   "options": [
+    {
+     "text": "把壶放回去",
+     "to": "x58_j5"
+    },
+    {
+     "text": "换座",
+     "to": "x58_s5"
+    }
+   ],
+   "who": "sande"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_m5",
+  "value": {
+   "text": [
+    "光斑扫过总闸。一截袖口挂住齿槽，方形亮片崩开，一半还在闸上。"
+   ],
+   "options": [
+    {
+     "text": "取出碎片，调出入场时的袖口影像",
+     "to": "x58_b5"
+    },
+    {
+     "text": "先移开壶验证",
+     "to": "x58_j25"
+    }
+   ],
+   "who": "ex58_mirror"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_b5",
+  "value": {
+   "text": [
+    "入场时，罗莎袖口有颗补过的方扣。她回桌后只剩半枚。叠上碎片，连补线都接上了。"
+   ],
+   "options": [
+    {
+     "text": "记下断口",
+     "to": "x58_h5"
+    }
+   ],
+   "who": "ex58_cut"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_k5",
+  "value": {
+   "text": [
+    "你抬起腕绳。液滴从上方斜穿绳结，落到倒扣的杯底。闸在你够不到的地方。"
+   ],
+   "options": [
+    {
+     "text": "沿液滴查喷口",
+     "to": "x58_w5"
+    },
+    {
+     "text": "换座",
+     "to": "x58_s5"
+    }
+   ],
+   "who": "ex58_priest"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_v5",
+  "value": {
+   "text": [
+    "验毒灯熄灭，桌下电池却还在亮。餐臂转过来，送菜车挡住了杯口。"
+   ],
+   "options": [
+    {
+     "text": "拔掉电池重演",
+     "to": "x58_e5"
+    },
+    {
+     "text": "换座",
+     "to": "x58_s5"
+    }
+   ],
+   "who": "ex58_cell"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_w5",
+  "value": {
+   "text": [
+    "腐蚀液已回收。杯子和席签都在涸泉面前。熄灯试餐，清水落在杯底。每次试验前恢复原位。"
+   ],
+   "options": [
+    {
+     "text": "只把杯子移到空席",
+     "to": "x58_c5"
+    },
+    {
+     "text": "只把席签移到空席",
+     "to": "x58_t5"
+    },
+    {
+     "text": "拔出备用电池再熄灯",
+     "to": "x58_e5"
+    },
+    {
+     "text": "回到座位图",
+     "to": "x58_h5"
+    }
+   ],
+   "who": "ex58_base"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_c5",
+  "value": {
+   "text": [
+    "杯子在空席。水线仍在涸泉面前，把原来的桌布淋湿了。"
+   ],
+   "options": [
+    {
+     "text": "恢复原位，另试一次",
+     "to": "x58_w5"
+    },
+    {
+     "text": "记录杯子的结果",
+     "to": "x58_h13"
+    }
+   ],
+   "who": "ex58_cup"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_t5",
+  "value": {
+   "text": [
+    "涸泉没动，杯子也没动。喷口绕过她，把清水浇在空席的牌子上。"
+   ],
+   "options": [
+    {
+     "text": "把席签放回，再次核对",
+     "to": "x58_t25"
+    },
+    {
+     "text": "暂不记录",
+     "to": "x58_w5"
+    }
+   ],
+   "who": "ex58_tag"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_t25",
+  "value": {
+   "text": [
+    "水线回到原杯。"
+   ],
+   "options": [
+    {
+     "text": "记录水线",
+     "to": "x58_h7"
+    }
+   ],
+   "who": "ex58_base"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_e5",
+  "value": {
+   "text": [
+    "电池拔下，主灯断电。餐臂停住。"
+   ],
+   "options": [
+    {
+     "text": "保持黑暗，只接回电池",
+     "to": "x58_e25"
+    },
+    {
+     "text": "还原现场",
+     "to": "x58_h5"
+    }
+   ],
+   "who": "ex58_off"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_e25",
+  "value": {
+   "text": [
+    "餐臂重新送水，验毒灯仍然黑着。两个装置的电路是分开的。"
+   ],
+   "options": [
+    {
+     "text": "记录电源",
+     "to": "x58_h5"
+    }
+   ],
+   "who": "ex58_cell"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_h6",
+  "value": {
+   "text": [
+    "回放已暂停。大厅的灯连着验毒器。\n◇断扣   ◆席签   ◆电源   ◇杯子"
+   ],
+   "options": [
+    {
+     "text": "换到目击者的座位",
+     "to": "x58_s6"
+    },
+    {
+     "text": "用清水检查斟酒臂",
+     "to": "x58_w6"
+    },
+    {
+     "text": "核对证据，准备公放",
+     "to": "x58_todo6"
+    },
+    {
+     "text": "退出推演"
+    }
+   ],
+   "who": "ex58_hall"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_todo6",
+  "value": {
+   "text": [
+    "现在公放，会有人问我们凭什么。把壶转向总闸，找出能拿在手里的东西。"
+   ],
+   "options": [
+    {
+     "text": "再试一次",
+     "to": "x58_h6"
+    }
+   ],
+   "who": "sande"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_s6",
+  "value": {
+   "text": [
+    "屏风后是总闸。罗莎离席。其余四席都有录像，能用现场模型还原反光。"
+   ],
+   "options": [
+    {
+     "text": "坐奥蕾的位置",
+     "to": "x58_a6"
+    },
+    {
+     "text": "坐涸泉的位置",
+     "to": "x58_j6"
+    },
+    {
+     "text": "坐夷则的位置",
+     "to": "x58_k6"
+    },
+    {
+     "text": "坐维尔嘉的位置",
+     "to": "x58_v6"
+    },
+    {
+     "text": "站起来",
+     "to": "x58_h6"
+    }
+   ],
+   "who": "ex58_hall"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_a6",
+  "value": {
+   "text": [
+    "应急灯迎面照来。你看见一只手举起，听见闸响。屏风后面只有一片黑。"
+   ],
+   "options": [
+    {
+     "text": "把回放停在闸响前",
+     "to": "x58_a26"
+    },
+    {
+     "text": "换座",
+     "to": "x58_s6"
+    }
+   ],
+   "who": "ex58_blind"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_a26",
+  "value": {
+   "text": [
+    "我看见吊坠了……那只手在桌边。请把“我看见他拉闸”从记录里划掉。"
+   ],
+   "options": [
+    {
+     "text": "去看祭司的手",
+     "to": "x58_k6"
+    },
+    {
+     "text": "换座",
+     "to": "x58_s6"
+    }
+   ],
+   "who": "guild"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_j6",
+  "value": {
+   "text": [
+    "你背对开关。弧面银壶里有一点光，壶把压着一条细细的暗纹。"
+   ],
+   "options": [
+    {
+     "text": "转动壶把，让反光越过屏风",
+     "to": "x58_m6"
+    },
+    {
+     "text": "移走银壶",
+     "to": "x58_j26"
+    },
+    {
+     "text": "换座",
+     "to": "x58_s6"
+    }
+   ],
+   "who": "ex58_jar"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_j26",
+  "value": {
+   "text": [
+    "壶拿走，手也跟着没了。你刚看见的是桌边的人，还是身后的倒影？"
+   ],
+   "options": [
+    {
+     "text": "把壶放回去",
+     "to": "x58_j6"
+    },
+    {
+     "text": "换座",
+     "to": "x58_s6"
+    }
+   ],
+   "who": "sande"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_m6",
+  "value": {
+   "text": [
+    "光斑扫过总闸。一截袖口挂住齿槽，方形亮片崩开，一半还在闸上。"
+   ],
+   "options": [
+    {
+     "text": "取出碎片，调出入场时的袖口影像",
+     "to": "x58_b6"
+    },
+    {
+     "text": "先移开壶验证",
+     "to": "x58_j26"
+    }
+   ],
+   "who": "ex58_mirror"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_b6",
+  "value": {
+   "text": [
+    "入场时，罗莎袖口有颗补过的方扣。她回桌后只剩半枚。叠上碎片，连补线都接上了。"
+   ],
+   "options": [
+    {
+     "text": "记下断口",
+     "to": "x58_h7"
+    }
+   ],
+   "who": "ex58_cut"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_k6",
+  "value": {
+   "text": [
+    "你抬起腕绳。液滴从上方斜穿绳结，落到倒扣的杯底。闸在你够不到的地方。"
+   ],
+   "options": [
+    {
+     "text": "沿液滴查喷口",
+     "to": "x58_w6"
+    },
+    {
+     "text": "换座",
+     "to": "x58_s6"
+    }
+   ],
+   "who": "ex58_priest"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_v6",
+  "value": {
+   "text": [
+    "验毒灯熄灭，桌下电池却还在亮。餐臂转过来，送菜车挡住了杯口。"
+   ],
+   "options": [
+    {
+     "text": "拔掉电池重演",
+     "to": "x58_e6"
+    },
+    {
+     "text": "换座",
+     "to": "x58_s6"
+    }
+   ],
+   "who": "ex58_cell"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_w6",
+  "value": {
+   "text": [
+    "腐蚀液已回收。杯子和席签都在涸泉面前。熄灯试餐，清水落在杯底。每次试验前恢复原位。"
+   ],
+   "options": [
+    {
+     "text": "只把杯子移到空席",
+     "to": "x58_c6"
+    },
+    {
+     "text": "只把席签移到空席",
+     "to": "x58_t6"
+    },
+    {
+     "text": "拔出备用电池再熄灯",
+     "to": "x58_e6"
+    },
+    {
+     "text": "回到座位图",
+     "to": "x58_h6"
+    }
+   ],
+   "who": "ex58_base"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_c6",
+  "value": {
+   "text": [
+    "杯子在空席。水线仍在涸泉面前，把原来的桌布淋湿了。"
+   ],
+   "options": [
+    {
+     "text": "恢复原位，另试一次",
+     "to": "x58_w6"
+    },
+    {
+     "text": "记录杯子的结果",
+     "to": "x58_h14"
+    }
+   ],
+   "who": "ex58_cup"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_t6",
+  "value": {
+   "text": [
+    "涸泉没动，杯子也没动。喷口绕过她，把清水浇在空席的牌子上。"
+   ],
+   "options": [
+    {
+     "text": "把席签放回，再次核对",
+     "to": "x58_t26"
+    },
+    {
+     "text": "暂不记录",
+     "to": "x58_w6"
+    }
+   ],
+   "who": "ex58_tag"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_t26",
+  "value": {
+   "text": [
+    "水线回到原杯。"
+   ],
+   "options": [
+    {
+     "text": "记录水线",
+     "to": "x58_h6"
+    }
+   ],
+   "who": "ex58_base"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_e6",
+  "value": {
+   "text": [
+    "电池拔下，主灯断电。餐臂停住。"
+   ],
+   "options": [
+    {
+     "text": "保持黑暗，只接回电池",
+     "to": "x58_e26"
+    },
+    {
+     "text": "还原现场",
+     "to": "x58_h6"
+    }
+   ],
+   "who": "ex58_off"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_e26",
+  "value": {
+   "text": [
+    "餐臂重新送水，验毒灯仍然黑着。两个装置的电路是分开的。"
+   ],
+   "options": [
+    {
+     "text": "记录电源",
+     "to": "x58_h6"
+    }
+   ],
+   "who": "ex58_cell"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_h7",
+  "value": {
+   "text": [
+    "回放已暂停。大厅的灯连着验毒器。\n◆断扣   ◆席签   ◆电源   ◇杯子"
+   ],
+   "options": [
+    {
+     "text": "换到目击者的座位",
+     "to": "x58_s7"
+    },
+    {
+     "text": "用清水检查斟酒臂",
+     "to": "x58_w7"
+    },
+    {
+     "text": "核对证据，准备公放",
+     "to": "x58_todo7"
+    },
+    {
+     "text": "退出推演"
+    }
+   ],
+   "who": "ex58_hall"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_todo7",
+  "value": {
+   "text": [
+    "现在公放，会有人问我们凭什么。把杯子放到空座，牌子留着。看看水落在哪儿。"
+   ],
+   "options": [
+    {
+     "text": "再试一次",
+     "to": "x58_h7"
+    }
+   ],
+   "who": "sande"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_s7",
+  "value": {
+   "text": [
+    "屏风后是总闸。罗莎离席。其余四席都有录像，能用现场模型还原反光。"
+   ],
+   "options": [
+    {
+     "text": "坐奥蕾的位置",
+     "to": "x58_a7"
+    },
+    {
+     "text": "坐涸泉的位置",
+     "to": "x58_j7"
+    },
+    {
+     "text": "坐夷则的位置",
+     "to": "x58_k7"
+    },
+    {
+     "text": "坐维尔嘉的位置",
+     "to": "x58_v7"
+    },
+    {
+     "text": "站起来",
+     "to": "x58_h7"
+    }
+   ],
+   "who": "ex58_hall"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_a7",
+  "value": {
+   "text": [
+    "应急灯迎面照来。你看见一只手举起，听见闸响。屏风后面只有一片黑。"
+   ],
+   "options": [
+    {
+     "text": "把回放停在闸响前",
+     "to": "x58_a27"
+    },
+    {
+     "text": "换座",
+     "to": "x58_s7"
+    }
+   ],
+   "who": "ex58_blind"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_a27",
+  "value": {
+   "text": [
+    "我看见吊坠了……那只手在桌边。请把“我看见他拉闸”从记录里划掉。"
+   ],
+   "options": [
+    {
+     "text": "去看祭司的手",
+     "to": "x58_k7"
+    },
+    {
+     "text": "换座",
+     "to": "x58_s7"
+    }
+   ],
+   "who": "guild"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_j7",
+  "value": {
+   "text": [
+    "你背对开关。弧面银壶里有一点光，壶把压着一条细细的暗纹。"
+   ],
+   "options": [
+    {
+     "text": "转动壶把，让反光越过屏风",
+     "to": "x58_m7"
+    },
+    {
+     "text": "移走银壶",
+     "to": "x58_j27"
+    },
+    {
+     "text": "换座",
+     "to": "x58_s7"
+    }
+   ],
+   "who": "ex58_jar"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_j27",
+  "value": {
+   "text": [
+    "壶拿走，手也跟着没了。你刚看见的是桌边的人，还是身后的倒影？"
+   ],
+   "options": [
+    {
+     "text": "把壶放回去",
+     "to": "x58_j7"
+    },
+    {
+     "text": "换座",
+     "to": "x58_s7"
+    }
+   ],
+   "who": "sande"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_m7",
+  "value": {
+   "text": [
+    "光斑扫过总闸。一截袖口挂住齿槽，方形亮片崩开，一半还在闸上。"
+   ],
+   "options": [
+    {
+     "text": "取出碎片，调出入场时的袖口影像",
+     "to": "x58_b7"
+    },
+    {
+     "text": "先移开壶验证",
+     "to": "x58_j27"
+    }
+   ],
+   "who": "ex58_mirror"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_b7",
+  "value": {
+   "text": [
+    "入场时，罗莎袖口有颗补过的方扣。她回桌后只剩半枚。叠上碎片，连补线都接上了。"
+   ],
+   "options": [
+    {
+     "text": "记下断口",
+     "to": "x58_h7"
+    }
+   ],
+   "who": "ex58_cut"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_k7",
+  "value": {
+   "text": [
+    "你抬起腕绳。液滴从上方斜穿绳结，落到倒扣的杯底。闸在你够不到的地方。"
+   ],
+   "options": [
+    {
+     "text": "沿液滴查喷口",
+     "to": "x58_w7"
+    },
+    {
+     "text": "换座",
+     "to": "x58_s7"
+    }
+   ],
+   "who": "ex58_priest"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_v7",
+  "value": {
+   "text": [
+    "验毒灯熄灭，桌下电池却还在亮。餐臂转过来，送菜车挡住了杯口。"
+   ],
+   "options": [
+    {
+     "text": "拔掉电池重演",
+     "to": "x58_e7"
+    },
+    {
+     "text": "换座",
+     "to": "x58_s7"
+    }
+   ],
+   "who": "ex58_cell"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_w7",
+  "value": {
+   "text": [
+    "腐蚀液已回收。杯子和席签都在涸泉面前。熄灯试餐，清水落在杯底。每次试验前恢复原位。"
+   ],
+   "options": [
+    {
+     "text": "只把杯子移到空席",
+     "to": "x58_c7"
+    },
+    {
+     "text": "只把席签移到空席",
+     "to": "x58_t7"
+    },
+    {
+     "text": "拔出备用电池再熄灯",
+     "to": "x58_e7"
+    },
+    {
+     "text": "回到座位图",
+     "to": "x58_h7"
+    }
+   ],
+   "who": "ex58_base"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_c7",
+  "value": {
+   "text": [
+    "杯子在空席。水线仍在涸泉面前，把原来的桌布淋湿了。"
+   ],
+   "options": [
+    {
+     "text": "恢复原位，另试一次",
+     "to": "x58_w7"
+    },
+    {
+     "text": "记录杯子的结果",
+     "to": "x58_h15"
+    }
+   ],
+   "who": "ex58_cup"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_t7",
+  "value": {
+   "text": [
+    "涸泉没动，杯子也没动。喷口绕过她，把清水浇在空席的牌子上。"
+   ],
+   "options": [
+    {
+     "text": "把席签放回，再次核对",
+     "to": "x58_t27"
+    },
+    {
+     "text": "暂不记录",
+     "to": "x58_w7"
+    }
+   ],
+   "who": "ex58_tag"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_t27",
+  "value": {
+   "text": [
+    "水线回到原杯。"
+   ],
+   "options": [
+    {
+     "text": "记录水线",
+     "to": "x58_h7"
+    }
+   ],
+   "who": "ex58_base"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_e7",
+  "value": {
+   "text": [
+    "电池拔下，主灯断电。餐臂停住。"
+   ],
+   "options": [
+    {
+     "text": "保持黑暗，只接回电池",
+     "to": "x58_e27"
+    },
+    {
+     "text": "还原现场",
+     "to": "x58_h7"
+    }
+   ],
+   "who": "ex58_off"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_e27",
+  "value": {
+   "text": [
+    "餐臂重新送水，验毒灯仍然黑着。两个装置的电路是分开的。"
+   ],
+   "options": [
+    {
+     "text": "记录电源",
+     "to": "x58_h7"
+    }
+   ],
+   "who": "ex58_cell"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_h8",
+  "value": {
+   "text": [
+    "回放已暂停。大厅的灯连着验毒器。\n◇断扣   ◇席签   ◇电源   ◆杯子"
+   ],
+   "options": [
+    {
+     "text": "换到目击者的座位",
+     "to": "x58_s8"
+    },
+    {
+     "text": "用清水检查斟酒臂",
+     "to": "x58_w8"
+    },
+    {
+     "text": "核对证据，准备公放",
+     "to": "x58_todo8"
+    },
+    {
+     "text": "退出推演"
+    }
+   ],
+   "who": "ex58_hall"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_todo8",
+  "value": {
+   "text": [
+    "现在公放，会有人问我们凭什么。把壶转向总闸，找出能拿在手里的东西。"
+   ],
+   "options": [
+    {
+     "text": "再试一次",
+     "to": "x58_h8"
+    }
+   ],
+   "who": "sande"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_s8",
+  "value": {
+   "text": [
+    "屏风后是总闸。罗莎离席。其余四席都有录像，能用现场模型还原反光。"
+   ],
+   "options": [
+    {
+     "text": "坐奥蕾的位置",
+     "to": "x58_a8"
+    },
+    {
+     "text": "坐涸泉的位置",
+     "to": "x58_j8"
+    },
+    {
+     "text": "坐夷则的位置",
+     "to": "x58_k8"
+    },
+    {
+     "text": "坐维尔嘉的位置",
+     "to": "x58_v8"
+    },
+    {
+     "text": "站起来",
+     "to": "x58_h8"
+    }
+   ],
+   "who": "ex58_hall"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_a8",
+  "value": {
+   "text": [
+    "应急灯迎面照来。你看见一只手举起，听见闸响。屏风后面只有一片黑。"
+   ],
+   "options": [
+    {
+     "text": "把回放停在闸响前",
+     "to": "x58_a28"
+    },
+    {
+     "text": "换座",
+     "to": "x58_s8"
+    }
+   ],
+   "who": "ex58_blind"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_a28",
+  "value": {
+   "text": [
+    "我看见吊坠了……那只手在桌边。请把“我看见他拉闸”从记录里划掉。"
+   ],
+   "options": [
+    {
+     "text": "去看祭司的手",
+     "to": "x58_k8"
+    },
+    {
+     "text": "换座",
+     "to": "x58_s8"
+    }
+   ],
+   "who": "guild"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_j8",
+  "value": {
+   "text": [
+    "你背对开关。弧面银壶里有一点光，壶把压着一条细细的暗纹。"
+   ],
+   "options": [
+    {
+     "text": "转动壶把，让反光越过屏风",
+     "to": "x58_m8"
+    },
+    {
+     "text": "移走银壶",
+     "to": "x58_j28"
+    },
+    {
+     "text": "换座",
+     "to": "x58_s8"
+    }
+   ],
+   "who": "ex58_jar"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_j28",
+  "value": {
+   "text": [
+    "壶拿走，手也跟着没了。你刚看见的是桌边的人，还是身后的倒影？"
+   ],
+   "options": [
+    {
+     "text": "把壶放回去",
+     "to": "x58_j8"
+    },
+    {
+     "text": "换座",
+     "to": "x58_s8"
+    }
+   ],
+   "who": "sande"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_m8",
+  "value": {
+   "text": [
+    "光斑扫过总闸。一截袖口挂住齿槽，方形亮片崩开，一半还在闸上。"
+   ],
+   "options": [
+    {
+     "text": "取出碎片，调出入场时的袖口影像",
+     "to": "x58_b8"
+    },
+    {
+     "text": "先移开壶验证",
+     "to": "x58_j28"
+    }
+   ],
+   "who": "ex58_mirror"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_b8",
+  "value": {
+   "text": [
+    "入场时，罗莎袖口有颗补过的方扣。她回桌后只剩半枚。叠上碎片，连补线都接上了。"
+   ],
+   "options": [
+    {
+     "text": "记下断口",
+     "to": "x58_h9"
+    }
+   ],
+   "who": "ex58_cut"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_k8",
+  "value": {
+   "text": [
+    "你抬起腕绳。液滴从上方斜穿绳结，落到倒扣的杯底。闸在你够不到的地方。"
+   ],
+   "options": [
+    {
+     "text": "沿液滴查喷口",
+     "to": "x58_w8"
+    },
+    {
+     "text": "换座",
+     "to": "x58_s8"
+    }
+   ],
+   "who": "ex58_priest"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_v8",
+  "value": {
+   "text": [
+    "验毒灯熄灭，桌下电池却还在亮。餐臂转过来，送菜车挡住了杯口。"
+   ],
+   "options": [
+    {
+     "text": "拔掉电池重演",
+     "to": "x58_e8"
+    },
+    {
+     "text": "换座",
+     "to": "x58_s8"
+    }
+   ],
+   "who": "ex58_cell"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_w8",
+  "value": {
+   "text": [
+    "腐蚀液已回收。杯子和席签都在涸泉面前。熄灯试餐，清水落在杯底。每次试验前恢复原位。"
+   ],
+   "options": [
+    {
+     "text": "只把杯子移到空席",
+     "to": "x58_c8"
+    },
+    {
+     "text": "只把席签移到空席",
+     "to": "x58_t8"
+    },
+    {
+     "text": "拔出备用电池再熄灯",
+     "to": "x58_e8"
+    },
+    {
+     "text": "回到座位图",
+     "to": "x58_h8"
+    }
+   ],
+   "who": "ex58_base"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_c8",
+  "value": {
+   "text": [
+    "杯子在空席。水线仍在涸泉面前，把原来的桌布淋湿了。"
+   ],
+   "options": [
+    {
+     "text": "恢复原位，另试一次",
+     "to": "x58_w8"
+    },
+    {
+     "text": "记录杯子的结果",
+     "to": "x58_h8"
+    }
+   ],
+   "who": "ex58_cup"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_t8",
+  "value": {
+   "text": [
+    "涸泉没动，杯子也没动。喷口绕过她，把清水浇在空席的牌子上。"
+   ],
+   "options": [
+    {
+     "text": "把席签放回，再次核对",
+     "to": "x58_t28"
+    },
+    {
+     "text": "暂不记录",
+     "to": "x58_w8"
+    }
+   ],
+   "who": "ex58_tag"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_t28",
+  "value": {
+   "text": [
+    "水线回到原杯。"
+   ],
+   "options": [
+    {
+     "text": "记录水线",
+     "to": "x58_h10"
+    }
+   ],
+   "who": "ex58_base"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_e8",
+  "value": {
+   "text": [
+    "电池拔下，主灯断电。餐臂停住。"
+   ],
+   "options": [
+    {
+     "text": "保持黑暗，只接回电池",
+     "to": "x58_e28"
+    },
+    {
+     "text": "还原现场",
+     "to": "x58_h8"
+    }
+   ],
+   "who": "ex58_off"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_e28",
+  "value": {
+   "text": [
+    "餐臂重新送水，验毒灯仍然黑着。两个装置的电路是分开的。"
+   ],
+   "options": [
+    {
+     "text": "记录电源",
+     "to": "x58_h12"
+    }
+   ],
+   "who": "ex58_cell"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_h9",
+  "value": {
+   "text": [
+    "回放已暂停。大厅的灯连着验毒器。\n◆断扣   ◇席签   ◇电源   ◆杯子"
+   ],
+   "options": [
+    {
+     "text": "换到目击者的座位",
+     "to": "x58_s9"
+    },
+    {
+     "text": "用清水检查斟酒臂",
+     "to": "x58_w9"
+    },
+    {
+     "text": "核对证据，准备公放",
+     "to": "x58_todo9"
+    },
+    {
+     "text": "退出推演"
+    }
+   ],
+   "who": "ex58_hall"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_todo9",
+  "value": {
+   "text": [
+    "现在公放，会有人问我们凭什么。保持杯子原位，只换一样东西试试。"
+   ],
+   "options": [
+    {
+     "text": "再试一次",
+     "to": "x58_h9"
+    }
+   ],
+   "who": "sande"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_s9",
+  "value": {
+   "text": [
+    "屏风后是总闸。罗莎离席。其余四席都有录像，能用现场模型还原反光。"
+   ],
+   "options": [
+    {
+     "text": "坐奥蕾的位置",
+     "to": "x58_a9"
+    },
+    {
+     "text": "坐涸泉的位置",
+     "to": "x58_j9"
+    },
+    {
+     "text": "坐夷则的位置",
+     "to": "x58_k9"
+    },
+    {
+     "text": "坐维尔嘉的位置",
+     "to": "x58_v9"
+    },
+    {
+     "text": "站起来",
+     "to": "x58_h9"
+    }
+   ],
+   "who": "ex58_hall"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_a9",
+  "value": {
+   "text": [
+    "应急灯迎面照来。你看见一只手举起，听见闸响。屏风后面只有一片黑。"
+   ],
+   "options": [
+    {
+     "text": "把回放停在闸响前",
+     "to": "x58_a29"
+    },
+    {
+     "text": "换座",
+     "to": "x58_s9"
+    }
+   ],
+   "who": "ex58_blind"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_a29",
+  "value": {
+   "text": [
+    "我看见吊坠了……那只手在桌边。请把“我看见他拉闸”从记录里划掉。"
+   ],
+   "options": [
+    {
+     "text": "去看祭司的手",
+     "to": "x58_k9"
+    },
+    {
+     "text": "换座",
+     "to": "x58_s9"
+    }
+   ],
+   "who": "guild"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_j9",
+  "value": {
+   "text": [
+    "你背对开关。弧面银壶里有一点光，壶把压着一条细细的暗纹。"
+   ],
+   "options": [
+    {
+     "text": "转动壶把，让反光越过屏风",
+     "to": "x58_m9"
+    },
+    {
+     "text": "移走银壶",
+     "to": "x58_j29"
+    },
+    {
+     "text": "换座",
+     "to": "x58_s9"
+    }
+   ],
+   "who": "ex58_jar"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_j29",
+  "value": {
+   "text": [
+    "壶拿走，手也跟着没了。你刚看见的是桌边的人，还是身后的倒影？"
+   ],
+   "options": [
+    {
+     "text": "把壶放回去",
+     "to": "x58_j9"
+    },
+    {
+     "text": "换座",
+     "to": "x58_s9"
+    }
+   ],
+   "who": "sande"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_m9",
+  "value": {
+   "text": [
+    "光斑扫过总闸。一截袖口挂住齿槽，方形亮片崩开，一半还在闸上。"
+   ],
+   "options": [
+    {
+     "text": "取出碎片，调出入场时的袖口影像",
+     "to": "x58_b9"
+    },
+    {
+     "text": "先移开壶验证",
+     "to": "x58_j29"
+    }
+   ],
+   "who": "ex58_mirror"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_b9",
+  "value": {
+   "text": [
+    "入场时，罗莎袖口有颗补过的方扣。她回桌后只剩半枚。叠上碎片，连补线都接上了。"
+   ],
+   "options": [
+    {
+     "text": "记下断口",
+     "to": "x58_h9"
+    }
+   ],
+   "who": "ex58_cut"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_k9",
+  "value": {
+   "text": [
+    "你抬起腕绳。液滴从上方斜穿绳结，落到倒扣的杯底。闸在你够不到的地方。"
+   ],
+   "options": [
+    {
+     "text": "沿液滴查喷口",
+     "to": "x58_w9"
+    },
+    {
+     "text": "换座",
+     "to": "x58_s9"
+    }
+   ],
+   "who": "ex58_priest"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_v9",
+  "value": {
+   "text": [
+    "验毒灯熄灭，桌下电池却还在亮。餐臂转过来，送菜车挡住了杯口。"
+   ],
+   "options": [
+    {
+     "text": "拔掉电池重演",
+     "to": "x58_e9"
+    },
+    {
+     "text": "换座",
+     "to": "x58_s9"
+    }
+   ],
+   "who": "ex58_cell"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_w9",
+  "value": {
+   "text": [
+    "腐蚀液已回收。杯子和席签都在涸泉面前。熄灯试餐，清水落在杯底。每次试验前恢复原位。"
+   ],
+   "options": [
+    {
+     "text": "只把杯子移到空席",
+     "to": "x58_c9"
+    },
+    {
+     "text": "只把席签移到空席",
+     "to": "x58_t9"
+    },
+    {
+     "text": "拔出备用电池再熄灯",
+     "to": "x58_e9"
+    },
+    {
+     "text": "回到座位图",
+     "to": "x58_h9"
+    }
+   ],
+   "who": "ex58_base"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_c9",
+  "value": {
+   "text": [
+    "杯子在空席。水线仍在涸泉面前，把原来的桌布淋湿了。"
+   ],
+   "options": [
+    {
+     "text": "恢复原位，另试一次",
+     "to": "x58_w9"
+    },
+    {
+     "text": "记录杯子的结果",
+     "to": "x58_h9"
+    }
+   ],
+   "who": "ex58_cup"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_t9",
+  "value": {
+   "text": [
+    "涸泉没动，杯子也没动。喷口绕过她，把清水浇在空席的牌子上。"
+   ],
+   "options": [
+    {
+     "text": "把席签放回，再次核对",
+     "to": "x58_t29"
+    },
+    {
+     "text": "暂不记录",
+     "to": "x58_w9"
+    }
+   ],
+   "who": "ex58_tag"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_t29",
+  "value": {
+   "text": [
+    "水线回到原杯。"
+   ],
+   "options": [
+    {
+     "text": "记录水线",
+     "to": "x58_h11"
+    }
+   ],
+   "who": "ex58_base"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_e9",
+  "value": {
+   "text": [
+    "电池拔下，主灯断电。餐臂停住。"
+   ],
+   "options": [
+    {
+     "text": "保持黑暗，只接回电池",
+     "to": "x58_e29"
+    },
+    {
+     "text": "还原现场",
+     "to": "x58_h9"
+    }
+   ],
+   "who": "ex58_off"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_e29",
+  "value": {
+   "text": [
+    "餐臂重新送水，验毒灯仍然黑着。两个装置的电路是分开的。"
+   ],
+   "options": [
+    {
+     "text": "记录电源",
+     "to": "x58_h13"
+    }
+   ],
+   "who": "ex58_cell"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_h10",
+  "value": {
+   "text": [
+    "回放已暂停。大厅的灯连着验毒器。\n◇断扣   ◆席签   ◇电源   ◆杯子"
+   ],
+   "options": [
+    {
+     "text": "换到目击者的座位",
+     "to": "x58_s10"
+    },
+    {
+     "text": "用清水检查斟酒臂",
+     "to": "x58_w10"
+    },
+    {
+     "text": "核对证据，准备公放",
+     "to": "x58_todo10"
+    },
+    {
+     "text": "退出推演"
+    }
+   ],
+   "who": "ex58_hall"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_todo10",
+  "value": {
+   "text": [
+    "现在公放，会有人问我们凭什么。把壶转向总闸，找出能拿在手里的东西。"
+   ],
+   "options": [
+    {
+     "text": "再试一次",
+     "to": "x58_h10"
+    }
+   ],
+   "who": "sande"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_s10",
+  "value": {
+   "text": [
+    "屏风后是总闸。罗莎离席。其余四席都有录像，能用现场模型还原反光。"
+   ],
+   "options": [
+    {
+     "text": "坐奥蕾的位置",
+     "to": "x58_a10"
+    },
+    {
+     "text": "坐涸泉的位置",
+     "to": "x58_j10"
+    },
+    {
+     "text": "坐夷则的位置",
+     "to": "x58_k10"
+    },
+    {
+     "text": "坐维尔嘉的位置",
+     "to": "x58_v10"
+    },
+    {
+     "text": "站起来",
+     "to": "x58_h10"
+    }
+   ],
+   "who": "ex58_hall"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_a10",
+  "value": {
+   "text": [
+    "应急灯迎面照来。你看见一只手举起，听见闸响。屏风后面只有一片黑。"
+   ],
+   "options": [
+    {
+     "text": "把回放停在闸响前",
+     "to": "x58_a210"
+    },
+    {
+     "text": "换座",
+     "to": "x58_s10"
+    }
+   ],
+   "who": "ex58_blind"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_a210",
+  "value": {
+   "text": [
+    "我看见吊坠了……那只手在桌边。请把“我看见他拉闸”从记录里划掉。"
+   ],
+   "options": [
+    {
+     "text": "去看祭司的手",
+     "to": "x58_k10"
+    },
+    {
+     "text": "换座",
+     "to": "x58_s10"
+    }
+   ],
+   "who": "guild"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_j10",
+  "value": {
+   "text": [
+    "你背对开关。弧面银壶里有一点光，壶把压着一条细细的暗纹。"
+   ],
+   "options": [
+    {
+     "text": "转动壶把，让反光越过屏风",
+     "to": "x58_m10"
+    },
+    {
+     "text": "移走银壶",
+     "to": "x58_j210"
+    },
+    {
+     "text": "换座",
+     "to": "x58_s10"
+    }
+   ],
+   "who": "ex58_jar"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_j210",
+  "value": {
+   "text": [
+    "壶拿走，手也跟着没了。你刚看见的是桌边的人，还是身后的倒影？"
+   ],
+   "options": [
+    {
+     "text": "把壶放回去",
+     "to": "x58_j10"
+    },
+    {
+     "text": "换座",
+     "to": "x58_s10"
+    }
+   ],
+   "who": "sande"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_m10",
+  "value": {
+   "text": [
+    "光斑扫过总闸。一截袖口挂住齿槽，方形亮片崩开，一半还在闸上。"
+   ],
+   "options": [
+    {
+     "text": "取出碎片，调出入场时的袖口影像",
+     "to": "x58_b10"
+    },
+    {
+     "text": "先移开壶验证",
+     "to": "x58_j210"
+    }
+   ],
+   "who": "ex58_mirror"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_b10",
+  "value": {
+   "text": [
+    "入场时，罗莎袖口有颗补过的方扣。她回桌后只剩半枚。叠上碎片，连补线都接上了。"
+   ],
+   "options": [
+    {
+     "text": "记下断口",
+     "to": "x58_h11"
+    }
+   ],
+   "who": "ex58_cut"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_k10",
+  "value": {
+   "text": [
+    "你抬起腕绳。液滴从上方斜穿绳结，落到倒扣的杯底。闸在你够不到的地方。"
+   ],
+   "options": [
+    {
+     "text": "沿液滴查喷口",
+     "to": "x58_w10"
+    },
+    {
+     "text": "换座",
+     "to": "x58_s10"
+    }
+   ],
+   "who": "ex58_priest"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_v10",
+  "value": {
+   "text": [
+    "验毒灯熄灭，桌下电池却还在亮。餐臂转过来，送菜车挡住了杯口。"
+   ],
+   "options": [
+    {
+     "text": "拔掉电池重演",
+     "to": "x58_e10"
+    },
+    {
+     "text": "换座",
+     "to": "x58_s10"
+    }
+   ],
+   "who": "ex58_cell"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_w10",
+  "value": {
+   "text": [
+    "腐蚀液已回收。杯子和席签都在涸泉面前。熄灯试餐，清水落在杯底。每次试验前恢复原位。"
+   ],
+   "options": [
+    {
+     "text": "只把杯子移到空席",
+     "to": "x58_c10"
+    },
+    {
+     "text": "只把席签移到空席",
+     "to": "x58_t10"
+    },
+    {
+     "text": "拔出备用电池再熄灯",
+     "to": "x58_e10"
+    },
+    {
+     "text": "回到座位图",
+     "to": "x58_h10"
+    }
+   ],
+   "who": "ex58_base"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_c10",
+  "value": {
+   "text": [
+    "杯子在空席。水线仍在涸泉面前，把原来的桌布淋湿了。"
+   ],
+   "options": [
+    {
+     "text": "恢复原位，另试一次",
+     "to": "x58_w10"
+    },
+    {
+     "text": "记录杯子的结果",
+     "to": "x58_h10"
+    }
+   ],
+   "who": "ex58_cup"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_t10",
+  "value": {
+   "text": [
+    "涸泉没动，杯子也没动。喷口绕过她，把清水浇在空席的牌子上。"
+   ],
+   "options": [
+    {
+     "text": "把席签放回，再次核对",
+     "to": "x58_t210"
+    },
+    {
+     "text": "暂不记录",
+     "to": "x58_w10"
+    }
+   ],
+   "who": "ex58_tag"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_t210",
+  "value": {
+   "text": [
+    "水线回到原杯。"
+   ],
+   "options": [
+    {
+     "text": "记录水线",
+     "to": "x58_h10"
+    }
+   ],
+   "who": "ex58_base"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_e10",
+  "value": {
+   "text": [
+    "电池拔下，主灯断电。餐臂停住。"
+   ],
+   "options": [
+    {
+     "text": "保持黑暗，只接回电池",
+     "to": "x58_e210"
+    },
+    {
+     "text": "还原现场",
+     "to": "x58_h10"
+    }
+   ],
+   "who": "ex58_off"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_e210",
+  "value": {
+   "text": [
+    "餐臂重新送水，验毒灯仍然黑着。两个装置的电路是分开的。"
+   ],
+   "options": [
+    {
+     "text": "记录电源",
+     "to": "x58_h14"
+    }
+   ],
+   "who": "ex58_cell"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_h11",
+  "value": {
+   "text": [
+    "回放已暂停。大厅的灯连着验毒器。\n◆断扣   ◆席签   ◇电源   ◆杯子"
+   ],
+   "options": [
+    {
+     "text": "换到目击者的座位",
+     "to": "x58_s11"
+    },
+    {
+     "text": "用清水检查斟酒臂",
+     "to": "x58_w11"
+    },
+    {
+     "text": "核对证据，准备公放",
+     "to": "x58_todo11"
+    },
+    {
+     "text": "退出推演"
+    }
+   ],
+   "who": "ex58_hall"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_todo11",
+  "value": {
+   "text": [
+    "现在公放，会有人问我们凭什么。主灯已经灭了。餐臂从哪里取电？"
+   ],
+   "options": [
+    {
+     "text": "再试一次",
+     "to": "x58_h11"
+    }
+   ],
+   "who": "sande"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_s11",
+  "value": {
+   "text": [
+    "屏风后是总闸。罗莎离席。其余四席都有录像，能用现场模型还原反光。"
+   ],
+   "options": [
+    {
+     "text": "坐奥蕾的位置",
+     "to": "x58_a11"
+    },
+    {
+     "text": "坐涸泉的位置",
+     "to": "x58_j11"
+    },
+    {
+     "text": "坐夷则的位置",
+     "to": "x58_k11"
+    },
+    {
+     "text": "坐维尔嘉的位置",
+     "to": "x58_v11"
+    },
+    {
+     "text": "站起来",
+     "to": "x58_h11"
+    }
+   ],
+   "who": "ex58_hall"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_a11",
+  "value": {
+   "text": [
+    "应急灯迎面照来。你看见一只手举起，听见闸响。屏风后面只有一片黑。"
+   ],
+   "options": [
+    {
+     "text": "把回放停在闸响前",
+     "to": "x58_a211"
+    },
+    {
+     "text": "换座",
+     "to": "x58_s11"
+    }
+   ],
+   "who": "ex58_blind"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_a211",
+  "value": {
+   "text": [
+    "我看见吊坠了……那只手在桌边。请把“我看见他拉闸”从记录里划掉。"
+   ],
+   "options": [
+    {
+     "text": "去看祭司的手",
+     "to": "x58_k11"
+    },
+    {
+     "text": "换座",
+     "to": "x58_s11"
+    }
+   ],
+   "who": "guild"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_j11",
+  "value": {
+   "text": [
+    "你背对开关。弧面银壶里有一点光，壶把压着一条细细的暗纹。"
+   ],
+   "options": [
+    {
+     "text": "转动壶把，让反光越过屏风",
+     "to": "x58_m11"
+    },
+    {
+     "text": "移走银壶",
+     "to": "x58_j211"
+    },
+    {
+     "text": "换座",
+     "to": "x58_s11"
+    }
+   ],
+   "who": "ex58_jar"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_j211",
+  "value": {
+   "text": [
+    "壶拿走，手也跟着没了。你刚看见的是桌边的人，还是身后的倒影？"
+   ],
+   "options": [
+    {
+     "text": "把壶放回去",
+     "to": "x58_j11"
+    },
+    {
+     "text": "换座",
+     "to": "x58_s11"
+    }
+   ],
+   "who": "sande"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_m11",
+  "value": {
+   "text": [
+    "光斑扫过总闸。一截袖口挂住齿槽，方形亮片崩开，一半还在闸上。"
+   ],
+   "options": [
+    {
+     "text": "取出碎片，调出入场时的袖口影像",
+     "to": "x58_b11"
+    },
+    {
+     "text": "先移开壶验证",
+     "to": "x58_j211"
+    }
+   ],
+   "who": "ex58_mirror"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_b11",
+  "value": {
+   "text": [
+    "入场时，罗莎袖口有颗补过的方扣。她回桌后只剩半枚。叠上碎片，连补线都接上了。"
+   ],
+   "options": [
+    {
+     "text": "记下断口",
+     "to": "x58_h11"
+    }
+   ],
+   "who": "ex58_cut"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_k11",
+  "value": {
+   "text": [
+    "你抬起腕绳。液滴从上方斜穿绳结，落到倒扣的杯底。闸在你够不到的地方。"
+   ],
+   "options": [
+    {
+     "text": "沿液滴查喷口",
+     "to": "x58_w11"
+    },
+    {
+     "text": "换座",
+     "to": "x58_s11"
+    }
+   ],
+   "who": "ex58_priest"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_v11",
+  "value": {
+   "text": [
+    "验毒灯熄灭，桌下电池却还在亮。餐臂转过来，送菜车挡住了杯口。"
+   ],
+   "options": [
+    {
+     "text": "拔掉电池重演",
+     "to": "x58_e11"
+    },
+    {
+     "text": "换座",
+     "to": "x58_s11"
+    }
+   ],
+   "who": "ex58_cell"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_w11",
+  "value": {
+   "text": [
+    "腐蚀液已回收。杯子和席签都在涸泉面前。熄灯试餐，清水落在杯底。每次试验前恢复原位。"
+   ],
+   "options": [
+    {
+     "text": "只把杯子移到空席",
+     "to": "x58_c11"
+    },
+    {
+     "text": "只把席签移到空席",
+     "to": "x58_t11"
+    },
+    {
+     "text": "拔出备用电池再熄灯",
+     "to": "x58_e11"
+    },
+    {
+     "text": "回到座位图",
+     "to": "x58_h11"
+    }
+   ],
+   "who": "ex58_base"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_c11",
+  "value": {
+   "text": [
+    "杯子在空席。水线仍在涸泉面前，把原来的桌布淋湿了。"
+   ],
+   "options": [
+    {
+     "text": "恢复原位，另试一次",
+     "to": "x58_w11"
+    },
+    {
+     "text": "记录杯子的结果",
+     "to": "x58_h11"
+    }
+   ],
+   "who": "ex58_cup"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_t11",
+  "value": {
+   "text": [
+    "涸泉没动，杯子也没动。喷口绕过她，把清水浇在空席的牌子上。"
+   ],
+   "options": [
+    {
+     "text": "把席签放回，再次核对",
+     "to": "x58_t211"
+    },
+    {
+     "text": "暂不记录",
+     "to": "x58_w11"
+    }
+   ],
+   "who": "ex58_tag"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_t211",
+  "value": {
+   "text": [
+    "水线回到原杯。"
+   ],
+   "options": [
+    {
+     "text": "记录水线",
+     "to": "x58_h11"
+    }
+   ],
+   "who": "ex58_base"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_e11",
+  "value": {
+   "text": [
+    "电池拔下，主灯断电。餐臂停住。"
+   ],
+   "options": [
+    {
+     "text": "保持黑暗，只接回电池",
+     "to": "x58_e211"
+    },
+    {
+     "text": "还原现场",
+     "to": "x58_h11"
+    }
+   ],
+   "who": "ex58_off"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_e211",
+  "value": {
+   "text": [
+    "餐臂重新送水，验毒灯仍然黑着。两个装置的电路是分开的。"
+   ],
+   "options": [
+    {
+     "text": "记录电源",
+     "to": "x58_h15"
+    }
+   ],
+   "who": "ex58_cell"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_h12",
+  "value": {
+   "text": [
+    "回放已暂停。大厅的灯连着验毒器。\n◇断扣   ◇席签   ◆电源   ◆杯子"
+   ],
+   "options": [
+    {
+     "text": "换到目击者的座位",
+     "to": "x58_s12"
+    },
+    {
+     "text": "用清水检查斟酒臂",
+     "to": "x58_w12"
+    },
+    {
+     "text": "核对证据，准备公放",
+     "to": "x58_todo12"
+    },
+    {
+     "text": "退出推演"
+    }
+   ],
+   "who": "ex58_hall"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_todo12",
+  "value": {
+   "text": [
+    "现在公放，会有人问我们凭什么。把壶转向总闸，找出能拿在手里的东西。"
+   ],
+   "options": [
+    {
+     "text": "再试一次",
+     "to": "x58_h12"
+    }
+   ],
+   "who": "sande"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_s12",
+  "value": {
+   "text": [
+    "屏风后是总闸。罗莎离席。其余四席都有录像，能用现场模型还原反光。"
+   ],
+   "options": [
+    {
+     "text": "坐奥蕾的位置",
+     "to": "x58_a12"
+    },
+    {
+     "text": "坐涸泉的位置",
+     "to": "x58_j12"
+    },
+    {
+     "text": "坐夷则的位置",
+     "to": "x58_k12"
+    },
+    {
+     "text": "坐维尔嘉的位置",
+     "to": "x58_v12"
+    },
+    {
+     "text": "站起来",
+     "to": "x58_h12"
+    }
+   ],
+   "who": "ex58_hall"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_a12",
+  "value": {
+   "text": [
+    "应急灯迎面照来。你看见一只手举起，听见闸响。屏风后面只有一片黑。"
+   ],
+   "options": [
+    {
+     "text": "把回放停在闸响前",
+     "to": "x58_a212"
+    },
+    {
+     "text": "换座",
+     "to": "x58_s12"
+    }
+   ],
+   "who": "ex58_blind"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_a212",
+  "value": {
+   "text": [
+    "我看见吊坠了……那只手在桌边。请把“我看见他拉闸”从记录里划掉。"
+   ],
+   "options": [
+    {
+     "text": "去看祭司的手",
+     "to": "x58_k12"
+    },
+    {
+     "text": "换座",
+     "to": "x58_s12"
+    }
+   ],
+   "who": "guild"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_j12",
+  "value": {
+   "text": [
+    "你背对开关。弧面银壶里有一点光，壶把压着一条细细的暗纹。"
+   ],
+   "options": [
+    {
+     "text": "转动壶把，让反光越过屏风",
+     "to": "x58_m12"
+    },
+    {
+     "text": "移走银壶",
+     "to": "x58_j212"
+    },
+    {
+     "text": "换座",
+     "to": "x58_s12"
+    }
+   ],
+   "who": "ex58_jar"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_j212",
+  "value": {
+   "text": [
+    "壶拿走，手也跟着没了。你刚看见的是桌边的人，还是身后的倒影？"
+   ],
+   "options": [
+    {
+     "text": "把壶放回去",
+     "to": "x58_j12"
+    },
+    {
+     "text": "换座",
+     "to": "x58_s12"
+    }
+   ],
+   "who": "sande"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_m12",
+  "value": {
+   "text": [
+    "光斑扫过总闸。一截袖口挂住齿槽，方形亮片崩开，一半还在闸上。"
+   ],
+   "options": [
+    {
+     "text": "取出碎片，调出入场时的袖口影像",
+     "to": "x58_b12"
+    },
+    {
+     "text": "先移开壶验证",
+     "to": "x58_j212"
+    }
+   ],
+   "who": "ex58_mirror"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_b12",
+  "value": {
+   "text": [
+    "入场时，罗莎袖口有颗补过的方扣。她回桌后只剩半枚。叠上碎片，连补线都接上了。"
+   ],
+   "options": [
+    {
+     "text": "记下断口",
+     "to": "x58_h13"
+    }
+   ],
+   "who": "ex58_cut"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_k12",
+  "value": {
+   "text": [
+    "你抬起腕绳。液滴从上方斜穿绳结，落到倒扣的杯底。闸在你够不到的地方。"
+   ],
+   "options": [
+    {
+     "text": "沿液滴查喷口",
+     "to": "x58_w12"
+    },
+    {
+     "text": "换座",
+     "to": "x58_s12"
+    }
+   ],
+   "who": "ex58_priest"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_v12",
+  "value": {
+   "text": [
+    "验毒灯熄灭，桌下电池却还在亮。餐臂转过来，送菜车挡住了杯口。"
+   ],
+   "options": [
+    {
+     "text": "拔掉电池重演",
+     "to": "x58_e12"
+    },
+    {
+     "text": "换座",
+     "to": "x58_s12"
+    }
+   ],
+   "who": "ex58_cell"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_w12",
+  "value": {
+   "text": [
+    "腐蚀液已回收。杯子和席签都在涸泉面前。熄灯试餐，清水落在杯底。每次试验前恢复原位。"
+   ],
+   "options": [
+    {
+     "text": "只把杯子移到空席",
+     "to": "x58_c12"
+    },
+    {
+     "text": "只把席签移到空席",
+     "to": "x58_t12"
+    },
+    {
+     "text": "拔出备用电池再熄灯",
+     "to": "x58_e12"
+    },
+    {
+     "text": "回到座位图",
+     "to": "x58_h12"
+    }
+   ],
+   "who": "ex58_base"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_c12",
+  "value": {
+   "text": [
+    "杯子在空席。水线仍在涸泉面前，把原来的桌布淋湿了。"
+   ],
+   "options": [
+    {
+     "text": "恢复原位，另试一次",
+     "to": "x58_w12"
+    },
+    {
+     "text": "记录杯子的结果",
+     "to": "x58_h12"
+    }
+   ],
+   "who": "ex58_cup"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_t12",
+  "value": {
+   "text": [
+    "涸泉没动，杯子也没动。喷口绕过她，把清水浇在空席的牌子上。"
+   ],
+   "options": [
+    {
+     "text": "把席签放回，再次核对",
+     "to": "x58_t212"
+    },
+    {
+     "text": "暂不记录",
+     "to": "x58_w12"
+    }
+   ],
+   "who": "ex58_tag"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_t212",
+  "value": {
+   "text": [
+    "水线回到原杯。"
+   ],
+   "options": [
+    {
+     "text": "记录水线",
+     "to": "x58_h14"
+    }
+   ],
+   "who": "ex58_base"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_e12",
+  "value": {
+   "text": [
+    "电池拔下，主灯断电。餐臂停住。"
+   ],
+   "options": [
+    {
+     "text": "保持黑暗，只接回电池",
+     "to": "x58_e212"
+    },
+    {
+     "text": "还原现场",
+     "to": "x58_h12"
+    }
+   ],
+   "who": "ex58_off"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_e212",
+  "value": {
+   "text": [
+    "餐臂重新送水，验毒灯仍然黑着。两个装置的电路是分开的。"
+   ],
+   "options": [
+    {
+     "text": "记录电源",
+     "to": "x58_h12"
+    }
+   ],
+   "who": "ex58_cell"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_h13",
+  "value": {
+   "text": [
+    "回放已暂停。大厅的灯连着验毒器。\n◆断扣   ◇席签   ◆电源   ◆杯子"
+   ],
+   "options": [
+    {
+     "text": "换到目击者的座位",
+     "to": "x58_s13"
+    },
+    {
+     "text": "用清水检查斟酒臂",
+     "to": "x58_w13"
+    },
+    {
+     "text": "核对证据，准备公放",
+     "to": "x58_todo13"
+    },
+    {
+     "text": "退出推演"
+    }
+   ],
+   "who": "ex58_hall"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_todo13",
+  "value": {
+   "text": [
+    "现在公放，会有人问我们凭什么。保持杯子原位，只换一样东西试试。"
+   ],
+   "options": [
+    {
+     "text": "再试一次",
+     "to": "x58_h13"
+    }
+   ],
+   "who": "sande"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_s13",
+  "value": {
+   "text": [
+    "屏风后是总闸。罗莎离席。其余四席都有录像，能用现场模型还原反光。"
+   ],
+   "options": [
+    {
+     "text": "坐奥蕾的位置",
+     "to": "x58_a13"
+    },
+    {
+     "text": "坐涸泉的位置",
+     "to": "x58_j13"
+    },
+    {
+     "text": "坐夷则的位置",
+     "to": "x58_k13"
+    },
+    {
+     "text": "坐维尔嘉的位置",
+     "to": "x58_v13"
+    },
+    {
+     "text": "站起来",
+     "to": "x58_h13"
+    }
+   ],
+   "who": "ex58_hall"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_a13",
+  "value": {
+   "text": [
+    "应急灯迎面照来。你看见一只手举起，听见闸响。屏风后面只有一片黑。"
+   ],
+   "options": [
+    {
+     "text": "把回放停在闸响前",
+     "to": "x58_a213"
+    },
+    {
+     "text": "换座",
+     "to": "x58_s13"
+    }
+   ],
+   "who": "ex58_blind"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_a213",
+  "value": {
+   "text": [
+    "我看见吊坠了……那只手在桌边。请把“我看见他拉闸”从记录里划掉。"
+   ],
+   "options": [
+    {
+     "text": "去看祭司的手",
+     "to": "x58_k13"
+    },
+    {
+     "text": "换座",
+     "to": "x58_s13"
+    }
+   ],
+   "who": "guild"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_j13",
+  "value": {
+   "text": [
+    "你背对开关。弧面银壶里有一点光，壶把压着一条细细的暗纹。"
+   ],
+   "options": [
+    {
+     "text": "转动壶把，让反光越过屏风",
+     "to": "x58_m13"
+    },
+    {
+     "text": "移走银壶",
+     "to": "x58_j213"
+    },
+    {
+     "text": "换座",
+     "to": "x58_s13"
+    }
+   ],
+   "who": "ex58_jar"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_j213",
+  "value": {
+   "text": [
+    "壶拿走，手也跟着没了。你刚看见的是桌边的人，还是身后的倒影？"
+   ],
+   "options": [
+    {
+     "text": "把壶放回去",
+     "to": "x58_j13"
+    },
+    {
+     "text": "换座",
+     "to": "x58_s13"
+    }
+   ],
+   "who": "sande"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_m13",
+  "value": {
+   "text": [
+    "光斑扫过总闸。一截袖口挂住齿槽，方形亮片崩开，一半还在闸上。"
+   ],
+   "options": [
+    {
+     "text": "取出碎片，调出入场时的袖口影像",
+     "to": "x58_b13"
+    },
+    {
+     "text": "先移开壶验证",
+     "to": "x58_j213"
+    }
+   ],
+   "who": "ex58_mirror"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_b13",
+  "value": {
+   "text": [
+    "入场时，罗莎袖口有颗补过的方扣。她回桌后只剩半枚。叠上碎片，连补线都接上了。"
+   ],
+   "options": [
+    {
+     "text": "记下断口",
+     "to": "x58_h13"
+    }
+   ],
+   "who": "ex58_cut"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_k13",
+  "value": {
+   "text": [
+    "你抬起腕绳。液滴从上方斜穿绳结，落到倒扣的杯底。闸在你够不到的地方。"
+   ],
+   "options": [
+    {
+     "text": "沿液滴查喷口",
+     "to": "x58_w13"
+    },
+    {
+     "text": "换座",
+     "to": "x58_s13"
+    }
+   ],
+   "who": "ex58_priest"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_v13",
+  "value": {
+   "text": [
+    "验毒灯熄灭，桌下电池却还在亮。餐臂转过来，送菜车挡住了杯口。"
+   ],
+   "options": [
+    {
+     "text": "拔掉电池重演",
+     "to": "x58_e13"
+    },
+    {
+     "text": "换座",
+     "to": "x58_s13"
+    }
+   ],
+   "who": "ex58_cell"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_w13",
+  "value": {
+   "text": [
+    "腐蚀液已回收。杯子和席签都在涸泉面前。熄灯试餐，清水落在杯底。每次试验前恢复原位。"
+   ],
+   "options": [
+    {
+     "text": "只把杯子移到空席",
+     "to": "x58_c13"
+    },
+    {
+     "text": "只把席签移到空席",
+     "to": "x58_t13"
+    },
+    {
+     "text": "拔出备用电池再熄灯",
+     "to": "x58_e13"
+    },
+    {
+     "text": "回到座位图",
+     "to": "x58_h13"
+    }
+   ],
+   "who": "ex58_base"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_c13",
+  "value": {
+   "text": [
+    "杯子在空席。水线仍在涸泉面前，把原来的桌布淋湿了。"
+   ],
+   "options": [
+    {
+     "text": "恢复原位，另试一次",
+     "to": "x58_w13"
+    },
+    {
+     "text": "记录杯子的结果",
+     "to": "x58_h13"
+    }
+   ],
+   "who": "ex58_cup"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_t13",
+  "value": {
+   "text": [
+    "涸泉没动，杯子也没动。喷口绕过她，把清水浇在空席的牌子上。"
+   ],
+   "options": [
+    {
+     "text": "把席签放回，再次核对",
+     "to": "x58_t213"
+    },
+    {
+     "text": "暂不记录",
+     "to": "x58_w13"
+    }
+   ],
+   "who": "ex58_tag"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_t213",
+  "value": {
+   "text": [
+    "水线回到原杯。"
+   ],
+   "options": [
+    {
+     "text": "记录水线",
+     "to": "x58_h15"
+    }
+   ],
+   "who": "ex58_base"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_e13",
+  "value": {
+   "text": [
+    "电池拔下，主灯断电。餐臂停住。"
+   ],
+   "options": [
+    {
+     "text": "保持黑暗，只接回电池",
+     "to": "x58_e213"
+    },
+    {
+     "text": "还原现场",
+     "to": "x58_h13"
+    }
+   ],
+   "who": "ex58_off"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_e213",
+  "value": {
+   "text": [
+    "餐臂重新送水，验毒灯仍然黑着。两个装置的电路是分开的。"
+   ],
+   "options": [
+    {
+     "text": "记录电源",
+     "to": "x58_h13"
+    }
+   ],
+   "who": "ex58_cell"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_h14",
+  "value": {
+   "text": [
+    "回放已暂停。大厅的灯连着验毒器。\n◇断扣   ◆席签   ◆电源   ◆杯子"
+   ],
+   "options": [
+    {
+     "text": "换到目击者的座位",
+     "to": "x58_s14"
+    },
+    {
+     "text": "用清水检查斟酒臂",
+     "to": "x58_w14"
+    },
+    {
+     "text": "核对证据，准备公放",
+     "to": "x58_todo14"
+    },
+    {
+     "text": "退出推演"
+    }
+   ],
+   "who": "ex58_hall"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_todo14",
+  "value": {
+   "text": [
+    "现在公放，会有人问我们凭什么。把壶转向总闸，找出能拿在手里的东西。"
+   ],
+   "options": [
+    {
+     "text": "再试一次",
+     "to": "x58_h14"
+    }
+   ],
+   "who": "sande"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_s14",
+  "value": {
+   "text": [
+    "屏风后是总闸。罗莎离席。其余四席都有录像，能用现场模型还原反光。"
+   ],
+   "options": [
+    {
+     "text": "坐奥蕾的位置",
+     "to": "x58_a14"
+    },
+    {
+     "text": "坐涸泉的位置",
+     "to": "x58_j14"
+    },
+    {
+     "text": "坐夷则的位置",
+     "to": "x58_k14"
+    },
+    {
+     "text": "坐维尔嘉的位置",
+     "to": "x58_v14"
+    },
+    {
+     "text": "站起来",
+     "to": "x58_h14"
+    }
+   ],
+   "who": "ex58_hall"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_a14",
+  "value": {
+   "text": [
+    "应急灯迎面照来。你看见一只手举起，听见闸响。屏风后面只有一片黑。"
+   ],
+   "options": [
+    {
+     "text": "把回放停在闸响前",
+     "to": "x58_a214"
+    },
+    {
+     "text": "换座",
+     "to": "x58_s14"
+    }
+   ],
+   "who": "ex58_blind"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_a214",
+  "value": {
+   "text": [
+    "我看见吊坠了……那只手在桌边。请把“我看见他拉闸”从记录里划掉。"
+   ],
+   "options": [
+    {
+     "text": "去看祭司的手",
+     "to": "x58_k14"
+    },
+    {
+     "text": "换座",
+     "to": "x58_s14"
+    }
+   ],
+   "who": "guild"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_j14",
+  "value": {
+   "text": [
+    "你背对开关。弧面银壶里有一点光，壶把压着一条细细的暗纹。"
+   ],
+   "options": [
+    {
+     "text": "转动壶把，让反光越过屏风",
+     "to": "x58_m14"
+    },
+    {
+     "text": "移走银壶",
+     "to": "x58_j214"
+    },
+    {
+     "text": "换座",
+     "to": "x58_s14"
+    }
+   ],
+   "who": "ex58_jar"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_j214",
+  "value": {
+   "text": [
+    "壶拿走，手也跟着没了。你刚看见的是桌边的人，还是身后的倒影？"
+   ],
+   "options": [
+    {
+     "text": "把壶放回去",
+     "to": "x58_j14"
+    },
+    {
+     "text": "换座",
+     "to": "x58_s14"
+    }
+   ],
+   "who": "sande"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_m14",
+  "value": {
+   "text": [
+    "光斑扫过总闸。一截袖口挂住齿槽，方形亮片崩开，一半还在闸上。"
+   ],
+   "options": [
+    {
+     "text": "取出碎片，调出入场时的袖口影像",
+     "to": "x58_b14"
+    },
+    {
+     "text": "先移开壶验证",
+     "to": "x58_j214"
+    }
+   ],
+   "who": "ex58_mirror"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_b14",
+  "value": {
+   "text": [
+    "入场时，罗莎袖口有颗补过的方扣。她回桌后只剩半枚。叠上碎片，连补线都接上了。"
+   ],
+   "options": [
+    {
+     "text": "记下断口",
+     "to": "x58_h15"
+    }
+   ],
+   "who": "ex58_cut"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_k14",
+  "value": {
+   "text": [
+    "你抬起腕绳。液滴从上方斜穿绳结，落到倒扣的杯底。闸在你够不到的地方。"
+   ],
+   "options": [
+    {
+     "text": "沿液滴查喷口",
+     "to": "x58_w14"
+    },
+    {
+     "text": "换座",
+     "to": "x58_s14"
+    }
+   ],
+   "who": "ex58_priest"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_v14",
+  "value": {
+   "text": [
+    "验毒灯熄灭，桌下电池却还在亮。餐臂转过来，送菜车挡住了杯口。"
+   ],
+   "options": [
+    {
+     "text": "拔掉电池重演",
+     "to": "x58_e14"
+    },
+    {
+     "text": "换座",
+     "to": "x58_s14"
+    }
+   ],
+   "who": "ex58_cell"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_w14",
+  "value": {
+   "text": [
+    "腐蚀液已回收。杯子和席签都在涸泉面前。熄灯试餐，清水落在杯底。每次试验前恢复原位。"
+   ],
+   "options": [
+    {
+     "text": "只把杯子移到空席",
+     "to": "x58_c14"
+    },
+    {
+     "text": "只把席签移到空席",
+     "to": "x58_t14"
+    },
+    {
+     "text": "拔出备用电池再熄灯",
+     "to": "x58_e14"
+    },
+    {
+     "text": "回到座位图",
+     "to": "x58_h14"
+    }
+   ],
+   "who": "ex58_base"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_c14",
+  "value": {
+   "text": [
+    "杯子在空席。水线仍在涸泉面前，把原来的桌布淋湿了。"
+   ],
+   "options": [
+    {
+     "text": "恢复原位，另试一次",
+     "to": "x58_w14"
+    },
+    {
+     "text": "记录杯子的结果",
+     "to": "x58_h14"
+    }
+   ],
+   "who": "ex58_cup"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_t14",
+  "value": {
+   "text": [
+    "涸泉没动，杯子也没动。喷口绕过她，把清水浇在空席的牌子上。"
+   ],
+   "options": [
+    {
+     "text": "把席签放回，再次核对",
+     "to": "x58_t214"
+    },
+    {
+     "text": "暂不记录",
+     "to": "x58_w14"
+    }
+   ],
+   "who": "ex58_tag"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_t214",
+  "value": {
+   "text": [
+    "水线回到原杯。"
+   ],
+   "options": [
+    {
+     "text": "记录水线",
+     "to": "x58_h14"
+    }
+   ],
+   "who": "ex58_base"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_e14",
+  "value": {
+   "text": [
+    "电池拔下，主灯断电。餐臂停住。"
+   ],
+   "options": [
+    {
+     "text": "保持黑暗，只接回电池",
+     "to": "x58_e214"
+    },
+    {
+     "text": "还原现场",
+     "to": "x58_h14"
+    }
+   ],
+   "who": "ex58_off"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_e214",
+  "value": {
+   "text": [
+    "餐臂重新送水，验毒灯仍然黑着。两个装置的电路是分开的。"
+   ],
+   "options": [
+    {
+     "text": "记录电源",
+     "to": "x58_h14"
+    }
+   ],
+   "who": "ex58_cell"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_h15",
+  "value": {
+   "text": [
+    "回放已暂停。大厅的灯连着验毒器。\n◆断扣   ◆席签   ◆电源   ◆杯子"
+   ],
+   "options": [
+    {
+     "text": "换到目击者的座位",
+     "to": "x58_s15"
+    },
+    {
+     "text": "用清水检查斟酒臂",
+     "to": "x58_w15"
+    },
+    {
+     "text": "核对证据，准备公放",
+     "to": "x58_check"
+    },
+    {
+     "text": "退出推演"
+    }
+   ],
+   "who": "ex58_hall"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_s15",
+  "value": {
+   "text": [
+    "屏风后是总闸。罗莎离席。其余四席都有录像，能用现场模型还原反光。"
+   ],
+   "options": [
+    {
+     "text": "坐奥蕾的位置",
+     "to": "x58_a15"
+    },
+    {
+     "text": "坐涸泉的位置",
+     "to": "x58_j15"
+    },
+    {
+     "text": "坐夷则的位置",
+     "to": "x58_k15"
+    },
+    {
+     "text": "坐维尔嘉的位置",
+     "to": "x58_v15"
+    },
+    {
+     "text": "站起来",
+     "to": "x58_h15"
+    }
+   ],
+   "who": "ex58_hall"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_a15",
+  "value": {
+   "text": [
+    "应急灯迎面照来。你看见一只手举起，听见闸响。屏风后面只有一片黑。"
+   ],
+   "options": [
+    {
+     "text": "把回放停在闸响前",
+     "to": "x58_a215"
+    },
+    {
+     "text": "换座",
+     "to": "x58_s15"
+    }
+   ],
+   "who": "ex58_blind"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_a215",
+  "value": {
+   "text": [
+    "我看见吊坠了……那只手在桌边。请把“我看见他拉闸”从记录里划掉。"
+   ],
+   "options": [
+    {
+     "text": "去看祭司的手",
+     "to": "x58_k15"
+    },
+    {
+     "text": "换座",
+     "to": "x58_s15"
+    }
+   ],
+   "who": "guild"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_j15",
+  "value": {
+   "text": [
+    "你背对开关。弧面银壶里有一点光，壶把压着一条细细的暗纹。"
+   ],
+   "options": [
+    {
+     "text": "转动壶把，让反光越过屏风",
+     "to": "x58_m15"
+    },
+    {
+     "text": "移走银壶",
+     "to": "x58_j215"
+    },
+    {
+     "text": "换座",
+     "to": "x58_s15"
+    }
+   ],
+   "who": "ex58_jar"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_j215",
+  "value": {
+   "text": [
+    "壶拿走，手也跟着没了。你刚看见的是桌边的人，还是身后的倒影？"
+   ],
+   "options": [
+    {
+     "text": "把壶放回去",
+     "to": "x58_j15"
+    },
+    {
+     "text": "换座",
+     "to": "x58_s15"
+    }
+   ],
+   "who": "sande"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_m15",
+  "value": {
+   "text": [
+    "光斑扫过总闸。一截袖口挂住齿槽，方形亮片崩开，一半还在闸上。"
+   ],
+   "options": [
+    {
+     "text": "取出碎片，调出入场时的袖口影像",
+     "to": "x58_b15"
+    },
+    {
+     "text": "先移开壶验证",
+     "to": "x58_j215"
+    }
+   ],
+   "who": "ex58_mirror"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_b15",
+  "value": {
+   "text": [
+    "入场时，罗莎袖口有颗补过的方扣。她回桌后只剩半枚。叠上碎片，连补线都接上了。"
+   ],
+   "options": [
+    {
+     "text": "记下断口",
+     "to": "x58_h15"
+    }
+   ],
+   "who": "ex58_cut"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_k15",
+  "value": {
+   "text": [
+    "你抬起腕绳。液滴从上方斜穿绳结，落到倒扣的杯底。闸在你够不到的地方。"
+   ],
+   "options": [
+    {
+     "text": "沿液滴查喷口",
+     "to": "x58_w15"
+    },
+    {
+     "text": "换座",
+     "to": "x58_s15"
+    }
+   ],
+   "who": "ex58_priest"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_v15",
+  "value": {
+   "text": [
+    "验毒灯熄灭，桌下电池却还在亮。餐臂转过来，送菜车挡住了杯口。"
+   ],
+   "options": [
+    {
+     "text": "拔掉电池重演",
+     "to": "x58_e15"
+    },
+    {
+     "text": "换座",
+     "to": "x58_s15"
+    }
+   ],
+   "who": "ex58_cell"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_w15",
+  "value": {
+   "text": [
+    "腐蚀液已回收。杯子和席签都在涸泉面前。熄灯试餐，清水落在杯底。每次试验前恢复原位。"
+   ],
+   "options": [
+    {
+     "text": "只把杯子移到空席",
+     "to": "x58_c15"
+    },
+    {
+     "text": "只把席签移到空席",
+     "to": "x58_t15"
+    },
+    {
+     "text": "拔出备用电池再熄灯",
+     "to": "x58_e15"
+    },
+    {
+     "text": "回到座位图",
+     "to": "x58_h15"
+    }
+   ],
+   "who": "ex58_base"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_c15",
+  "value": {
+   "text": [
+    "杯子在空席。水线仍在涸泉面前，把原来的桌布淋湿了。"
+   ],
+   "options": [
+    {
+     "text": "恢复原位，另试一次",
+     "to": "x58_w15"
+    },
+    {
+     "text": "记录杯子的结果",
+     "to": "x58_h15"
+    }
+   ],
+   "who": "ex58_cup"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_t15",
+  "value": {
+   "text": [
+    "涸泉没动，杯子也没动。喷口绕过她，把清水浇在空席的牌子上。"
+   ],
+   "options": [
+    {
+     "text": "把席签放回，再次核对",
+     "to": "x58_t215"
+    },
+    {
+     "text": "暂不记录",
+     "to": "x58_w15"
+    }
+   ],
+   "who": "ex58_tag"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_t215",
+  "value": {
+   "text": [
+    "水线回到原杯。"
+   ],
+   "options": [
+    {
+     "text": "记录水线",
+     "to": "x58_h15"
+    }
+   ],
+   "who": "ex58_base"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_e15",
+  "value": {
+   "text": [
+    "电池拔下，主灯断电。餐臂停住。"
+   ],
+   "options": [
+    {
+     "text": "保持黑暗，只接回电池",
+     "to": "x58_e215"
+    },
+    {
+     "text": "还原现场",
+     "to": "x58_h15"
+    }
+   ],
+   "who": "ex58_off"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_e215",
+  "value": {
+   "text": [
+    "餐臂重新送水，验毒灯仍然黑着。两个装置的电路是分开的。"
+   ],
+   "options": [
+    {
+     "text": "记录电源",
+     "to": "x58_h15"
+    }
+   ],
+   "who": "ex58_cell"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_check",
+  "value": {
+   "text": [
+    "拉闸让验毒器失效。那台机器是按什么瞄准的？"
+   ],
+   "options": [
+    {
+     "text": "杯子",
+     "to": "x58_wrong"
+    },
+    {
+     "text": "席签",
+     "to": "x58_proof"
+    },
+    {
+     "text": "坐在椅子上的人",
+     "to": "x58_wrong"
+    },
+    {
+     "text": "重看现场",
+     "to": "x58_h15"
+    }
+   ],
+   "who": "sande"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_wrong",
+  "value": {
+   "text": [
+    "试验时空椅上没有人，也没有杯子。喷口却转了过去。"
+   ],
+   "options": [
+    {
+     "text": "再核对",
+     "to": "x58_check"
+    },
+    {
+     "text": "再动手试",
+     "to": "x58_w15"
+    }
+   ],
+   "who": "ex58_tag"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_proof",
+  "value": {
+   "text": [
+    "断扣、对照试验和供电都已记录。先私下询问。按下公放后，被冤枉的使团会立即撤走护航舰。"
+   ],
+   "options": [
+    {
+     "text": "罗莎 · 同盟",
+     "to": "x58_q0"
+    },
+    {
+     "text": "维尔嘉 · 赤环",
+     "to": "x58_q1"
+    },
+    {
+     "text": "夷则 · 教团",
+     "to": "x58_q2"
+    },
+    {
+     "text": "奥蕾 · 领航会",
+     "to": "x58_q3"
+    },
+    {
+     "text": "重看实验",
+     "to": "x58_h15"
+    }
+   ],
+   "who": "ex58_hall"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_q0",
+  "value": {
+   "text": [
+    "你手里这半枚扣，是在哪儿捡到的？"
+   ],
+   "options": [
+    {
+     "text": "按下公放，指认拉闸者",
+     "to": "x58_r0"
+    },
+    {
+     "text": "收回指控，改问别人",
+     "to": "x58_proof"
+    }
+   ],
+   "who": "colonel"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_r0",
+  "value": {
+   "text": [
+    "关灯的是我。那封信说，我妻子活不过第九天。除非我在七点整熄灯四秒。",
+    "我刚让病房那头念出今天的日期。回信里，她又问我吃了没有。两次咳嗽的波形完全重合。",
+    [
+     "hawk",
+     "各方的护航舰都在。 有人接管了叶铎的战甲，他在往你这边开火！"
+    ]
+   ],
+   "options": [
+    {
+     "text": "切换战甲瞄准画面",
+     "to": "x58_gun0"
+    }
+   ],
+   "who": "colonel"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_gun0",
+  "value": {
+   "text": [
+    "叶铎正使劲敲你别在胸前的席签。炮口那枚镜头，和刚才餐臂上的一模一样。"
+   ],
+   "options": [
+    {
+     "text": "把席签夹在立柱上，侧身离开",
+     "to": "x58_pole0"
+    },
+    {
+     "text": "丢下空杯，贴近叶铎",
+     "to": "x58_miss0"
+    },
+    {
+     "text": "等抬枪，直接击碎肩扣",
+     "to": "x58_direct0"
+    }
+   ],
+   "who": "ex58_gun"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_miss0",
+  "value": {
+   "text": [
+    "炮口还在跟你转。杯子已经掉在地上，胸前还有什么？"
+   ],
+   "options": [
+    {
+     "text": "退回掩体再试",
+     "to": "x58_gun0"
+    }
+   ],
+   "who": "ex58_gun"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_pole0",
+  "value": {
+   "text": [
+    "你退开，炮口留在原处。立柱被击穿，柱后的锁机也炸开了。叶铎从战甲里滚出来。"
+   ],
+   "options": [
+    {
+     "text": "带他去泊位",
+     "to": "x58_esc0"
+    }
+   ],
+   "who": "ex58_pole"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_direct0",
+  "value": {
+   "text": [
+    "肩扣碎了！扶我一下。别踩地上的席签，那东西还在挨打。"
+   ],
+   "options": [
+    {
+     "text": "撤往泊位",
+     "to": "x58_esc0"
+    }
+   ],
+   "who": "yeduo"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_esc0",
+  "value": {
+   "text": [
+    "各方的护航舰都在。编队正要穿越闸口。近防舰能拦截导弹，引航艇能辨认出口。"
+   ],
+   "options": [
+    {
+     "text": "让民船走在屏障外",
+     "to": "x58_retry0"
+    },
+    {
+     "text": "让引航艇领队，近防舰护尾",
+     "to": "x58_won0"
+    }
+   ],
+   "who": "ex58_fleet"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_retry0",
+  "value": {
+   "text": [
+    "民船被弹雨逼退。你还有完整的护航编队。"
+   ],
+   "options": [
+    {
+     "text": "从突围口再试，保留指认结果",
+     "to": "x58_esc0"
+    }
+   ],
+   "who": "ex58_fleet"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_won0",
+  "value": {
+   "text": [
+    "各方的护航舰都在。 船队已经离港。伊洛把餐臂和战甲上的瞄准头并排搁下。两枚退货印都指向铸炉。"
+   ],
+   "options": [
+    {
+     "text": "重开整案",
+     "to": "x58_start"
+    },
+    {
+     "text": "退出推演"
+    }
+   ],
+   "who": "ex58_exit"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_q1",
+  "value": {
+   "text": [
+    "我的磁扣能吸在闸座上。你手里的碎片能吗？"
+   ],
+   "options": [
+    {
+     "text": "按下公放，指认拉闸者",
+     "to": "x58_r1"
+    },
+    {
+     "text": "收回指控，改问别人",
+     "to": "x58_proof"
+    }
+   ],
+   "who": "vilga"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_r1",
+  "value": {
+   "text": [
+    "停下！不是那个人。关灯的是我。那封信说，我妻子活不过第九天。除非我在七点整熄灯四秒。",
+    "我刚让病房那头念出今天的日期。回信里，她又问我吃了没有。两次咳嗽的波形完全重合。",
+    [
+     "hawk",
+     "赤环收回近防舰。 有人接管了叶铎的战甲，他在往你这边开火！"
+    ]
+   ],
+   "options": [
+    {
+     "text": "切换战甲瞄准画面",
+     "to": "x58_gun1"
+    }
+   ],
+   "who": "colonel"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_gun1",
+  "value": {
+   "text": [
+    "叶铎正使劲敲你别在胸前的席签。炮口那枚镜头，和刚才餐臂上的一模一样。"
+   ],
+   "options": [
+    {
+     "text": "把席签夹在立柱上，侧身离开",
+     "to": "x58_pole1"
+    },
+    {
+     "text": "丢下空杯，贴近叶铎",
+     "to": "x58_miss1"
+    },
+    {
+     "text": "等抬枪，直接击碎肩扣",
+     "to": "x58_direct1"
+    }
+   ],
+   "who": "ex58_gun"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_miss1",
+  "value": {
+   "text": [
+    "炮口还在跟你转。杯子已经掉在地上，胸前还有什么？"
+   ],
+   "options": [
+    {
+     "text": "退回掩体再试",
+     "to": "x58_gun1"
+    }
+   ],
+   "who": "ex58_gun"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_pole1",
+  "value": {
+   "text": [
+    "你退开，炮口留在原处。立柱被击穿，柱后的锁机也炸开了。叶铎从战甲里滚出来。"
+   ],
+   "options": [
+    {
+     "text": "带他去泊位",
+     "to": "x58_esc1"
+    }
+   ],
+   "who": "ex58_pole"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_direct1",
+  "value": {
+   "text": [
+    "肩扣碎了！扶我一下。别踩地上的席签，那东西还在挨打。"
+   ],
+   "options": [
+    {
+     "text": "撤往泊位",
+     "to": "x58_esc1"
+    }
+   ],
+   "who": "yeduo"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_esc1",
+  "value": {
+   "text": [
+    "赤环收回近防舰。无人拦截追来的牵制弹。导弹绕过引航艇，直扑后排救护船。"
+   ],
+   "options": [
+    {
+     "text": "掉头，朝牵制弹射击",
+     "to": "x58_won1"
+    },
+    {
+     "text": "加速冲向出口",
+     "to": "x58_retry1"
+    }
+   ],
+   "who": "ex58_flank"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_retry1",
+  "value": {
+   "text": [
+    "你的船过去了，救护船仍在射界内。"
+   ],
+   "options": [
+    {
+     "text": "从突围口再试，保留指认结果",
+     "to": "x58_esc1"
+    }
+   ],
+   "who": "ex58_flank"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_won1",
+  "value": {
+   "text": [
+    "赤环收回近防舰。 船队已经离港。伊洛把餐臂和战甲上的瞄准头并排搁下。两枚退货印都指向铸炉。"
+   ],
+   "options": [
+    {
+     "text": "重开整案",
+     "to": "x58_start"
+    },
+    {
+     "text": "退出推演"
+    }
+   ],
+   "who": "ex58_exit"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_q2",
+  "value": {
+   "text": [
+    "这截祷绳上沾着药。把回放倒到我举手时，能看见它从喷口落下来。"
+   ],
+   "options": [
+    {
+     "text": "按下公放，指认拉闸者",
+     "to": "x58_r2"
+    },
+    {
+     "text": "收回指控，改问别人",
+     "to": "x58_proof"
+    }
+   ],
+   "who": "ex58_priest"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_r2",
+  "value": {
+   "text": [
+    "停下！不是那个人。关灯的是我。那封信说，我妻子活不过第九天。除非我在七点整熄灯四秒。",
+    "我刚让病房那头念出今天的日期。回信里，她又问我吃了没有。两次咳嗽的波形完全重合。",
+    [
+     "hawk",
+     "教团撤走屏障舰。 有人接管了叶铎的战甲，他在往你这边开火！"
+    ]
+   ],
+   "options": [
+    {
+     "text": "切换战甲瞄准画面",
+     "to": "x58_gun2"
+    }
+   ],
+   "who": "colonel"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_gun2",
+  "value": {
+   "text": [
+    "叶铎正使劲敲你别在胸前的席签。炮口那枚镜头，和刚才餐臂上的一模一样。"
+   ],
+   "options": [
+    {
+     "text": "把席签夹在立柱上，侧身离开",
+     "to": "x58_pole2"
+    },
+    {
+     "text": "丢下空杯，贴近叶铎",
+     "to": "x58_miss2"
+    },
+    {
+     "text": "等抬枪，直接击碎肩扣",
+     "to": "x58_direct2"
+    }
+   ],
+   "who": "ex58_gun"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_miss2",
+  "value": {
+   "text": [
+    "炮口还在跟你转。杯子已经掉在地上，胸前还有什么？"
+   ],
+   "options": [
+    {
+     "text": "退回掩体再试",
+     "to": "x58_gun2"
+    }
+   ],
+   "who": "ex58_gun"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_pole2",
+  "value": {
+   "text": [
+    "你退开，炮口留在原处。立柱被击穿，柱后的锁机也炸开了。叶铎从战甲里滚出来。"
+   ],
+   "options": [
+    {
+     "text": "带他去泊位",
+     "to": "x58_esc2"
+    }
+   ],
+   "who": "ex58_pole"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_direct2",
+  "value": {
+   "text": [
+    "肩扣碎了！扶我一下。别踩地上的席签，那东西还在挨打。"
+   ],
+   "options": [
+    {
+     "text": "撤往泊位",
+     "to": "x58_esc2"
+    }
+   ],
+   "who": "yeduo"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_esc2",
+  "value": {
+   "text": [
+    "教团撤走屏障舰。没有护盾掩护。前方舰炮正在蓄能，站体的厚壁还没塌。"
+   ],
+   "options": [
+    {
+     "text": "让队列从广场直穿",
+     "to": "x58_retry2"
+    },
+    {
+     "text": "借站体挡炮，等齐射间隙",
+     "to": "x58_won2"
+    }
+   ],
+   "who": "ex58_cover"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_retry2",
+  "value": {
+   "text": [
+    "第一轮齐射切断航道。站体背面仍有空隙。"
+   ],
+   "options": [
+    {
+     "text": "从突围口再试，保留指认结果",
+     "to": "x58_esc2"
+    }
+   ],
+   "who": "ex58_cover"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_won2",
+  "value": {
+   "text": [
+    "教团撤走屏障舰。 船队已经离港。伊洛把餐臂和战甲上的瞄准头并排搁下。两枚退货印都指向铸炉。"
+   ],
+   "options": [
+    {
+     "text": "重开整案",
+     "to": "x58_start"
+    },
+    {
+     "text": "退出推演"
+    }
+   ],
+   "who": "ex58_exit"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_q3",
+  "value": {
+   "text": [
+    "我可以指错人。你也要犯一次同样的错吗？"
+   ],
+   "options": [
+    {
+     "text": "按下公放，指认拉闸者",
+     "to": "x58_r3"
+    },
+    {
+     "text": "收回指控，改问别人",
+     "to": "x58_proof"
+    }
+   ],
+   "who": "guild"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_r3",
+  "value": {
+   "text": [
+    "停下！不是那个人。关灯的是我。那封信说，我妻子活不过第九天。除非我在七点整熄灯四秒。",
+    "我刚让病房那头念出今天的日期。回信里，她又问我吃了没有。两次咳嗽的波形完全重合。",
+    [
+     "hawk",
+     "领航会撤走引航舰。 有人接管了叶铎的战甲，他在往你这边开火！"
+    ]
+   ],
+   "options": [
+    {
+     "text": "切换战甲瞄准画面",
+     "to": "x58_gun3"
+    }
+   ],
+   "who": "colonel"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_gun3",
+  "value": {
+   "text": [
+    "叶铎正使劲敲你别在胸前的席签。炮口那枚镜头，和刚才餐臂上的一模一样。"
+   ],
+   "options": [
+    {
+     "text": "把席签夹在立柱上，侧身离开",
+     "to": "x58_pole3"
+    },
+    {
+     "text": "丢下空杯，贴近叶铎",
+     "to": "x58_miss3"
+    },
+    {
+     "text": "等抬枪，直接击碎肩扣",
+     "to": "x58_direct3"
+    }
+   ],
+   "who": "ex58_gun"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_miss3",
+  "value": {
+   "text": [
+    "炮口还在跟你转。杯子已经掉在地上，胸前还有什么？"
+   ],
+   "options": [
+    {
+     "text": "退回掩体再试",
+     "to": "x58_gun3"
+    }
+   ],
+   "who": "ex58_gun"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_pole3",
+  "value": {
+   "text": [
+    "你退开，炮口留在原处。立柱被击穿，柱后的锁机也炸开了。叶铎从战甲里滚出来。"
+   ],
+   "options": [
+    {
+     "text": "带他去泊位",
+     "to": "x58_esc3"
+    }
+   ],
+   "who": "ex58_pole"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_direct3",
+  "value": {
+   "text": [
+    "肩扣碎了！扶我一下。别踩地上的席签，那东西还在挨打。"
+   ],
+   "options": [
+    {
+     "text": "撤往泊位",
+     "to": "x58_esc3"
+    }
+   ],
+   "who": "yeduo"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_esc3",
+  "value": {
+   "text": [
+    "领航会撤走引航舰。两个出口信标同时亮起。左侧有拖船尾焰，右侧只有引导灯。"
+   ],
+   "options": [
+    {
+     "text": "沿拖船的尾焰走左侧",
+     "to": "x58_won3"
+    },
+    {
+     "text": "跟亮度最高的灯走右侧",
+     "to": "x58_retry3"
+    }
+   ],
+   "who": "ex58_guide"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_retry3",
+  "value": {
+   "text": [
+    "那是全息投影。航灯能复制，尾焰吹开的碎屑也能吗？"
+   ],
+   "options": [
+    {
+     "text": "从突围口再试，保留指认结果",
+     "to": "x58_esc3"
+    }
+   ],
+   "who": "ex58_guide"
+  }
+ },
+ {
+  "op": "add",
+  "path": "/ms_launch/nodes/x58_won3",
+  "value": {
+   "text": [
+    "领航会撤走引航舰。 船队已经离港。伊洛把餐臂和战甲上的瞄准头并排搁下。两枚退货印都指向铸炉。"
+   ],
+   "options": [
+    {
+     "text": "重开整案",
+     "to": "x58_start"
+    },
+    {
+     "text": "退出推演"
+    }
+   ],
+   "who": "ex58_exit"
+  }
+ }
+]

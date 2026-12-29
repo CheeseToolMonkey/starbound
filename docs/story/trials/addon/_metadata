@@ -1,0 +1,10 @@
+{
+ "name": "SFLTwoTrials",
+ "friendlyName": "铸星遗战 · 断梯与空席",
+ "author": "Codex",
+ "version": "0.14.0-1",
+ "requires": [
+  "StarforgedLegacy"
+ ],
+ "description": "0.14.0 独立联调。船坞出击台进入第五章街道或第八章战术推演。单人测试用。"
+}
