@@ -184,6 +184,8 @@ sfld_academy_div1,furniture,40,32,1,612,1,,,0,1,1,实机同屏摆放
 sfld_academy_div2,furniture,40,32,1,683,0,,,0,2,2,实机同屏摆放
 sfld_academy_flag,furniture,24,48,1,956,1,,,0,9,9,实机同屏摆放
 sfld_academy_hang,furniture,24,24,1,191,1,,,0,2,2,实机同屏摆放
+sfld_academy_hang1,furniture,24,24,1,217,1,,,1,3,3,实机同屏摆放
+sfld_academy_hang2,furniture,24,24,1,214,1,,,1,5,3,实机同屏摆放
 sfld_academy_lamp,furniture,16,48,1,327,1,,,0,3,3,实机同屏摆放
 sfld_academy_lamp1,furniture,16,48,1,300,1,,,0,3,3,实机同屏摆放
 sfld_academy_lamp2,furniture,16,48,1,332,1,,,0,2,2,实机同屏摆放
@@ -231,6 +233,8 @@ sfld_archive_div1,furniture,40,32,1,1144,1,,,0,9,9,实机同屏摆放
 sfld_archive_div2,furniture,40,32,1,585,1,,,0,1,1,实机同屏摆放
 sfld_archive_flag,furniture,24,48,1,848,1,,,0,10,10,实机同屏摆放
 sfld_archive_hang,furniture,24,24,1,189,1,,,0,2,2,实机同屏摆放
+sfld_archive_hang1,furniture,24,24,1,177,1,,,1,1,2,实机同屏摆放
+sfld_archive_hang2,furniture,24,24,1,285,1,,,1,3,3,实机同屏摆放
 sfld_archive_lamp,furniture,16,48,1,379,1,,,0,5,5,实机同屏摆放
 sfld_archive_lamp1,furniture,16,48,1,327,1,,,0,3,3,实机同屏摆放
 sfld_archive_lamp2,furniture,16,48,1,306,1,,,0,2,2,实机同屏摆放
@@ -278,6 +282,8 @@ sfld_bridge_div1,furniture,40,32,1,1144,1,,,0,9,9,实机同屏摆放
 sfld_bridge_div2,furniture,40,32,1,786,0,,,0,5,5,实机同屏摆放
 sfld_bridge_flag,furniture,24,48,1,889,1,,,0,8,8,实机同屏摆放
 sfld_bridge_hang,furniture,24,24,1,147,1,,,0,1,1,实机同屏摆放
+sfld_bridge_hang1,furniture,24,24,1,240,1,,,1,5,2,实机同屏摆放
+sfld_bridge_hang2,furniture,24,24,1,224,1,,,1,2,3,实机同屏摆放
 sfld_bridge_lamp,furniture,16,48,1,327,1,,,0,3,3,实机同屏摆放
 sfld_bridge_lamp1,furniture,16,48,1,306,1,,,0,2,2,实机同屏摆放
 sfld_bridge_lamp2,furniture,16,48,1,332,1,,,0,2,2,实机同屏摆放
@@ -325,6 +331,8 @@ sfld_c10_div1,furniture,40,32,1,1144,1,,,0,9,9,实机同屏摆放
 sfld_c10_div2,furniture,40,32,1,585,1,,,0,1,1,实机同屏摆放
 sfld_c10_flag,furniture,24,48,1,848,1,,,0,8,8,实机同屏摆放
 sfld_c10_hang,furniture,24,24,1,189,1,,,0,2,2,实机同屏摆放
+sfld_c10_hang1,furniture,24,24,1,199,1,,,1,2,3,实机同屏摆放
+sfld_c10_hang2,furniture,24,24,1,161,1,,,1,3,2,实机同屏摆放
 sfld_c10_lamp,furniture,16,48,1,379,1,,,0,5,5,实机同屏摆放
 sfld_c10_lamp1,furniture,16,48,1,327,1,,,0,3,3,实机同屏摆放
 sfld_c10_lamp2,furniture,16,48,1,306,1,,,0,2,2,实机同屏摆放
@@ -372,6 +380,8 @@ sfld_c11_div1,furniture,40,32,1,683,0,,,0,2,2,实机同屏摆放
 sfld_c11_div2,furniture,40,32,1,610,1,,,0,4,4,实机同屏摆放
 sfld_c11_flag,furniture,24,48,1,897,1,,,0,9,9,实机同屏摆放
 sfld_c11_hang,furniture,24,24,1,212,1,,,0,3,3,实机同屏摆放
+sfld_c11_hang1,furniture,24,24,1,266,1,,,1,5,2,实机同屏摆放
+sfld_c11_hang2,furniture,24,24,1,293,1,,,1,2,2,实机同屏摆放
 sfld_c11_lamp,furniture,16,48,1,332,1,,,0,2,2,实机同屏摆放
 sfld_c11_lamp1,furniture,16,48,1,283,1,,,0,1,1,实机同屏摆放
 sfld_c11_lamp2,furniture,16,48,1,300,1,,,0,3,3,实机同屏摆放
@@ -419,6 +429,8 @@ sfld_c12_div1,furniture,40,32,1,612,1,,,0,1,1,实机同屏摆放
 sfld_c12_div2,furniture,40,32,1,610,1,,,0,4,4,实机同屏摆放
 sfld_c12_flag,furniture,24,48,1,956,1,,,0,9,9,实机同屏摆放
 sfld_c12_hang,furniture,24,24,1,191,1,,,0,2,2,实机同屏摆放
+sfld_c12_hang1,furniture,24,24,1,187,1,,,1,3,2,实机同屏摆放
+sfld_c12_hang2,furniture,24,24,1,198,1,,,1,5,2,实机同屏摆放
 sfld_c12_lamp,furniture,16,48,1,327,1,,,0,3,3,实机同屏摆放
 sfld_c12_lamp1,furniture,16,48,1,332,1,,,0,2,2,实机同屏摆放
 sfld_c12_lamp2,furniture,16,48,1,316,1,sfld_cathedral_lamp,,1,2,4,实机同屏摆放
@@ -466,6 +478,8 @@ sfld_c1_div1,furniture,40,32,1,1144,1,,,0,9,9,实机同屏摆放
 sfld_c1_div2,furniture,40,32,1,786,0,,,0,5,5,实机同屏摆放
 sfld_c1_flag,furniture,24,48,1,897,1,,,0,8,8,实机同屏摆放
 sfld_c1_hang,furniture,24,24,1,212,1,,,0,3,3,实机同屏摆放
+sfld_c1_hang1,furniture,24,24,1,215,1,,,1,5,4,实机同屏摆放
+sfld_c1_hang2,furniture,24,24,1,245,1,,,1,2,3,实机同屏摆放
 sfld_c1_lamp,furniture,16,48,1,283,1,,,0,1,1,实机同屏摆放
 sfld_c1_lamp1,furniture,16,48,1,332,1,,,0,2,2,实机同屏摆放
 sfld_c1_lamp2,furniture,16,48,1,316,1,sfld_c6_lamp1,,1,2,4,实机同屏摆放
@@ -513,6 +527,8 @@ sfld_c2_div1,furniture,40,32,1,610,1,,,0,4,4,实机同屏摆放
 sfld_c2_div2,furniture,40,32,1,617,1,,,0,1,1,实机同屏摆放
 sfld_c2_flag,furniture,24,48,1,956,1,,,0,9,9,实机同屏摆放
 sfld_c2_hang,furniture,24,24,1,191,1,,,0,2,2,实机同屏摆放
+sfld_c2_hang1,furniture,24,24,1,282,1,,,1,3,3,实机同屏摆放
+sfld_c2_hang2,furniture,24,24,1,237,1,,,1,5,2,实机同屏摆放
 sfld_c2_lamp,furniture,16,48,1,300,1,,,0,3,3,实机同屏摆放
 sfld_c2_lamp1,furniture,16,48,1,379,1,,,0,5,5,实机同屏摆放
 sfld_c2_lamp2,furniture,16,48,1,332,1,,,0,2,2,实机同屏摆放
@@ -560,6 +576,8 @@ sfld_c3_div1,furniture,40,32,1,612,1,,,0,1,1,实机同屏摆放
 sfld_c3_div2,furniture,40,32,1,610,1,,,0,4,4,实机同屏摆放
 sfld_c3_flag,furniture,24,48,1,848,0,,,0,9,9,实机同屏摆放
 sfld_c3_hang,furniture,24,24,1,308,1,,,0,4,4,实机同屏摆放
+sfld_c3_hang1,furniture,24,24,1,219,1,,,1,5,3,实机同屏摆放
+sfld_c3_hang2,furniture,24,24,1,186,1,,,1,2,3,实机同屏摆放
 sfld_c3_lamp,furniture,16,48,1,327,1,,,0,3,3,实机同屏摆放
 sfld_c3_lamp1,furniture,16,48,1,272,1,,,0,2,2,实机同屏摆放
 sfld_c3_lamp2,furniture,16,48,1,283,1,,,0,1,1,实机同屏摆放
@@ -607,6 +625,8 @@ sfld_c4_div1,furniture,40,32,1,610,1,,,0,4,4,实机同屏摆放
 sfld_c4_div2,furniture,40,32,1,1144,1,,,0,9,9,实机同屏摆放
 sfld_c4_flag,furniture,24,48,1,897,1,,,0,8,8,实机同屏摆放
 sfld_c4_hang,furniture,24,24,1,256,1,,,0,2,2,实机同屏摆放
+sfld_c4_hang1,furniture,24,24,1,240,1,,,1,4,2,实机同屏摆放
+sfld_c4_hang2,furniture,24,24,1,208,1,,,1,2,3,实机同屏摆放
 sfld_c4_lamp,furniture,16,48,1,340,1,sfld_garden_lamp,,1,2,4,实机同屏摆放
 sfld_c4_lamp1,furniture,16,48,1,283,1,,,0,1,1,实机同屏摆放
 sfld_c4_lamp2,furniture,16,48,1,379,1,,,0,5,5,实机同屏摆放
@@ -654,6 +674,8 @@ sfld_c5_div1,furniture,40,32,1,1144,0,,,0,9,9,实机同屏摆放
 sfld_c5_div2,furniture,40,32,1,786,0,,,0,5,5,实机同屏摆放
 sfld_c5_flag,furniture,24,48,1,519,0,,,0,2,2,实机同屏摆放
 sfld_c5_hang,furniture,24,24,1,147,1,,,0,1,1,实机同屏摆放
+sfld_c5_hang1,furniture,24,24,1,291,1,,,1,5,3,实机同屏摆放
+sfld_c5_hang2,furniture,24,24,1,220,1,,,1,2,3,实机同屏摆放
 sfld_c5_lamp,furniture,16,48,1,306,1,,,0,2,2,实机同屏摆放
 sfld_c5_lamp1,furniture,16,48,1,332,1,,,0,2,2,实机同屏摆放
 sfld_c5_lamp2,furniture,16,48,1,283,1,,,0,1,1,实机同屏摆放
@@ -701,6 +723,8 @@ sfld_c6_div1,furniture,40,32,1,610,1,,,0,4,4,实机同屏摆放
 sfld_c6_div2,furniture,40,32,1,1144,0,,,0,9,9,实机同屏摆放
 sfld_c6_flag,furniture,24,48,1,889,0,,,0,8,8,实机同屏摆放
 sfld_c6_hang,furniture,24,24,1,214,1,,,0,5,5,实机同屏摆放
+sfld_c6_hang1,furniture,24,24,1,167,1,,,1,4,2,实机同屏摆放
+sfld_c6_hang2,furniture,24,24,1,246,1,,,1,3,2,实机同屏摆放
 sfld_c6_lamp,furniture,16,48,1,283,1,,,0,1,1,实机同屏摆放
 sfld_c6_lamp1,furniture,16,48,1,338,1,sfld_c1_lamp2,,1,2,3,实机同屏摆放
 sfld_c6_lamp2,furniture,16,48,1,379,1,,,0,5,5,实机同屏摆放
@@ -748,6 +772,8 @@ sfld_c7_div1,furniture,40,32,1,683,0,,,0,2,2,实机同屏摆放
 sfld_c7_div2,furniture,40,32,1,617,1,,,0,1,1,实机同屏摆放
 sfld_c7_flag,furniture,24,48,1,956,1,,,0,9,9,实机同屏摆放
 sfld_c7_hang,furniture,24,24,1,191,1,,,0,2,2,实机同屏摆放
+sfld_c7_hang1,furniture,24,24,1,249,1,,,1,3,3,实机同屏摆放
+sfld_c7_hang2,furniture,24,24,1,203,1,,,1,5,2,实机同屏摆放
 sfld_c7_lamp,furniture,16,48,1,300,1,,,0,3,3,实机同屏摆放
 sfld_c7_lamp1,furniture,16,48,1,332,1,,,0,2,2,实机同屏摆放
 sfld_c7_lamp2,furniture,16,48,1,327,1,,,0,3,3,实机同屏摆放
@@ -795,6 +821,8 @@ sfld_c8_div1,furniture,40,32,1,1144,1,,,0,9,9,实机同屏摆放
 sfld_c8_div2,furniture,40,32,1,610,1,,,0,4,4,实机同屏摆放
 sfld_c8_flag,furniture,24,48,1,897,1,,,0,9,9,实机同屏摆放
 sfld_c8_hang,furniture,24,24,1,147,1,,,0,2,2,实机同屏摆放
+sfld_c8_hang1,furniture,24,24,1,210,1,,,1,5,2,实机同屏摆放
+sfld_c8_hang2,furniture,24,24,1,171,1,,,1,2,3,实机同屏摆放
 sfld_c8_lamp,furniture,16,48,1,327,1,,,0,3,3,实机同屏摆放
 sfld_c8_lamp1,furniture,16,48,1,379,1,,,0,5,5,实机同屏摆放
 sfld_c8_lamp2,furniture,16,48,1,306,1,,,0,2,2,实机同屏摆放
@@ -842,6 +870,8 @@ sfld_c9_div1,furniture,40,32,1,786,0,,,0,5,5,实机同屏摆放
 sfld_c9_div2,furniture,40,32,1,617,1,,,0,1,1,实机同屏摆放
 sfld_c9_flag,furniture,24,48,1,848,1,,,0,7,7,实机同屏摆放
 sfld_c9_hang,furniture,24,24,1,212,1,,,0,3,3,实机同屏摆放
+sfld_c9_hang1,furniture,24,24,1,248,1,,,1,5,2,实机同屏摆放
+sfld_c9_hang2,furniture,24,24,1,262,1,,,1,2,3,实机同屏摆放
 sfld_c9_lamp,furniture,16,48,1,332,1,,,0,2,2,实机同屏摆放
 sfld_c9_lamp1,furniture,16,48,1,300,1,,,0,3,3,实机同屏摆放
 sfld_c9_lamp2,furniture,16,48,1,283,1,,,0,1,1,实机同屏摆放
@@ -889,6 +919,8 @@ sfld_cathedral_div1,furniture,40,32,1,1144,1,,,0,9,9,实机同屏摆放
 sfld_cathedral_div2,furniture,40,32,1,610,1,,,0,4,4,实机同屏摆放
 sfld_cathedral_flag,furniture,24,48,1,889,1,,,0,7,7,实机同屏摆放
 sfld_cathedral_hang,furniture,24,24,1,147,1,,,0,1,1,实机同屏摆放
+sfld_cathedral_hang1,furniture,24,24,1,313,1,,,1,5,2,实机同屏摆放
+sfld_cathedral_hang2,furniture,24,24,1,282,1,,,1,2,2,实机同屏摆放
 sfld_cathedral_lamp,furniture,16,48,1,350,1,sfld_c12_lamp2,,1,2,2,实机同屏摆放
 sfld_cathedral_lamp1,furniture,16,48,1,332,1,,,0,2,2,实机同屏摆放
 sfld_cathedral_lamp2,furniture,16,48,1,379,1,,,0,5,5,实机同屏摆放
@@ -936,6 +968,8 @@ sfld_dock_div1,furniture,40,32,1,617,1,,,0,1,1,实机同屏摆放
 sfld_dock_div2,furniture,40,32,1,683,0,,,0,2,2,实机同屏摆放
 sfld_dock_flag,furniture,24,48,1,897,1,,,0,8,8,实机同屏摆放
 sfld_dock_hang,furniture,24,24,1,191,1,,,0,2,2,实机同屏摆放
+sfld_dock_hang1,furniture,24,24,1,252,1,,,1,3,2,实机同屏摆放
+sfld_dock_hang2,furniture,24,24,1,202,1,,,1,5,2,实机同屏摆放
 sfld_dock_lamp,furniture,16,48,1,332,1,,,0,2,2,实机同屏摆放
 sfld_dock_lamp1,furniture,16,48,1,300,1,,,0,3,3,实机同屏摆放
 sfld_dock_lamp2,furniture,16,48,1,327,1,,,0,3,3,实机同屏摆放
@@ -983,6 +1017,8 @@ sfld_engine_div1,furniture,40,32,1,786,0,,,0,5,5,实机同屏摆放
 sfld_engine_div2,furniture,40,32,1,617,1,,,0,1,1,实机同屏摆放
 sfld_engine_flag,furniture,24,48,1,956,1,,,0,9,9,实机同屏摆放
 sfld_engine_hang,furniture,24,24,1,212,1,,,0,3,3,实机同屏摆放
+sfld_engine_hang1,furniture,24,24,1,269,1,,,1,5,2,实机同屏摆放
+sfld_engine_hang2,furniture,24,24,1,325,1,,,1,2,2,实机同屏摆放
 sfld_engine_lamp,furniture,16,48,1,300,1,,,0,3,3,实机同屏摆放
 sfld_engine_lamp1,furniture,16,48,1,332,1,,,0,2,2,实机同屏摆放
 sfld_engine_lamp2,furniture,16,48,1,283,1,,,0,1,1,实机同屏摆放
@@ -1030,6 +1066,8 @@ sfld_farm_div1,furniture,40,32,1,617,1,,,0,1,1,实机同屏摆放
 sfld_farm_div2,furniture,40,32,1,786,0,,,0,5,5,实机同屏摆放
 sfld_farm_flag,furniture,24,48,1,897,0,,,0,8,8,实机同屏摆放
 sfld_farm_hang,furniture,24,24,1,212,1,,,0,3,3,实机同屏摆放
+sfld_farm_hang1,furniture,24,24,1,185,1,,,1,5,2,实机同屏摆放
+sfld_farm_hang2,furniture,24,24,1,279,1,,,1,2,4,实机同屏摆放
 sfld_farm_lamp,furniture,16,48,1,272,1,,,0,2,2,实机同屏摆放
 sfld_farm_lamp1,furniture,16,48,1,332,1,,,0,2,2,实机同屏摆放
 sfld_farm_lamp2,furniture,16,48,1,283,1,,,0,1,1,实机同屏摆放
@@ -1077,6 +1115,8 @@ sfld_forge_div1,furniture,40,32,1,683,0,,,0,2,2,实机同屏摆放
 sfld_forge_div2,furniture,40,32,1,617,1,,,0,1,1,实机同屏摆放
 sfld_forge_flag,furniture,24,48,1,848,1,,,0,9,9,实机同屏摆放
 sfld_forge_hang,furniture,24,24,1,214,1,,,0,5,5,实机同屏摆放
+sfld_forge_hang1,furniture,24,24,1,268,1,,,1,4,3,实机同屏摆放
+sfld_forge_hang2,furniture,24,24,1,228,1,,,1,3,2,实机同屏摆放
 sfld_forge_lamp,furniture,16,48,1,283,1,,,0,1,1,实机同屏摆放
 sfld_forge_lamp1,furniture,16,48,1,332,1,,,0,2,2,实机同屏摆放
 sfld_forge_lamp2,furniture,16,48,1,306,1,,,0,2,2,实机同屏摆放
@@ -1124,6 +1164,8 @@ sfld_garden_div1,furniture,40,32,1,585,1,,,0,1,1,实机同屏摆放
 sfld_garden_div2,furniture,40,32,1,610,1,,,0,4,4,实机同屏摆放
 sfld_garden_flag,furniture,24,48,1,889,0,,,0,8,8,实机同屏摆放
 sfld_garden_hang,furniture,24,24,1,256,1,,,0,2,2,实机同屏摆放
+sfld_garden_hang1,furniture,24,24,1,232,1,,,1,4,3,实机同屏摆放
+sfld_garden_hang2,furniture,24,24,1,232,1,,,1,2,2,实机同屏摆放
 sfld_garden_lamp,furniture,16,48,1,340,1,sfld_c4_lamp,,1,2,4,实机同屏摆放
 sfld_garden_lamp1,furniture,16,48,1,283,1,,,0,1,1,实机同屏摆放
 sfld_garden_lamp2,furniture,16,48,1,332,1,,,0,2,2,实机同屏摆放
@@ -1156,12 +1198,12 @@ sfld_homes_cab2,furniture,32,40,1,1276,0,,,0,7,7,实机同屏摆放
 sfld_homes_cabl,furniture,48,32,1,853,0,,,0,4,4,实机同屏摆放
 sfld_homes_cabl1,furniture,48,32,1,941,1,,,0,4,4,实机同屏摆放
 sfld_homes_cabl2,furniture,48,32,1,1307,0,,,0,4,4,实机同屏摆放
-sfld_homes_crate,furniture,24,24,1,418,0,sfld_farm_crate2,,1,3,4,实机同屏摆放
-sfld_homes_crate1,furniture,24,24,1,313,0,,,0,1,1,实机同屏摆放
-sfld_homes_crate2,furniture,24,24,1,330,0,sfld_c1_crate,,1,6,3,实机同屏摆放
-sfld_homes_cratel,furniture,40,24,1,560,0,,,0,3,3,实机同屏摆放
-sfld_homes_cratel1,furniture,40,24,1,538,0,,,0,1,1,实机同屏摆放
-sfld_homes_cratel2,furniture,40,24,1,570,0,sfld_c1_cratel,,1,6,3,实机同屏摆放
+sfld_homes_crate,furniture,24,24,1,438,0,sfld_farm_crate2,,1,3,3,实机同屏摆放
+sfld_homes_crate1,furniture,24,24,1,236,0,,,1,1,2,实机同屏摆放
+sfld_homes_crate2,furniture,24,24,1,424,0,sfld_c1_crate,,1,6,2,实机同屏摆放
+sfld_homes_cratel,furniture,40,24,1,555,0,,,1,3,3,实机同屏摆放
+sfld_homes_cratel1,furniture,40,24,1,442,0,,,1,1,3,实机同屏摆放
+sfld_homes_cratel2,furniture,40,24,1,726,0,sfld_c1_cratel,,1,6,4,实机同屏摆放
 sfld_homes_desk,furniture,40,40,1,787,1,,,0,5,5,实机同屏摆放
 sfld_homes_desk1,furniture,40,40,1,1275,1,,,0,5,5,实机同屏摆放
 sfld_homes_desk2,furniture,40,40,1,1054,1,,,0,5,5,实机同屏摆放
@@ -1171,6 +1213,8 @@ sfld_homes_div1,furniture,40,32,1,612,1,,,0,1,1,实机同屏摆放
 sfld_homes_div2,furniture,40,32,1,786,0,,,0,5,5,实机同屏摆放
 sfld_homes_flag,furniture,24,48,1,956,1,,,0,9,9,实机同屏摆放
 sfld_homes_hang,furniture,24,24,1,247,1,,,0,2,2,实机同屏摆放
+sfld_homes_hang1,furniture,24,24,1,291,1,,,1,4,2,实机同屏摆放
+sfld_homes_hang2,furniture,24,24,1,236,1,,,1,3,3,实机同屏摆放
 sfld_homes_lamp,furniture,16,48,1,332,1,,,0,2,2,实机同屏摆放
 sfld_homes_lamp1,furniture,16,48,1,327,1,,,0,3,3,实机同屏摆放
 sfld_homes_lamp2,furniture,16,48,1,283,1,,,0,1,1,实机同屏摆放
@@ -1218,6 +1262,8 @@ sfld_market_div1,furniture,40,32,1,786,0,,,0,5,5,实机同屏摆放
 sfld_market_div2,furniture,40,32,1,612,1,,,0,1,1,实机同屏摆放
 sfld_market_flag,furniture,24,48,1,897,1,,,0,10,10,实机同屏摆放
 sfld_market_hang,furniture,24,24,1,226,1,,,0,2,2,实机同屏摆放
+sfld_market_hang1,furniture,24,24,1,250,1,,,1,5,3,实机同屏摆放
+sfld_market_hang2,furniture,24,24,1,254,1,,,1,2,2,实机同屏摆放
 sfld_market_lamp,furniture,16,48,1,300,1,,,0,3,3,实机同屏摆放
 sfld_market_lamp1,furniture,16,48,1,282,1,,,0,2,2,实机同屏摆放
 sfld_market_lamp2,furniture,16,48,1,332,1,,,0,2,2,实机同屏摆放
@@ -1265,6 +1311,8 @@ sfld_races_div1,furniture,40,32,1,1144,1,,,0,9,9,实机同屏摆放
 sfld_races_div2,furniture,40,32,1,786,0,,,0,5,5,实机同屏摆放
 sfld_races_flag,furniture,24,48,1,848,1,,,0,8,8,实机同屏摆放
 sfld_races_hang,furniture,24,24,1,308,1,,,0,4,4,实机同屏摆放
+sfld_races_hang1,furniture,24,24,1,220,1,,,1,5,2,实机同屏摆放
+sfld_races_hang2,furniture,24,24,1,198,1,,,1,2,3,实机同屏摆放
 sfld_races_lamp,furniture,16,48,1,283,1,,,0,1,1,实机同屏摆放
 sfld_races_lamp1,furniture,16,48,1,332,1,,,0,2,2,实机同屏摆放
 sfld_races_lamp2,furniture,16,48,1,272,1,,,0,2,2,实机同屏摆放
