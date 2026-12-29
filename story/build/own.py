@@ -46,7 +46,8 @@ def company(s,place,n,x,y,w):
                 if q.endswith("_seat"): seat=s.last
                 elif q.endswith("_table") and seat: [b[2].setdefault("parameters",{}).update(DINE) for b in s.m.ents[seat[1:]] if b[1]==seat[0]]
             X+=-1 if left else d+1
-def signatures(s,place,ys=None):
+ONCE={"engine","dock","forge","market","races","garden","cathedral","farm","academy","archive","bridge"}
+def signatures(s,place,ys=None,once=False):
     """the big one-off pieces: on every deck where the street leaves room, against the back wall, from the ceiling"""
     import numpy as np
     from town import dims
@@ -72,7 +73,8 @@ def signatures(s,place,ys=None):
                             if not s.occ[b].any() and not m.fg[b].any(): L.append((x,yy-q["h"]))
                             break
                         if m.fg[yy,x:x+q["w"]].any(): break
-        C=[]
+        C=[(x+q["w"]//2,y) for (x,y),l in m.ents.items() for e in l if e[0]=="object" and e[1]==n] if once else []       # 按职能搭好的城区已经给它们留了位置，这里只补缺的
+        want=1 if once else want
         for i in r.permutation(len(L)):
             x,y=L[i]
             if len(C)>=want: break

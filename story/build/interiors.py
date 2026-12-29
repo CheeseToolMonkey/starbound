@@ -7,13 +7,14 @@ import decor
 TABLES="/home/user/starbound/docs/art/interiors/"
 ROLE={}
 for r,ks in dict(sleep="home homeblue homelunar homesand homecity keephome",berth="bunk cabin barracks",office="office redoffice control class scribe studio lab",
-    eat="cafe noodle bar mess dining tea kitchen keepkitchen",shop="records grocer boutique spice cloth potion arms gadget florist pets",store="store cargo armory laundry").items():
+    eat="cafe noodle bar mess dining tea kitchen keepkitchen",shop="records grocer boutique spice cloth potion arms gadget florist pets",store="store cargo armory laundry",
+    works="boilers pumps breakers hoist moulds smelting scrapbay seedbed irrigation coldstore radio magazine").items():
     for k in ks.split(): ROLE[k]=r
 # pieces of the place's own set: heads may carry a room, the others only accompany
 HEAD=dict(sleep="bed+lamp bed shelf+seat seat+table+seat cab+plant",berth="bed+crate bed+cab bed",office="desk+seat desk+seat+lamp seat+desk+shelf",eat="seat+table+seat seat+table shelf+seat",
-    shop="shelf+shelf shelf+crate cab+shelf crate+cab",store="cratel+crate shelf+cratel cratel+cratel",public="shelf+cab cab+plant div+seat+seat shelf+plant")
+    shop="shelf+shelf shelf+crate cab+shelf crate+cab",store="cratel+crate shelf+cratel cratel+cratel",works="cratel+crate crate",public="shelf+cab cab+plant div+seat+seat shelf+plant")
 SIDE=dict(sleep="cab shelf plant crate div lamp seat+table",berth="cab shelf crate lamp seat cratel",office="shelf cab plant lamp div",eat="cab shelf plant div lamp crate",
-    shop="shelf crate cab plant lamp cratel div",store="cratel crate shelf lamp cab",public="shelf plant lamp div cab crate seat+seat")
+    shop="shelf crate cab plant lamp cratel div",store="cratel crate shelf lamp cab",works="crate cratel lamp",public="shelf plant lamp div cab crate seat+seat")
 ROWS={"class","mess","chapel","barracks","server","library","stacks","clinic","cargo"}       # here a repeated piece makes sense
 LAYOUT=dict(store=("stock","left","right"),berth=("left","right","split"))
 WALL="pic ledge pics dial flag sign".split()
@@ -158,7 +159,7 @@ class Rooms:
         """walls and light; what the table asks for goes first"""
         from own import ok
         W,h=r["x1"]-r["x0"],r["h"]
-        walls=[(g,.15) for g in R["wall"] if all(ok(n,place) for n in g)]+[(g,0) for q in WALL for g in own(place,q)]
+        walls=[(g,.15) for g in R["wall"] if all(ok(n,place) for n in g)]+[(g,0) for q in (("dial","sign") if role(r["kind"])=="works" else WALL) for g in own(place,q)]
         W_=[wall] if wall and low(wall,h) else own(place,S["wall_fallback"])[:1] if S else []
         hang=min(("one","even","side"),key=lambda l:sum(w for w,r in N if r["hang"]==l)+.6*rng.random())
         deco=min(("row","over","high","pair"),key=lambda l:sum(w for w,r in N if r["deco"]==l)+.6*rng.random())

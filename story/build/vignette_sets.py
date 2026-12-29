@@ -338,9 +338,7 @@ HAND = {}
 CUBE = "monarch_deco_1"      # 看上去像缺图的方块，全部换掉
 # 原有摆设换位置：(物件, 原来的 x, y, 新的 x, y[, 换成哪件])
 MOVE = dict(sflking=[("sflx_c5_knight", 781, 125, 712, 122),       # 提线甲挂到城楼正中、王座上方
-                    ("medievalmap", 810, 125, 773, 125)],        # 原来悬在升降道的箭头前
-            sflmsmarket=[("sfld_market_desk1", 441, 73, 441, 73, "sfld_market_desk"), ("sfld_market_crate", 484, 75, 484, 75, "sfld_market_crate2")],
-            sflmorningstar=[("sfld_dock_flag", 623, 33, 623, 35, "sfld_dock_pics1")])
+                    ("medievalmap", 810, 125, 773, 125)])        # 原来悬在升降道的箭头前
 HAND["sflking"] = [("sfld_c5_hang1", 703, "top"), ("sfld_c5_hang2", 724, "top")]      # 提线甲两侧各一盏灯，不然只剩轮廓
 Y, L, F = 120, 96, 104      # 夜饭：夜市和绞盘房的街面，船底旧轨，旧隔舱
 HAND["sflsupper"] = [

@@ -12,8 +12,8 @@ D=[
 ("dock","船坞","护卫舰、改装台，和你的船。",(16,30,54),(70,110,150),175,"/music/space-explorer.ogg","cool",[(A+"orion_shipcrew",S7),(A+"arcanian_astralPilot",["arcanian","human"]),(A+"titancorp_friendlyAssembler",["human","apex"]),(A+"gilten_seekerguard",["gilten"])],[("merchant","human")],
  ["别站在黄线里面。那条线就是给站在里面的人画的。","那艘护卫舰是你开回来的？左舷少了一半，右舷多了一半，奇迹。","船坞有十五个泊位，十四艘船。空着的那个，我们每天还是照样擦。","飞行员分两种：老的，和大胆的。没有又老又大胆的。","昨晚三号吊车自己动了一下。班长说是风。这里没有风。","新来的？头盔往左拧。往右拧的人已经不需要头盔了。","你要是在外面看见一艘涂着鸭子的船，替我打个招呼。那是我哥。","补给单上写着“勇气，一箱”。仓库居然真的发了，是辣酱。"],""),
 ("forge","铸造坊","船壳上每一块补丁都是这里浇的。",(40,10,4),(196,84,26),150,"/music/pedal-to-the-metal.ogg","fire",[(A+"steelblades_aegisDefender",["glitch","human"]),(A+"steelblades_aegisSharpshooter",["apex","human"]),(A+"titancorp_friendlyElite",["human"]),("arcana_crewmember_roboticist",S7)],[("blacksmith","glitch")],
- ["船壳上每一块补丁我都认识。有几块还有名字。","热？你该夏天来。开玩笑的，这里没有夏天。","这炉铁水昨天还是赤环的驱逐舰。","十五口坩埚，从来没有同时停过。停过一次，那天舰长结婚。","我师父说，铁会记仇。所以浇之前要先跟它道个歉。","你那把刀拿来我看看……嗯。它没事，是你握得太紧。","他们要我造一口钟。我造了十一年了，每次敲都像锅。","眉毛？铸造坊的人不需要眉毛。"],
- "铸造坊。铁水从二十层楼高的地方落下来，没有人抬头看。"),
+ ["船壳上每一块补丁我都认识。有几块还有名字。","热？你该夏天来。开玩笑的，这里没有夏天。","这炉铁水昨天还是赤环的驱逐舰。","整间铸造坊就这一口主炉，从来没有停过。停过一次，那天舰长结婚。","我师父说，铁会记仇。所以浇之前要先跟它道个歉。","你那把刀拿来我看看……嗯。它没事，是你握得太紧。","他们要我造一口钟。我造了十一年了，每次敲都像锅。","眉毛？铸造坊的人不需要眉毛。"],
+ "铸造坊。废舰从最上层进来，到最下层出去的时候，已经是一张新的船壳。没有人抬头看铁水。"),
 ("homes","居住区","三十万人睡在这里。你的舱房也在。",(20,18,40),(140,96,86),165,"/music/by-the-fireplace.ogg","warm",[(A+"romantic_villager",["human"]),(A+"arcanian_villager",["arcanian"]),(A+"gelsemis_villager",["gelsemis"]),(A+"romantic_artist",["human"]),("villager",S7),(A+"romantic_butler",["human"])],[("arcana_npc_gilten_clothesMerchant","gilten")],
  ["我家在六层，走到大教堂要一个小时。我奶奶坚持每天走。","隔壁又在练小号。十一公里长的船，偏偏住我隔壁。","孩子问我，天为什么是黑的。我说天就是黑的，画上那个蓝的才是假的。","顶楼的花盆是谁的？再掉一次我就报告舰长。","新船员？房租用故事付也行，房东喜欢听着陆的故事，他没着过陆。","楼下那只猫是军官编制。别笑，它的军衔比我高。","昨晚灯灭了四秒。整条街的人都走出来，谁也没说话，就站着数。","我结婚那天全楼的人都来了，因为我们家的墙塌了。"],
  "居住区。窗户一格一格亮着，每一格里都有人在吵架、做饭、睡觉。有人把被子晒在离真空只有两米的地方。"),
@@ -45,27 +45,54 @@ D=[
 KEYS=[d[0] for d in D]; WORLD={k:"sflmorningstar" if k=="dock" else "sflms"+k for k in KEYS}; NPC=60
 def spot(s,w=36,want=None,y=None):
     """a stretch of the main street without houses, shafts or story things"""
-    y=y or s.levels[0]; want=want or s.W//2; H=[(a-2,a+c+2) for a,b,c,_ in s.houses if b==y]+[(l[0]-10,l[0]+18) for l in s.lifts if l[2]<=y+4]+[(p[0]-9,p[0]+9) for p in s.m.places.values() if p[1]<y+12]
+    y=y or s.levels[0]; want=want or s.W//2; H=[(a-2,a+c+2) for a,b,c,_ in s.houses if b==y]+[(l[0]-10,l[0]+18) for l in s.lifts if l[2]<=y+4]+[(p[0]-9,p[0]+9) for p in s.m.places.values() if p[1]<y+12]+[(q[0]-2,q[2]+2) for q in getattr(s.m,"keepout",()) if q[1]<y+31 and q[3]>y]      # 大机器前面不开门
     m=s.m; best=None
     for x in range(24,s.W-24-w):
         if any(x<b and x+w>a for a,b in H) or not (m.fg[y-1,x:x+w]>0).all() or m.fg[y:y+22,x:x+w].any(): continue
         d=abs(x+w/2-want)
         if best is None or d<best[0]: best=(d,x)
     return best and best[1]
+# 每个区两扇相邻舱门的位置（大致的中心，gateway 找最近的空处）。两门之间是主路，一定经过这个区的主地标和传送门；门外的街面是支路
+GATES=dict(engine=(None,1020),dock=(630,1262),forge=(545,1240),homes=(530,970),market=(610,985),races=(470,1350),garden=(430,1160),cathedral=(540,960),farm=(400,1085),academy=(490,1110),archive=(520,1070),bridge=(480,None))
+def things(m): return {(q,e[1]) for q,l in m.ents.items() for e in l if e[0]=="object" and not e[1].startswith("sfllight")}
+def gateway(s,want,taken,name):
+    """街边一座舱门间：画在后墙上，不挡路。返回舱门的左边缘"""
+    m=s.m; Y=s.levels[0]; S=s.s; w=18; best=None
+    H=[(a-1,a+c+1) for a,b,c,_ in s.houses if b==Y]+[(l[0]-4,l[0]+l[1]+4) for l in s.lifts if l[2]<=Y+4<=l[3]]+[(p[0]-7,p[0]+9) for p in m.places.values() if abs(p[1]-Y)<10]+[(q[0],q[2]) for q in getattr(m,"keepout",()) if q[1]<Y+15 and q[3]>Y]+taken
+    for x in range(20,s.W-20-w):
+        if any(x<b and x+w>a for a,b in H) or not (m.fg[Y-1,x:x+w]>0).all() or m.fg[Y:Y+15,x:x+w].any(): continue
+        d=abs(x+w/2-want)
+        if best is None or d<best[0]: best=(d,x)
+    assert best and best[0]<70,(s.name,"no room for the gate",want,best); x=best[1]
+    had=things(m); s.clear(x,Y,w,15); [print("  gate took",s.name,q) for q in sorted(had-things(m))]
+    m.rect(x,Y,w,15,S["mass"],"bg"); m.rect(x+1,Y,1,14,S["line"],"bg"); m.rect(x+w-2,Y,1,14,S["line"],"bg"); m.rect(x-1,Y+14,w+2,2,S["rib"],"bg"); m.rect(x-1,Y+15,w+2,1,S["trim2"],"bg"); m.rect(x+4,Y,10,12,S["dark"],"bg")
+    s.block(x-1,Y,w+2,16); m.__dict__.setdefault("keepout",[]).append((x-2,Y,x+w+2,Y+15)); print("  gate",s.name,name,"at",x+9,"wanted",want); return x+4
+def hop(s,a,b):
+    """主路上的楼梯从街面第一级就接上，按住方向键的人会被带上楼。拿掉最低一级：上楼跳一下，走路从下面过"""
+    m=s.m; Y=s.levels[0]; pl=np.array([bool(q) and "latform" in q[0] for q in m.mats])[m.fg]; out=[]
+    for x in range(a,b):
+        for d in(-1,1):
+            if pl[Y,x] and not pl[Y,x-d] and all(pl[Y+n,x+d*n] for n in range(4)): out.append(x)
+    for x in out: m.fg[Y,x]=0
+    return out
 def build(out,dump,world,sky):
     import chap, kit, interiors
     P=out+"/parallax/images/"; inner(out,dump); st=[]; import maplib
     for i,(key,name,text,top,hor,light,music,glow,folk,shops,lines,first) in enumerate(D):
         s=ms.D[key](); w=WORLD[key]; Y=s.levels[0]; m=s.m; ms.below(s); s.link(); [print("  no room for",n) for n in interiors.feature(s)]
         # portal
-        x=spot(s,want={"dock":1050,"bridge":540}.get(key)); assert x,key+": no room for the portal"
-        s.clear(x+2,Y,32,31); s.mid("sflportal",x+18,Y,uid="ark_portal",force=True,reuse=True,portal=i); s.block(x+2,Y,32,31); st.append({"name":name,"text":text,"world":w,"at":[x+20,Y+3]})
-        # gates
+        x=spot(s,want={"dock":1050,"bridge":540,"forge":585}.get(key)); assert x,key+": no room for the portal"
+        big=things(m); s.clear(x+2,Y,32,31); [print("  portal took",key,q) for q in sorted(big-things(m))]; s.mid("sflportal",x+18,Y,uid="ark_portal",force=True,reuse=True,portal=i); s.block(x+2,Y,32,31); st.append({"name":name,"text":text,"world":w,"at":[x+20,Y+3]})
+        # 舱门在主街上，不在街的尽头：从船尾走到船头只走每个区中间的一段，外翼从同一条街接着走就能到
+        gl=[None,None]
         for side,j in((0,i-1),(1,i+1)):
-            gx=4 if not side else s.W-14; nb=D[j] if 0<=j<len(D) else None
-            if nb: s.put("sflhatch",gx,Y,force=True,uid="ark_gate_%s"%("lr"[side]),reuse=True,warp=("L" if side else "R",WORLD[nb[0]]))
-            else: s.put("sflhatch",gx,Y,force=True,uid="ark_gate_%s"%("lr"[side]),reuse=True,radio=[["none","再往外就是真空了。门上有人写：“到头了，回去吃饭。”"]])
-        import own; got=own.signatures(s,key); print("  set",key,got)
+            nb=D[j] if 0<=j<len(D) else None; edge=4 if not side else s.W-14
+            if not nb: s.put("sflhatch",edge,Y,force=True,uid="ark_gate_%s"%("lr"[side]),reuse=True,radio=[["none","再往外就是真空了。门上有人写：“到头了，回去吃饭。”"]]); continue
+            gx=gateway(s,GATES[key][side],[(x-2,x+38)],nb[1]); gl[side]=gx
+            s.put("sflhatch",gx,Y,force=True,uid="ark_gate_%s"%("lr"[side]),reuse=True,warp=("L" if side else "R",WORLD[nb[0]]),label=("往船头：%s" if side else "往船尾：%s")%nb[1])
+            m.rect(edge,Y,10,12,s.s["mass"])           # 街尽头原来的门洞封死
+        print("  first steps taken off",key,hop(s,gl[0] or 14,gl[1] or s.W-14))
+        import own; got=own.signatures(s,key,once=key in own.ONCE); print("  set",key,got)
         # residents
         T=jobs.types(key); jobs.run(out,dump,key,lines); G=[]
         for t,sp in folk:
@@ -73,7 +100,7 @@ def build(out,dump,world,sky):
             USED.add(t); n="sflg%s%d"%(key,len(G)); G.append((n,sp)); resident(out,dump,n,t,lines)
             if len(G)==2: break
         pairs(s,key); crowd(s,(T+G[:1])*2+G[1:] if G else T,NPC); lights(s,glow,26 if key in("cathedral","archive") else 34)
-        q=[h for h in s.houses if h[1]==Y]; q=sorted(q,key=lambda h:abs(h[0]-x))
+        q=[h for h in places(s) if h[1]==Y]; q=sorted(q,key=lambda h:abs(h[0]-x))
         for (t,sp),h in zip(shops,q[1:]): s.folk(h[0]+h[2]//2,Y,t,sp)
         bad=anchors.check(m,name,prune=True,quiet=True)
         if key in("dock","market"): kit.place(s,w); bad+=anchors.check(m,name,prune=True,quiet=True)
@@ -84,14 +111,15 @@ def build(out,dump,world,sky):
         if key!="dock": m.start(s.W//2 if m.fg[Y-1,s.W//2] and not m.fg[Y:Y+5,s.W//2].any() else x+20,Y+1); 
         S0=[k for k,v in m.ents.items() if ["playerstart"] in v][0]; cell=[S0[0],S0[1]+6]; m.stage(*cell,"sflscene","director",scene="/scripts/sfl/scene_%s.config"%w,cell=cell)
         import vignette; [print("  ark",name,*b) for b in vignette.run(m,w,key,s) or []]       # 最后一遍：空段和空墙
-        s.info=dict(w=w,Y=Y,W=s.W,start=S0,first=first,key=key,sky=(top,hor,light),music=music); st[-1]["s"]=s
+        for f,*q in m.__dict__.get("after",()): f(m,*q)
+        s.info=dict(w=w,Y=Y,W=s.W,gates=gl,start=S0,first=first,key=key,sky=(top,hor,light),music=music); st[-1]["s"]=s
     # gates know their targets only after all districts have a size
     for a in st:
         for (x,y),l in a["s"].m.ents.items():
             for e in l:
                 p=e[0]=="object" and e[2].get("parameters",{}).get("sfl",{}); 
                 if p and isinstance(p.get("warp"),tuple):
-                    side,wd=p["warp"]; b=[q["s"] for q in st if q["world"]==wd][0].info; p["warp"]="InstanceWorld:%s=%d.%d"%(wd,20 if side=="L" else b["W"]-20,b["Y"]+3)
+                    side,wd=p["warp"]; b=[q["s"] for q in st if q["world"]==wd][0].info; p["warp"]="InstanceWorld:%s=%d.%d"%(wd,b["gates"][side=="R"]+5,b["Y"]+3)      # 落在对面那扇门前
     import extra
     for a in st:
         s=a.pop("s"); q=s.info; c=s.m.save(out,"/dungeons/sfl/"+q["w"],q["w"],protected=True); ev=[{"id":"cp","act":[{"checkpoint":list(q["start"])}]}]
@@ -116,9 +144,10 @@ def build(out,dump,world,sky):
     dump(links(),out,"/scripts/sfl/links.config")
     dump({"stations":st},out,"/interface/sfl/stations.config")
 LIFTS=set(); USED=set()   # USED: Arcana townsfolk already living in another district
+def places(s): return list(s.houses)+list(getattr(s,"bays",()))      # 房子，加上各区敞开的工位
 def pairs(s,key):
     """neighbours who have something to say to each other stand side by side: every talk twice, on streets and decks"""
-    m=s.m; H=[h for h in s.houses]; N={k[0]:("sflr%s%d"%(key,i),k[2]) for i,k in enumerate(jobs.J[key])}; n=0
+    m=s.m; H=places(s); N={k[0]:("sflr%s%d"%(key,i),k[2]) for i,k in enumerate(jobs.J[key])}; n=0
     for (a,b),_ in jobs.T[key]*2:
         for _ in range(60):
             h=H[int(s.rng.integers(len(H)))]; x=h[0]+h[2]+3+int(s.rng.integers(0,14)); y=h[1]
@@ -149,7 +178,7 @@ def links():
     return L
 def crowd(s,types,n):
     """residents: two thirds in the houses and on the decks near them, the rest on the streets"""
-    m=s.m; k=0; t=0; H=list(s.houses); r=s.rng
+    m=s.m; k=0; t=0; H=places(s); r=s.rng
     while k<n and t<n*30:
         t+=1; h=H[int(r.integers(len(H)))]; ty,sp=types[k%len(types)]
         if k%2: h=min((H[int(r.integers(len(H)))] for _ in range(5)),key=lambda q:q[1])
