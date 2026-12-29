@@ -140,7 +140,7 @@ def texts():
       **{"in":n("别管我，看着上面！"),"l":n(["断电也能送？那别拆。先把读头给我卸了。","他们把旧走廊翻过来当船坞的底板，我在夹层里卸压，牌子留在饭盒上占位。饭盒先回了船，值班台就当我也回来了。",["alu","你敲管子了吧。每次出餐，排烟机一响，我只听见前三下。"]],o("回去吃饭。","go",set=["sp_met"])),
       "p":n(["（她从里面把货轨抬起来，扣成一段能踩的格栅，拿一截焊条横塞进卡扣。）","他们把旧走廊翻过来当船坞的底板，我在夹层里卸压，牌子留在饭盒上占位。饭盒先回了船，值班台认牌子不认人，就当我也回来了。",["alu","所以每送回一只空盒，屏上就多登一次舰，餐车就多吐一张单。"],"牌子我自己揣着了。这条轨往后只走人。",["alu","下回来吃饭，还从这儿钻？"],"下回我走正门。你这儿也算个门了。"],o("回去吃饭。","go",set=["sp_met","sp_short"])),
       "go":n("走，凉了就不好吃了。",o("一起回夜市。",send=ev_("home")),o("我再看看。")),"nl":n("线留着，读头拆了。谁还在外头干活，饭就能送到谁手上，不用先问他登没登舰。"),"np":n("看见墙边那截梯子没有？从这儿下去是船坞底下，从那头上来是夜市。三天前要是有这条路，我自己就走回来了。"),"zp":n("你看，这门槛才一掌高。往后我能自己走回来了。"),"z":n("手别往卡口里伸。筷子伸进去就行。")})
-    talk("sp_window","alu",[{"flags":["sp_line","sp_next"],"no":["sp_meal"],"node":"a"},{"flags":["sp_line","sp_next"],"node":"b"},{"flags":["sp_path","sp_next"],"node":"p"},{"node":"z"}],a=n("出舱前先吃一口。碗放回槽里就行。",o("（接过热饭）",claim=["sp_meal",[{"name":"meatstew","count":1}]]),o("先放着。")),b=n("（空碗。佟婶拿筷子疏通着卡口。）",who="none"),p=n("（窗关着，不再自动送餐了。碗倒扣在托架上，等人自己上门来盛。）",who="none"),z=n("（卷帘关着，托架上扣着一只空碗。）",who="none"))
+    talk("sp_window","alu",[{"flags":["sp_line","sp_next"],"no":["sp_meal"],"node":"a"},{"flags":["sp_line","sp_next"],"node":"b"},{"flags":["sp_path","sp_next"],"node":"p"},{"node":"z"}],a=n("出舱前先吃一口。碗放回托架上就行。",o("（接过热饭）",claim=["sp_meal",[{"name":"meatstew","count":1}]]),o("先放着。")),b=n("（空碗。佟婶拿筷子疏通着卡口。）",who="none"),p=n("（窗关着，不再自动送餐了。碗倒扣在托架上，等人自己上门来盛。）",who="none"),z=n("（卷帘关着，托架上扣着一只空碗。）",who="none"))
     Reg.dialogs["sp_home"]=d("none",[{"node":"a"}],a=n("（回舰信标。）",o("返回晨星号",warp="InstanceWorld:sflmorningstar"),o("从头再来一遍。（清掉这段试玩的全部记录）",send=ev_("restart")),o("留下。")))
     link("sflmorningstar",WORLD,"ms_launch")
 # ---------------------------------------------------------------- 地图
@@ -195,7 +195,7 @@ def scene(s):
     go=lambda g,pts,v=14:{"carry":[g,[list(p) for p in pts],v]}; load=lambda g,q:{"group":g,"order":"sfl_load","arg":q}; hit=lambda t,g,at,**p:{"spawn":"monster","type":"sfl"+t,"group":g,"at":list(at),"quiet":True,"keep":True,"params":p}; send=lambda u,m_,*a:{"send":[u,m_,*a]}
     TRAY=[108,Y+13]; near=lambda r,g,at,**w: s.spawners.append({"when":{"enter":r,**w},"every":1,"max":1,"act":{"spawn":"vehicle","type":"sflspclamp","group":g,"at":list(at),"quiet":True}})
     near([20,Y,156,Y+18],"clamp",TRAY); near([HA-4,L,292,F+10],"low",[142,L+11]); near([158,Y,288,Y+24],"back",[268,Y+21])
-    on("start",{},{"unflag":["sp_busy","sp_hold","sp_fight","sp_lout","sp_rout","sp_card"]},{"when":{"flags":["sp_next"]},"place":[["sp_tong",[116,Y+2],-1]]},{"when":{"flags":["sp_open"],"no":["sp_next"]},"checkpoint":[280,F+1]})
+    on("start",{},{"unflag":["sp_busy","sp_hold","sp_fight","sp_lout","sp_rout","sp_card"]},{"when":{"flags":["sp_next"]},"place":[["sp_tong",[116,Y+2],-1]]},{"when":{"flags":["sp_open"],"no":["sp_next"]},"checkpoint":[280,F+1]},{"when":{"flags":["sp_open"],"no":["sp_next"]},"move":[280,F+2]})
     on("hello",{"no":["sp_sent"]},D(1.5,**rad(["alu","收摊了。……怎么又吐一张单子？"])),D(1.5,objective="看看餐车旁的托盘"))
     # 空盒先走一趟，门外没有走廊
     on("sent",{"flags":["sp_sent"],"no":["sp_open"]},load("clamp","on"),D(.6,**go("clamp",[(120,Y+15),(147,Y+15)])),D(3.4,**load("clamp","off")),D(3.6,**rad(["none","（夹具绕过人群，把盒子送进一扇焊死的舱门。脚下的回收口亮了。）"],["alu","饭从新轨送，空盒也该从新轨回来。谁在用这条旧轨？"])),D(4,**go("clamp",[TRAY])),D(3.6,objective="钻进回收口，或者去右边的绞盘房"))

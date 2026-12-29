@@ -109,7 +109,11 @@ function init()
   end)
   message.setHandler("sfl_push", function(_, _, v) mcontroller.setVelocity(v) end)
   message.setHandler("sfl_opening", function() queueRadio(self.cfg.openings[player.species()] or self.cfg.openings.other) end)
-  message.setHandler("sfl_quest", function(_, _, id) startQuest(id) end)
+  message.setHandler("sfl_quest", function(_, _, id)
+    -- 试玩样板做完以后标记还在，再接一次会当场完成、重复发钱。
+    for _, own in pairs(self.cfg.worldQuest) do if own == id and player.hasCompletedQuest(id) then return end end
+    startQuest(id)
+  end)
 
   -- 进入剧情地图时把剧情任务设为追踪，指南针才会指它。
   self.track = (player.worldId() or ""):find("InstanceWorld:sfl") ~= nil

@@ -20,6 +20,8 @@
 | `objects/sfl/sflsplever_lit.png` | 64 × 40 | 2 |
 | `objects/sfl/sflsplock.png` | 64 × 48 | 2 |
 | `objects/sfl/sflsplock_lit.png` | 64 × 48 | 2 |
+| `objects/sfl/sflspmeal.png` | 80 × 40 | 2 |
+| `objects/sfl/sflspmeal_lit.png` | 80 × 40 | 2 |
 | `objects/sfl/sflspmemo.png` | 48 × 24 | 2 |
 | `objects/sfl/sflspmemo_lit.png` | 48 × 24 | 2 |
 | `objects/sfl/sflspmonitor.png` | 96 × 48 | 2 |
