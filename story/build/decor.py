@@ -216,7 +216,9 @@ ALT=dict(engine=("screen write","drawers server","brazier cactus","post hook","b
  garden=("shop altar","chest drawers","flower mushroom","hook post","sack barrel","rail stones"),cathedral=("write scope","chest glass","flower brazier","post spire","box basket","fold stones"),farm=("write scope","chest drawers","flower fern","post hook","barrel basket","rail rack"),academy=("screen write","locker glass","fern tank","tube post","box canister","rail pipes"),archive=("scope altar","chest glass","mushroom urn","orb tree","box barrel","fold rail"),bridge=("write scope","glass drawers","bonsai fern","tree post","books barrel","fold rack"),
  c1=("anvil write","drawers locker","urn crystal","post tree","barrel basket","fold rack"),c2=("gauge write","locker drawers","tank mushroom","spire post","box barrel","stones rail"),c3=("altar scope","chest glass","crystal urn","stalk hook","basket sack","rail stones"),c4=("altar write","drawers glass","fern flower","hook spire","barrel sack","stones fold"),c5=("write shop","chest drawers","flower urn","post hook","sack box","fold rack"),c6=("write scope","chest drawers","brazier cactus","tree spire","sack books","stones fold"),
  c7=("gauge write","server drawers","crystal cactus","post orb","canister barrel","pipes rail"),c8=("write altar","server arch","crystal bonsai","spire tree","books canister","fold stones"),c9=("gauge screen","chest server","brazier urn","tube hook","barrel box","rack rail"),c10=("write scope","arch glass","urn mushroom","orb tree","box basket","fold rail"),c11=("screen write","chest drawers","tank cactus","hook tube","sack barrel","pipes stones"),c12=("shop screen","glass arch","bonsai mushroom","post tree","books box","rail stones"))   # desk, cab, plant, lamp, crate, div
-MORE="table desk cab cabl shelf plant lamp crate cratel div pic pics ledge sign".split()
+MORE="table desk cab cabl shelf plant lamp crate cratel div pic pics ledge sign hang".split()
+# 每个地方三款吊灯：第一款是原来的，后两款换外形不换料子。占位图，成品由 Codex 画
+HANG=dict(bowl="paper cage",paper="bowl crystal",cage="bowl strip",strip="cage bowl",chand="bowl crystal",vine="paper crystal",crystal="chand cage")
 GCOL={"fire":(150,84,36),"cyan":(50,120,140),"gold":(140,104,50),"pink":(140,50,96),"blue":(50,86,150),"green":(70,130,56),"violet":(104,50,150),"white":(120,124,140),"red":(140,40,36)}
 WORD={"bed":"床","seat":"座位","table":"桌子","desk":"工作台","cab":"柜子","cabl":"长柜","shelf":"架子","plant":"摆设","lamp":"灯","crate":"箱子","cratel":"货箱","div":"隔断","flag":"旗","pic":"画","pics":"小画","dial":"挂饰","ledge":"搁板","sign":"招牌","hang":"吊灯"}
 NOTE=dict(engine="每一颗螺丝都拧到底，再退半圈。让它喘气。",dock="漆是上个月补的，花纹是二十年前画的。",forge="自己打的，自己用，坏了自己骂。",homes="搬过三次家，每次都差点扔掉。",market="砍过价的。左边那条腿是赠品。",races="七个人一起做的，吵了七天。",garden="上面的叶子不是画的，是自己长出来的。",cathedral="擦得很亮，因为有人每天都来擦。",farm="闻起来像上午。",academy="有人在底下刻了公式，还算错了。",archive="你看它的时候，它也在看你。",bridge="钉死在甲板上。上一次没有钉，它飞了出去。",
@@ -238,7 +240,7 @@ def write(out,dump,n,frames,w,h,kind,light,name,text,cycle=1.2,**k):
       "orientations":[{"imageLayers":L,"imagePosition":[0,0],**({"frames":N,"animationCycle":cycle} if N>1 else {}),"spaces":sp,"anchors":[an],"renderLayer":"Object-%d"%(4 if kind=="wall" else 3 if w>=7 else 2)}],**k},out,D+n+".object")
 def paint(key,pc,v=0):
     f,w,h,kind=PIECES[pc]; p=Pix(w*8,h*8); S=dict(SET[key])
-    if v: S["seed"]+=v*53+v; S.update({k:q.split()[v-1] for k,q in zip(("desk","cab","plant","lamp","crate","div"),ALT[key])})
+    if v: S["seed"]+=v*53+v; S.update({k:q.split()[v-1] for k,q in zip(("desk","cab","plant","lamp","crate","div"),ALT[key])}); S["hang"]=HANG[S["hang"]].split()[v-1]
     f(p,S); return p
 def run(out,dump):
     import sig_ark, sig_war
@@ -253,6 +255,9 @@ def run(out,dump):
             for v in range(3 if pc in MORE else 1):
                 n="sfld_%s_%s%s"%(key,pc,v or ""); a=own.get(n); glow=a and a["has_lit"]=="1"
                 write(out,dump,n,[paint(key,pc,v)],w,h,kind,tuple(c//2 for c in GCOL[S["g"]]) if glow else lum,a["name"] if a else T[key]+"的"+WORD[pc],NOTE[key],**k,**(dict(lit=glow) if a else {}))
+    # 鱼缸旁的鱼食摊：占地和夜市柜台一样，单独一件，画面由 Codex 的成品图覆盖
+    write(out,dump,"sfld_market_feed",[paint("market","desk")],5,5,"floor",tuple(v//3 for v in GCOL[SET["market"]["g"]]),"鱼食摊","三只料罐，一把量勺。招牌上写着：别喂手指。",lit=True)
+    import teahouse; teahouse.run(out,dump)
     for n,q in SIG.items(): write(out,dump,n,frames(q),q["w"],q["h"],q["kind"],q["light"] and (GCOL.get(q["light"]) or q["light"]),T[q["place"]],q["text"],q["cycle"])
 def frames(q):
     o=[]

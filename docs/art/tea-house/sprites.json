@@ -1,0 +1,72 @@
+{
+  "sfltea_kettle": {
+    "w": 6,
+    "h": 4,
+    "anchor": "floor"
+  },
+  "sfltea_quilt": {
+    "w": 8,
+    "h": 4,
+    "anchor": "floor"
+  },
+  "sfltea_coat": {
+    "w": 3,
+    "h": 4,
+    "anchor": "wall"
+  },
+  "sfltea_shoes": {
+    "w": 4,
+    "h": 2,
+    "anchor": "floor"
+  },
+  "sfltea_thread": {
+    "w": 5,
+    "h": 3,
+    "anchor": "wall"
+  },
+  "sfltea_banner": {
+    "w": 3,
+    "h": 6,
+    "anchor": "wall"
+  },
+  "sfltea_leaf": {
+    "w": 2,
+    "h": 3,
+    "anchor": "wall"
+  },
+  "sfltea_clothes": {
+    "w": 6,
+    "h": 3,
+    "anchor": "top"
+  },
+  "sfltea_herbs": {
+    "w": 3,
+    "h": 3,
+    "anchor": "top"
+  },
+  "sfltea_jar": {
+    "w": 3,
+    "h": 4,
+    "anchor": "floor"
+  },
+  "sfltea_hooks": {
+    "w": 4,
+    "h": 3,
+    "anchor": "wall"
+  },
+  "sfltea_key": {
+    "w": 1,
+    "h": 2,
+    "anchor": "wall"
+  },
+  "sfltea_trim": {
+    "w": 2,
+    "h": 1,
+    "anchor": "wall"
+  },
+  "sfltea_reel": {
+    "w": 1,
+    "h": 1,
+    "anchor": "wall"
+  }
+}

@@ -264,6 +264,10 @@ function act(a)
     alive(a.group)
     for _, id in ipairs((storage.groups[a.group] or {ids = {}}).ids) do world.sendEntityMessage(id, a.order, a.arg) end
   end
+  if a.lure then
+    alive(a.lure[1])
+    for _, id in ipairs((storage.groups[a.lure[1]] or {ids = {}}).ids) do world.sendEntityMessage(id, "sfl_lure", {at = cellPos(a.lure[2]), time = a.lure[3]}) end
+  end
   if a.projectile then
     local p = a.projectile
     for i = 1, p.count or 1 do

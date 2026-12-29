@@ -100,7 +100,7 @@ def orbit(out):
      "doneRadio":[["hawk","干得漂亮。登陆艇已经准备好。灰垩的沙子不是普通的沙子，别摘面罩。"]]}
     finish(m,B,out,"orbit",W,H); return c
 WORLDS={}
-def arena(out,key,seed,hulks,flag,exit,doneText,phases,done,lost=None,W=3840,H=416,clearance=88,nrock=40,**extra):
+def arena(out,key,seed,hulks,flag,exit,doneText,phases,done,lost=None,W=3840,H=416,clearance=88,nrock=40,build=None,**extra):
     """a ship battle on its own map: wrecks along the edges, rocks, a pier, and the phases"""
     m=Map(W,H); rng=np.random.default_rng(seed); Y=208
     for i,(x,y,n,k) in enumerate(hulks): hulk(m,x,y,n,seed+i,**k)
@@ -109,6 +109,6 @@ def arena(out,key,seed,hulks,flag,exit,doneText,phases,done,lost=None,W=3840,H=4
         x,y,r=int(rng.integers(260,W-440)),int(rng.integers(8,H-8)),int(rng.integers(3,8))
         if abs(y-Y)<clearance+r or len(pts)>nrock or any(np.hypot(x-a,y-b)<r+c+16 for a,b,c in pts) or m.bg[max(0,y-r-6):y+r+6,max(0,x-r-8):x+r+8].any(): continue
         pts.append((x,y,r))
-    rocks(m,pts,rng); m.air(40,Y-60,190,120,None); pier(m,20,Y-14); m.start(34,Y-13); m.stage(110,Y,"sflbattle","director",battle="/scripts/sfl/battle_%s.config"%key,cell=[110,Y]); c=m.save(out,"/dungeons/sfl/"+key,"sfl"+key,protected=True)
+    rocks(m,pts,rng); build and build(m); m.air(40,Y-60,190,120,None); pier(m,20,Y-14); m.start(34,Y-13); m.stage(110,Y,"sflbattle","director",battle="/scripts/sfl/battle_%s.config"%key,cell=[110,Y]); c=m.save(out,"/dungeons/sfl/"+key,"sfl"+key,protected=True)
     B={"start":[118,Y],"bounds":[0,H],"flag":flag,"exit":exit,"exitDelay":8,"doneText":doneText,"lostRadio":lost or [["wrench","弹射舱回收完毕。下一艘已经焊好了，大部分。再来。"]],"phases":phases,"doneRadio":done,**extra}
     finish(m,B,out,key,W,H); return c

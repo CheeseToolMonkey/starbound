@@ -53,7 +53,7 @@ def B(t,g,at,name=None,hp=60,pw=.5,count=1,**e):
     q={"dropPools":[]}; q.update({"shortdescription":name} if name else {}); return {"spawn":"monster","type":t if t.startswith(("sfl","arcana")) else "arcana_monster_"+t,"group":g,"at":at,"count":count,"step":[7,0],"foe":[hp,pw],"params":q,**e} if not t.startswith("sfl") else {"spawn":"monster","type":t,"group":g,"at":at,"count":count,"step":[7,0],**e}
 SK=dict()
 LAND={"sfldeck":"c2_land","sflsea":"c3_land","sfljungle":"c4_land","sflking":"c5_land","sflmount":"c6_land","sflape":"c7_land","sflbalance":"c8_land","sflfoundry":"c9_land","sfltomb":"c10_land","sflanchor":"c11_land","sflcity":"c12_land"}
-PLACE=dict(sfldeck="c2",sflmemone="homes",sfltrial="cathedral",sflsea="c3",sfllib="c3",sflmemtwo="c3",sfljungle="c4",sflmemthree="c4",sflking="c5",sflsiege="c5",sflmemfour="c5",sflmount="c6",sflmemfive="c6",sflape="c7",sflapelab="c7",sflrevolt="c7",sflbalance="c8",sflfoundry="c9",sflmemsix="c9",sfllastlib="archive",sfltomb="c10",sflmemseven="c10",sflgens="homes",sflanchor="c11",sflcity="c12",sflcore="c12")   # whose furniture a world uses
+PLACE=dict(sfldeck="c2",sflmemone="homes",sfltrial="cathedral",sflsea="c3",sfllib="c3",sflmemtwo="c3",sfljungle="c4",sflmemthree="c4",sflking="c5",sflsiege="c5",sflmemfour="c5",sflmount="c6",sflmemfive="c6",sflape="c7",sflapelab="c7",sflrevolt="c7",sflbalance="c8",sflscales="c8",sflfoundry="c9",sflmemsix="c9",sfllastlib="archive",sfltomb="c10",sflmemseven="c10",sflgens="homes",sflanchor="c11",sflcity="c12",sflcore="c12")   # whose furniture a world uses
 class Level(Town):
     def __init__(s,world,name,W,H,style,seed):
         super().__init__(name,W,H,style,seed); s.world=world; s.place=PLACE.get(world); s.ev=[]; s.targets=[]; s.spawners=[]; s.stage_at=None; s.checks={}; s.mobs=[]; s.first=None; s.hx=np.zeros(W,int)
@@ -140,7 +140,7 @@ class Level(Town):
         p0=[k for k,v in s.m.ents.items() if ["playerstart"] in v][0]; walk.check(s.m,(p0[0],p0[1]),pl,s.world,lifts=s.lifts)
 CH=[]
 def modules():
-    import importlib; return [importlib.import_module(q[:-3]) for q in sorted(os.listdir(os.path.dirname(os.path.abspath(__file__)))) if q.startswith("c") and q[1:3].isdigit() and q.endswith(".py")]+[importlib.import_module("loaf")]
+    import importlib; return [importlib.import_module(q[:-3]) for q in sorted(os.listdir(os.path.dirname(os.path.abspath(__file__)))) if q.startswith("c") and q[1:3].isdigit() and q.endswith(".py")]+[importlib.import_module("loaf"),importlib.import_module("scales")]
 def texts():
     """dialogue, quests and destinations of every chapter; maps come later"""
     for m in modules(): m.texts()
@@ -156,13 +156,14 @@ def finish_dialogs(D):
     now=[o(q["text"],flags=[q["need"]],no=[q["no"]] if q["no"] else [],**dst(q)) for q in R.dests]
     old=[("灰垩，沙海","c1_front","InstanceWorld:sflhuie"),("灰垩，白沙前线","c1_walker","InstanceWorld:sflfront")]+[(q["text"],q["no"],q) for q in R.dests if q["no"]]
     pages=[old[i:i+5] for i in range(0,len(old),5)]
-    nodes={"no":no,"orb":orb,"b":b,"a":n("星图上亮着的目的地：",*first,*now,o("重访去过的地方","old0"),o("重飞残骸带",warp="InstanceWorld:sflbelt"),o("试玩样板：最后一炉","loaf"),o("离开。"))}
+    nodes={"no":no,"orb":orb,"b":b,"a":n("星图上亮着的目的地：",*first,*now,o("重访去过的地方","old0"),o("重飞残骸带",warp="InstanceWorld:sflbelt"),o("试玩样板：最后一炉","loaf"),o("试玩样板：天平站","scales"),o("离开。"))}
     nodes["loaf"]=n("（第五章的试玩样板，和主线进度无关。一座每三天复位一次的王国，桥上有一个送面包的孩子。）",o("出发。",quest="sfl2_loaf",warp="InstanceWorld:sflloaf"),o("返回。","a"))
+    nodes["scales"]=n("（第八章的试玩样板，和主线进度无关。四方代表坐在一张桌子上，灯灭了四秒。）",o("出发。",quest="sfl2_scales",warp="InstanceWorld:sflscales"),o("返回。","a"))
     for i,p in enumerate(pages): nodes["old%d"%i]=n("去过的地方（敌人可能已经回来了）：",*[o(t,flags=[f],**(dst(w) if isinstance(w,dict) else {"warp":w})) for t,f,w in p],*([o("下一页","old%d"%(i+1))] if i+1<len(pages) else []),o("返回。","a"))
     for q in R.dests: nodes.update(q.get("nodes",{}))
     D["home_beacon"]=d("none",[{"node":"a"}],a=n("（撤离信标。可以随时返回晨星号，进度会保留。）",o("返回晨星号",warp="InstanceWorld:sflmorningstar"),o("留下。")))
     D["mem_leave"]=d("none",[{"node":"a"}],a=n("（离开这段记忆？以后可以重新开始。）",o("离开",warp="InstanceWorld:sflmorningstar"),o("留下。")))
-    no["options"]=[o("试玩样板：最后一炉","loaf")]+no.get("options",[o("离开。")])
+    no["options"]=[o("试玩样板：最后一炉","loaf"),o("试玩样板：天平站","scales")]+no.get("options",[o("离开。")])
     D["ms_launch"]=d("none",[{"no":["c1_brief"],"node":"no"},{"node":"a"}],**nodes)
 def dst(q): return {"to":q["world"][1:]} if q["world"].startswith(">") else {"warp":"InstanceWorld:"+q["world"]}
 def copilot(node,world,text):
