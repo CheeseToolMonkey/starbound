@@ -260,14 +260,51 @@ def turbine(s, x, y, w, h=26):
     B(s, x - 8, c - 1, w + 14, 3, "rib"); B(s, x - 8, c, w + 14, 1, "line"); s.ring(x + w + 1, c, h // 2 - 3, h // 2 + 1, G(s, "frame")); bay(s, x, y, w, 20)
 
 
-def breakers(s, x, y, n, h=34):
-    """开关柜墙：一格一格的闸，亮着的和灭着的"""
-    r = np.random.default_rng([x, y]); B(s, x, y, n * 9 + 2, h, "frame")
-    for i in range(n):
-        q = x + 2 + i * 9; t = int(h - 4 - r.integers(0, 3) * 4); B(s, q, y + 1, 7, t, "dark")
-        for v in range(y + 4, y + t - 3, 6): B(s, q + 1, v, 5, 3, "skirt"); B(s, q + 2, v + 1, 1 + int(r.integers(1, 3)), 1, "line" if r.random() < .7 else "rib")
-        B(s, q + 3, y + t + 1, 1, h - t + 6, "line")
-    B(s, x, y + h + 6, n * 9 + 2, 2, "rib"); bay(s, x, y, n * 9, 18)
+def breakers(s, x, y, n, h=34, order="bmivbm"):
+    """配电墙：两三只柜子一组，柜子宽窄高低和门面都不一样；组与组之间换成汇流排、绝缘子架或仪表检修位，四周留空，看得见后面的船壳"""
+    r = np.random.default_rng([x, y]); end = x + n * 9 + 2; q = x; k = 0; duct = y + h + 8; tops_ = []
+
+    def cabinet(q, w, t, kind):
+        B(s, q, y, w, t, "frame"); B(s, q + 1, y + 1, w - 2, t - 2, "dark"); B(s, q, y + t, w, 1, "edge")
+        if kind == 0:                                       # 抽屉式：几只断路器
+            for i, v in enumerate(range(y + 3, y + t - 5, 7)): B(s, q + 2, v, w - 4, 4, "skirt"); B(s, q + 3, v + 1, 2 if i % 3 else w - 6, 1, "line" if i % 3 != 1 else "rib")
+        elif kind == 1:                                     # 通风柜：上半截百叶，下半截一扇门
+            for v in range(y + t // 2 + 2, y + t - 3, 2): B(s, q + 2, v, w - 4, 1, "rib")
+            B(s, q + 2, y + 2, w - 4, t // 2 - 2, "back"); B(s, q + w - 4, y + t // 4, 1, 3, "trim2")
+        else:                                               # 刀闸柜：一道长手柄，一只小表
+            B(s, q + w // 2, y + 5, 1, t - 16, "trim2"); B(s, q + w // 2 - 1, y + 4 + (t - 16) * 2 // 3, 3, 3, "edge"); B(s, q + 2, y + t - 8, w - 4, 5, "back"); B(s, q + 3, y + t - 6, 2, 1, "win")
+        tops_.append((q + w // 2, y + t))
+
+    def busbar(q, w):                                       # 三根裸露的铜排，高低错开，卡在绝缘座上
+        for i, c in enumerate((q + 2, q + w // 2, q + w - 3)):
+            t = h + (6, 14, 2)[i]; B(s, c, y + 5, 1, t - 5, "trim2"); B(s, c - 1, y, 3, 5, "rib")
+            for v in range(y + 11 + i * 3, y + t - 2, 12): B(s, c - 1, v, 3, 2, "edge")
+        B(s, q, y + 7, w, 1, "rib")
+
+    def insul(q, w):                                        # 一座矮架，两串瓷瓶，垂下来的电缆
+        B(s, q, y, w, 3, "frame"); B(s, q, y + 3, w, 1, "edge")
+        for c, m_ in ((q + 2, 5), (q + w - 3, 3)):
+            for v in range(m_): B(s, c - 1, y + 4 + v * 3, 3, 2, "post"); B(s, c, y + 6 + v * 3, 1, 1, "rib")
+        a, b = (q + 2, y + 19), (q + w - 3, y + 13)
+        for c in range(a[0], b[0] + 1): u = (c - a[0]) / max(1, b[0] - a[0]); B(s, c, int(a[1] + (b[1] - a[1]) * u - 5 * math.sin(u * math.pi)), 1, 1, "rib")
+        s.beam(a[0], a[1], a[0], duct, 1, G(s, "rib")); s.beam(b[0], b[1], b[0], y + h - 4, 1, G(s, "rib")); B(s, b[0], y + h - 5, end - b[0] if k > 5 else 6, 1, "rib")
+
+    def meter(q, w):                                        # 检修位：一只大表、几只小灯、开着的线盒
+        c = q + w // 2; v = y + 20; s.ring(c, v, 3, 5, G(s, "frame")); s.ring(c, v, 0, 3, G(s, "dark")); s.beam(c, v, c + 2, v + 2, 1, G(s, "line")); B(s, c, v + 5, 1, duct - v - 5, "rib")
+        B(s, q + 1, y + 7, w - 2, 6, "frame"); B(s, q + 2, y + 8, w - 4, 4, "dark"); [B(s, q + 3 + i * 2, y + 9 + i % 2, 1, 2, ("line", "win", "edge")[i % 3]) for i in range((w - 5) // 2)]; B(s, c - 1, y, 2, 7, "rib")
+
+    while q < end - 7:
+        m = 2 + int(r.integers(0, 2))
+        for i in range(m):
+            w = (8, 10, 7, 9)[(k + i * 3) % 4]
+            if q + w > end: break
+            cabinet(q, w, h - (0, 9, 4, 14, 6)[(k * 2 + i) % 5], (k + i) % 3); q += w + (1 if i % 2 == 0 else 0)
+        q += 3; w = 12 + 2 * (k % 2)
+        if q + w > end: break
+        {"b": busbar, "m": meter, "i": insul, "v": busbar}[order[k % len(order)]](q, w); q += w + 3; k += 1
+    for c, t in tops_[::2]: B(s, c, t + 1, 1, duct - t - 1, "rib")          # 不是每只柜子都往上接线
+    B(s, x + 4, duct, max(8, tops_[-1][0] - x), 1, "rib"); [B(s, c, duct - 1, 2, 3, "frame") for c in range(x + 10, tops_[-1][0], 26)]
+    bay(s, x, y, n * 9, 18)
 
 
 def engine(s, Y):
@@ -295,7 +332,7 @@ def engine(s, Y):
     crane(s, 1204, 1480, Y + 46, ((1262, 8, 24, 6), (1330, 20, 0, 0), (1420, 12, 14, 8)))
     s.oct(1226, Y, 74, 40, 10, G(s, "frame"), fg=False); s.oct(1230, Y, 66, 36, 9, G(s, "dark"), fg=False); s.ring(1262, Y + 17, 9, 14, G(s, "rib")); s.ring(1262, Y + 17, 4, 6, G(s, "line"))      # 拆开检修的一座堆：只剩壳
     row(s, Y, [("wo:deco_9", 1244), ("wo:deco_5", 1318), ("auto:lathe_1", 1346), ("sflx_engine_piston", 1376), ("wo:container_7", 1396), ("auto:generator", 1420), ("wo:deco_6", 1448)]); bay(s, 1230, Y, 70, 26); bay(s, 1330, Y, 130, 24)
-    breakers(s, 1212, T1, 13, 38); breakers(s, 1350, T1, 6, 28); breakers(s, 1424, T1, 5, 46); row(s, T1, [("wo:console_1", 1340), ("sb:deco_5", 1414)])
+    breakers(s, 1212, T1, 13, 38); breakers(s, 1358, T1, 5, 28, "mib"); breakers(s, 1424, T1, 5, 46, "ibm"); row(s, T1, [("wo:console_1", 1340), ("sb:deco_5", 1414)])
     cabin(s, 1214, T2, 76, 12, 0, [("wo:console_2", 1226), ("xt:console_1", 1244), ("sfld_engine_seat", 1236), ("metallicmachine3", 1262), ("wo:deco_8", 1280)]); tops(s, 1214, T2 + 14, 76, T2)
     arcade(s, 1312, 1468, T2, 44, 30, 6, "back"); row(s, T2, [("sflx_engine_altar", 1390), ("wo:deco_3" if 0 else "steamboiler2", 1330), ("steamboiler2", 1450)]); [m.obj(q, T2 + 20, "sfllight_fire") for q in (1372, 1408)]; bay(s, 1312, T2, 150, 26)
     for x, w, h in ((1310, 24, 50), (1350, 34, 74), (1396, 20, 38), (1430, 30, 62)): B(s, x, T3, w, h, "skirt"); B(s, x + 2, T3, 1, h, "post"); B(s, x + w // 2 - 1, T3 + 6, 3, h - 12, "line"); B(s, x - 2, T3 + h, w + 4, 3, "trim2")
