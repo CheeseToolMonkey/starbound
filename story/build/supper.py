@@ -183,7 +183,7 @@ def town_map():
     for x,y,uid,dx,dy in((LA,Y,"sp_up",LB-LA,F-Y),(LB,F,"sp_down",LA-LB,Y-F)): s.thing("sflspladder",x,y,uid,reuse=True,interactive=True,track="sp_short",need=["sp_short"],needText=[["none","（一截收着的梯子，卡扣锁死在墙里。）"]],move=[dx+1.5,dy+2.5])
     # 只挂在背墙上的三件：没有碰撞，也不能交互。后两件跟着捷径亮，灭的时候连环境光也不给
     hang=lambda name,x,y,**k: m.obj(x,y,name,"right",sfl={"interactive":False,"light":[0,0,0],**k}); hang("sflspport",64,Y+10); m.rect(397,F+9,3,5,R_["frame"],"bg")      # 破口那一角补三格宽的底板，不然牌子没有墙可挂
-    for n_,x,y in(("sflspdrum",126,Y+8),("sflspreturn",396,F+9)): hang(n_,x,y,track="sp_short",usedLight=[80,80,80])
+    for n_,x,y in(("sflspdrum",132,Y+8),("sflspreturn",396,F+9)): hang(n_,x,y,track="sp_short",usedLight=[80,80,80])
     s.block(C0,F,C1-C0,22); s.block(CART[0]-8,L,70,12); s.scatter(34,52,Y,["sfld_market_crate","sfld_market_plant","sfld_market_table+sfld_market_seat"],.8); s.block(20,Y,106,9); s.scatter(112,126,Y,["sfld_market_plant","sfld_market_crate"],.7); k,s.place=s.place,"dock"
     s.furnish(158,174,Y,14,"store"); s.mid("sflx_dock_suits",190,Y); s.mid("sflx_dock_pump",281,Y); s.scatter(207,216,Y,["sfld_dock_cratel","sfld_dock_crate"],.9); s.scatter(216,234,F,["sfld_dock_cratel","sfld_dock_plant"],.8); s.scatter(246,260,F,["sfld_dock_cab","sfld_dock_crate"],.9)
     for n_,x,y in(("sfld_dock_sign",164,Y+10),("sfld_dock_pic",184,Y+11),("sfld_dock_dial",206,Y+11),("sfld_dock_pics",228,F+5),("sfld_dock_dial",251,F+5),("sfld_dock_pics1",152,L+6),("sfld_dock_flag",172,L+6),("sfld_dock_ledge",281,F+5),("sfld_dock_sign1",120,Y+10)): s.pin(n_,x,y)
