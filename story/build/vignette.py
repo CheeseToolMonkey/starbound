@@ -3,7 +3,7 @@
 不靠近任务物件、有台词的人、出生点、门、升降梯和战斗区中央；同一屏里同一款不超过两件，同一组不在附近重复。"""
 import collections, functools, re, zlib
 import numpy as np
-import anchors, decor, tiles
+import anchors, decor, own, tiles
 from town import dims, look, base, topc
 import vignette_sets as sets
 
@@ -89,6 +89,9 @@ def parse(t):
     return out
 
 
+FURN = re.compile(r"\*?(desk|cab|cabl|shelf|table)[12]?\b")
+
+
 class Fill:
     def __init__(s, m, world, place, lifts=(), tops=(), fights=(), arenas=()):
         s.m, s.world, s.place = m, world, place; s.H, s.W = m.fg.shape; s.rng = np.random.default_rng(zlib.crc32(world.encode()))
@@ -121,7 +124,8 @@ class Fill:
         for l in lifts: s.keep(l[0] - 3, l[2] - 1, l[0] + 11, l[3] + 8)
         for x, t, c, k in s.tops:
             if k != "flat": s.keep(x - 6, t, c + 6, t + max(10, (c - x) // 3))       # 坡顶、飞檐和圆顶上不放东西
-        for q in KEEP.get(world, ()): s.keep(*q)
+        for q in list(KEEP.get(world, ())) + list(getattr(m, "keepout", ())): s.keep(*q)
+        s.works = place in own.ONCE and world[:5] in ("sflms", "sflmo")       # 按职能搭好的城区：机器和结构是主角，补景少一半，不拿桌椅柜子填空
 
     def box(s, g, a, b, c, d): g[max(0, int(b)):max(0, int(d)), max(0, int(a)):max(0, int(c))] = True
 
@@ -246,6 +250,7 @@ class Fill:
                 while e < b and L[e][1] == y: e += 1
                 if e - i < 5: i = e; continue
                 p, own, th, wild, tops, span = s.groups(x, y); soil, top, air = s.soil[y - 1, x], s.roof(x, y), s.deck[y - 1, x] and not s.inside(x, y)
+                if s.works: own, th, wild, tops, span = ([g for g in q if not FURN.search(" ".join(map(str, g[1])))] or (q if q is own else []) for q in (own, th, wild, tops, span))
                 G = s.order([tops] if top else [span] if air else [own, th] if not soil else [own, wild], x, y)
                 end = L[min(e, b - (2 if e == b else 0)) - 1][0] + 1; best = None
                 for g in G[:26]:
@@ -257,6 +262,7 @@ class Fill:
                 if best is None: i += 3; continue
                 s.commit(best[1][0]); s.used[best[2][0]].append((x, y)); s.count[best[2][0]] += 1
                 gap = s.rng.integers(*((4, 9), (9, 17), (16, 28), (7, 13))[z]) if not (soil or top or air) else s.rng.integers(8, 16)
+                if s.works: gap = gap * 3 + 10
                 i += best[1][1] - x + int(gap)
 
     WALLS = [("墙", [], w.split()) for w in ("*pic@7 *flag@6", "*pics@7 *dial@8", "*ledge@7 *pics@8", "*sign@8", "*flag@6 *pic@7 *flag@6", "*pic@8", "*ledge@7 *pic@8", "*pics@8 *pics@6")]
@@ -272,7 +278,7 @@ class Fill:
                 for j in s.rng.permutation(len(s.WALLS)):
                     r = s.trial((None, [], s.WALLS[j][2]), x, y, x + 12, p)
                     if r and r[2]: s.commit(r[0]); break
-                i += int(s.rng.integers(*((16, 24), (22, 34), (30, 44), (16, 24))[z]))
+                i += int(s.rng.integers(*((16, 24), (22, 34), (30, 44), (16, 24))[z])) * (3 if s.works else 1)
 
     def run(s):
         s.dark = DARK.get(s.world, []); s.count = collections.Counter(); ok = reach(s.solid, s.start) if s.start else ~s.solid

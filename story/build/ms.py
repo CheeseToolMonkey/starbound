@@ -100,7 +100,7 @@ def dock():
     for x,y in((480,Y+44),(680,Y+48),(860,Y+42),(980,Y+52)): s.pin(["mi:flyingVan_1","mi:flyingVan_2","mi:flyingCar_1"][x%3],x,y,force=True)
     s.skyline(14,470,Y,150,330,[AU+"13",AU+"6",E_+"17"],[E_+"28",O_+"13"],lit=.35); s.skyline(1190,W-14,Y,150,330,[AU+"13",AU+"6",E_+"17"],[E_+"28",O_+"13"],lit=.35); s.ends(Y); return s
 def forge():
-    W,H=1500,380; s=Town("forge",W,H,EMBER,53); s.hull(46,352,bulge=46,ribs=300); trades.forge(s,46); s.ends(46); return s
+    W,H=1500,380; s=Town("forge",W,H,EMBER,53); s.hull(46,352,bulge=46,ribs=500); trades.forge(s,46); s.ends(46); return s
 
 def soil(s,x0,x1,y,depth,amp=0,mat="dirt",mod="grass",seed=1,dead=()):
     """uneven ground; returns the surface height of every column"""
@@ -252,7 +252,7 @@ def academy():
     s.scatter(735,880,y,["as:telescope_1","or:console_1","or:chair_2","or:server_2","or:model_2","or:console_4"],.9,(1,4))
     s.shaft(628,Y,y,()); s.shaft(964,Y,y,()) if 0 else None; s.bridge(610,625,y,False) if 0 else None
     # the quad
-    s.mid("sflstatue",806,Y,force=True); s.scatter(660,960,Y,["or:deco_11","or:deco_12","xp:deco_28","mi:metroBench","or:light_3","xp:deco_27","or:deco_5","or:chair_2","or:deco_3"],.95,(1,5))
+    s.mid("sflstatue",806,Y,force=True); trades.clearway(s,790,Y,822,Y+40); s.scatter(660,960,Y,["or:deco_11","or:deco_12","xp:deco_28","mi:metroBench","or:light_3","xp:deco_27","or:deco_5","or:chair_2","or:deco_3"],.95,(1,5))
     for x in(700,900): s.billboard(x,Y+30,60,34,["mi:mapHologram","or:wireddeco_8","mi:mapHologram","or:poster_3"],O_+"7",O_+"9")
     s.skyline(14,W-14,Y,170,310,[O_+"5",O_+"9",E_+"17"],[O_+"13",O_+"13","elysia_tile2"],lit=.4); s.ends(Y); return s
 def archive():

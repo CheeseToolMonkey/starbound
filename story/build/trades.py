@@ -16,6 +16,9 @@ def bay(s, x, y, w, h): s.__dict__.setdefault("bays", []).append((int(x), int(y)
 def keep(s, a, b): s.__dict__.setdefault("avoid", []).append((a, b))      # 通往地下的楼梯不开在这里
 
 
+def clearway(s, *q): s.m.__dict__.setdefault("keepout", []).append(q)      # 操作通道和大机器跟前：最后一遍补景也不摆东西
+
+
 def row(s, y, things, d="right"):
     """(物件, 中心) 一件一件摆：摆不下就记下来，不硬塞"""
     for n, cx, *q in things:
@@ -104,9 +107,9 @@ def cabin(s, x, y, w, h=10, lift=0, things=(), at=None, glass=True, roof=True):
     row(s, f, things); s.glow(x + 4, f + 6, x + w - 3, f + 8, "cool", 12); s.houses.append((x, f, w, h))
 
 
-def plates(s, x, y, w, n, k="frame"):
+def plates(s, x, y, w, n, k="edge"):
     """码好的成品板，画在后墙上"""
-    for i in range(n): B(s, x + (i % 3), y + i * 2, w - (i % 2) * 2, 1, k); B(s, x + (i % 3), y + i * 2 + 1, w - (i % 2) * 2, 1, "edge" if i % 4 == 0 else "rib")
+    for i in range(n): B(s, x + (i % 3), y + i * 2, w - (i % 2) * 2, 1, k); B(s, x + (i % 3), y + i * 2 + 1, w - (i % 2) * 2, 1, "trim2" if i % 4 == 0 else "rib")
     [B(s, q, y, 1, n * 2 + 3, "post") for q in (x - 1, x + w + 2)]
 
 
@@ -169,7 +172,7 @@ def racks(s, x, y, w, levels, gap, items, at=(), posts=12, k="frame", board=None
 # ---- 铸造坊
 def machine(s, n, cx, y, w=32, h=28, d="right"):
     """大机器按画板落位，不看图里画了多少，换成品图时位置不变"""
-    s.m.obj(cx - w // 2, y, n, d); s.block(cx - w // 2 - 2, y, w + 4, h); y == s.levels[0] and keep(s, cx - w // 2 - 2, cx + w // 2 + 2)
+    s.m.obj(cx - w // 2, y, n, d); s.block(cx - w // 2 - 2, y, w + 4, h); clearway(s, cx - w // 2 - 3, y, cx + w // 2 + 3, y + h); y == s.levels[0] and keep(s, cx - w // 2 - 2, cx + w // 2 + 2)
 
 
 def forge(s, Y):
@@ -181,6 +184,8 @@ def forge(s, Y):
     s.terrace(14, 640, U, 10); s.terrace(1010, 1300, R, 10); s.terrace(1356, W - 14, R, 10)
     s.shaft(262, Y, U, (M,)); s.shaft(1318, Y, R, (M,))
     s.bridge(676, 828, M); s.bridge(640, 992, U); s.flight(992, U, 18, 1)
+    # 楼板和井道是红砖，设备一律用冷灰的钢：吊轨、管道、料仓和成品板才分得清，也衬得出铁水
+    brick = s.s; s.s = dict(s.s, frame="workshop_tile2", rib="workshop_tile10", edge="steelblades_tile6", post="workshop_tile6", trim2="steelblades_tile6")
     # ---- 下层：主炉
     c = 752; machine(s, "sflcrucible", c, Y, 46, 60)
     pipe(s, [(c + 34, Y + 40), (c + 34, Y + 74), (c + 58, Y + 74), (c + 58, H - 70)], 5)                  # 排烟管，绕开炉子
@@ -219,7 +224,7 @@ def forge(s, Y):
     # 中层右：液压冲压机，锻件流水，工具库，架高的控制室
     machine(s, "sflhydropress", 882, M)
     crane(s, 834, 1296, M + 46, ((930, 16, 20, 4), (1010, 6, 0, 0), (1206, 20, 16, 7)))
-    for i, x in enumerate((924, 946, 972)): plates(s, x, M, (14, 18, 12)[i], (4, 7, 3)[i], "hephaestus_tile3")
+    for i, x in enumerate((924, 946, 972)): plates(s, x, M, (14, 18, 12)[i], (4, 7, 3)[i])
     cabin(s, 1050, M, 58, 11, 18, [("wo:console_2", 1062), ("sb:deco_5", 1084), ("xt:console_1", 1098)], -1)
     row(s, M, [("auto:lathe_1", 1070), ("auto:assembler_1", 1094), ("metallicmachine4", 1146), ("sb:storage_5", 1180), ("wo:container_7", 1192), ("minecrushermachine", 1222), ("wo:deco_11", 1252), ("outpostgenerator", 1010), ("sflx_forge_ingots", 990)]); bay(s, 1050, M, 60, 16); bay(s, 1130, M, 120, 26); bay(s, 920, M, 100, 26)
     B(s, 1136, M + 24, 130, 20, "frame"); B(s, 1138, M + 26, 126, 16, "dark"); [B(s, 1142 + i * 10, M + 28 + (i * 7) % 5, 2, 10 - (i * 7) % 5, "edge") or B(s, 1140 + i * 10, M + 36, 6, 3, "frame") for i in range(12)]   # 墙上挂的一排大钳子
@@ -243,7 +248,7 @@ def forge(s, Y):
     # 顶上：烟囱一根一个高度，后墙中段留空
     for x, y0, w in ((318, U + 96, 9), (476, U + 96, 6), (1196, R + 90, 8), (1262, R + 74, 11)): B(s, x, y0, w, H - 60 - y0, "skirt"); B(s, x + w // 2, y0, 1, H - 60 - y0, "line"); B(s, x - 2, y0, w + 4, 3, "trim2")
     for a, b, y in ((20, 250, M), (300, 580, M), (840, 1290, M), (20, 250, U), (300, 630, U), (1016, 1290, R), (1362, 1476, R), (1362, 1476, M)): s.glow(a, y + 8, b, y + 48, "fire" if y == M else "warm", 26)
-    s.glow(20, Y + 8, 690, Y + 56, "warm", 26); s.glow(796, Y + 10, 1300, Y + 56, "cool", 30); s.glow(1370, Y + 8, 1470, Y + 40, "warm", 22)
+    s.s = brick; s.glow(20, Y + 8, 690, Y + 56, "warm", 26); s.glow(796, Y + 10, 1300, Y + 56, "cool", 30); s.glow(1370, Y + 8, 1470, Y + 40, "warm", 22)
 
 
 # ---- 引擎圣堂：供能和维护
@@ -276,7 +281,7 @@ def engine(s, Y):
     for i, y in enumerate(range(Y + 26, Y + 290, 34)): w = 30 - (i % 3) * 5; B(s, C - w, y, 2 * w, 5, "frame"); B(s, C - w, y + 2, 2 * w, 1, "edge")
     for y, xs in ((Y, (410, 540, 960, 1090)), (T1, (440, 600, 880, 1060)), (T2 + 14, (520, 650, 850, 980))):
         for i, x in enumerate(xs):
-            s.mid("sflreactor", x, y, force=True); y == Y and keep(s, x - 36, x + 36); d = 1 if x < C else -1; o = 74 if y == T2 + 14 else 64 if i in (0, 3) else 58
+            s.mid("sflreactor", x, y, force=True); clearway(s, x - 34, y, x + 34, y + 40); y == Y and keep(s, x - 36, x + 36); d = 1 if x < C else -1; o = 74 if y == T2 + 14 else 64 if i in (0, 3) else 58
             pipe(s, [(x, y + 58), (x, y + o - 2 + 4), (C - 22 * d, y + o + 2)] if 0 else [(x - 2, y + 60), (x - 2, y + o)] + [(C - 24 * d, y + o)], 4)
         row(s, y, [("wo:deco_2" if 0 else "sb:deco_6", xs[0] + 66), ("wo:deco_16", xs[2] + 56)])
     # 左下：三座冷却塔，前面一条巡检走道
@@ -791,7 +796,7 @@ def isles(s, isl, pr):
     for i, (a, b, y) in enumerate(isl):
         c = (a + b) // 2
         if i == 0:
-            with Style(s, LEAF): glasshouse(s, a + 14, y, 74, 34, [["or:deco_7", "or:deco_4", None], ["xp:deco_25", "or:deco_8"], ["ha:deco_7", None]])
+            with Style(s, LEAF): glasshouse(s, a + 6, y, 46, 30, [["or:deco_7", "or:deco_4", None], ["xp:deco_25", "or:deco_8"], ["ha:deco_7", None]])
             with Style(s, WOOD): pavilion(s, 440, y, 48, 14, "pagoda", [("zenteatray", 456), ("lu:chair_1", 446), ("lu:chair_1", 474)])
         elif i == 1:
             with Style(s, WOOD): pavilion(s, a + 16, y, 40, 16, "pagoda", [("as:telescope_1", a + 36)])

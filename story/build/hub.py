@@ -45,7 +45,7 @@ D=[
 KEYS=[d[0] for d in D]; WORLD={k:"sflmorningstar" if k=="dock" else "sflms"+k for k in KEYS}; NPC=60
 def spot(s,w=36,want=None,y=None):
     """a stretch of the main street without houses, shafts or story things"""
-    y=y or s.levels[0]; want=want or s.W//2; H=[(a-2,a+c+2) for a,b,c,_ in s.houses if b==y]+[(l[0]-10,l[0]+18) for l in s.lifts if l[2]<=y+4]+[(p[0]-9,p[0]+9) for p in s.m.places.values() if p[1]<y+12]
+    y=y or s.levels[0]; want=want or s.W//2; H=[(a-2,a+c+2) for a,b,c,_ in s.houses if b==y]+[(l[0]-10,l[0]+18) for l in s.lifts if l[2]<=y+4]+[(p[0]-9,p[0]+9) for p in s.m.places.values() if p[1]<y+12]+[(q[0]-2,q[2]+2) for q in getattr(s.m,"keepout",()) if q[1]<y+31 and q[3]>y]      # 大机器前面不开门
     m=s.m; best=None
     for x in range(24,s.W-24-w):
         if any(x<b and x+w>a for a,b in H) or not (m.fg[y-1,x:x+w]>0).all() or m.fg[y:y+22,x:x+w].any(): continue
@@ -58,14 +58,14 @@ def build(out,dump,world,sky):
     for i,(key,name,text,top,hor,light,music,glow,folk,shops,lines,first) in enumerate(D):
         s=ms.D[key](); w=WORLD[key]; Y=s.levels[0]; m=s.m; ms.below(s); s.link(); [print("  no room for",n) for n in interiors.feature(s)]
         # portal
-        x=spot(s,want={"dock":1050,"bridge":540}.get(key)); assert x,key+": no room for the portal"
-        s.clear(x+2,Y,32,31); s.mid("sflportal",x+18,Y,uid="ark_portal",force=True,reuse=True,portal=i); s.block(x+2,Y,32,31); st.append({"name":name,"text":text,"world":w,"at":[x+20,Y+3]})
+        x=spot(s,want={"dock":1050,"bridge":540,"forge":585}.get(key)); assert x,key+": no room for the portal"
+        had=lambda: {(q,e[1]) for q,l in m.ents.items() for e in l if e[0]=="object" and not e[1].startswith("sfllight")}; big=had(); s.clear(x+2,Y,32,31); [print("  portal took",key,q) for q in sorted(big-had())]; s.mid("sflportal",x+18,Y,uid="ark_portal",force=True,reuse=True,portal=i); s.block(x+2,Y,32,31); st.append({"name":name,"text":text,"world":w,"at":[x+20,Y+3]})
         # gates
         for side,j in((0,i-1),(1,i+1)):
             gx=4 if not side else s.W-14; nb=D[j] if 0<=j<len(D) else None
             if nb: s.put("sflhatch",gx,Y,force=True,uid="ark_gate_%s"%("lr"[side]),reuse=True,warp=("L" if side else "R",WORLD[nb[0]]))
             else: s.put("sflhatch",gx,Y,force=True,uid="ark_gate_%s"%("lr"[side]),reuse=True,radio=[["none","再往外就是真空了。门上有人写：“到头了，回去吃饭。”"]])
-        import own; got=own.signatures(s,key); print("  set",key,got)
+        import own; got=own.signatures(s,key,once=key in own.ONCE); print("  set",key,got)
         # residents
         T=jobs.types(key); jobs.run(out,dump,key,lines); G=[]
         for t,sp in folk:
