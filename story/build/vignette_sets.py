@@ -335,13 +335,19 @@ OWN["hold"] = """
 TAGS["hold"] = "shop"
 # 亲手摆的：(物件, 左边缘的格, 底边的格)。地上的写街面高度，墙上的写离街面几格
 HAND = {}
+CUBE = "monarch_deco_1"      # 看上去像缺图的方块，全部换掉
+# 原有摆设换位置：(物件, 原来的 x, y, 新的 x, y[, 换成哪件])
+MOVE = dict(sflking=[("sflx_c5_knight", 781, 125, 712, 122),       # 提线甲挂到城楼正中、王座上方
+                    ("medievalmap", 810, 125, 773, 125)],        # 原来悬在升降道的箭头前
+            sflmsmarket=[("sfld_market_desk1", 441, 73, 441, 73, "sfld_market_desk"), ("sfld_market_crate", 484, 75, 484, 75, "sfld_market_crate2")],
+            sflmorningstar=[("sfld_dock_flag", 623, 33, 623, 35, "sfld_dock_pics1")])
+HAND["sflking"] = [("sfld_c5_hang1", 703, "top"), ("sfld_c5_hang2", 724, "top")]      # 提线甲两侧各一盏灯，不然只剩轮廓
 Y, L, F = 120, 96, 104      # 夜饭：夜市和绞盘房的街面，船底旧轨，旧隔舱
 HAND["sflsupper"] = [
     # 夜市尽头，收摊前：左边是关了一半的小摊，汤锅旁在备料，取饭台右边是洗碗和还托盘的地方
     ("sfld_market_flag", 23, Y + 8), ("sfld_market_hang1", 28, "top"), ("sfld_market_shelf1", 22, Y), ("sfld_market_pics1", 33, Y + 9), ("sfld_market_div", 49, Y),
     ("woodstool", 72, Y), ("woodstool", 75, Y), ("tomatobasket", 92, Y), ("carrotbasket", 94, Y), ("ricebasket", 101, Y), ("kitchentools", 94, Y + 5),
-    ("dishstackdirty", 111, Y), ("sfld_market_desk1", 113, Y), ("medievalbucket", 119, Y), ("dishstack", 121, Y), ("sfld_market_ledge", 119, Y + 4), ("woodenbroom", 125, Y), 
-    ("burlapsack", 146, Y), ("sfld_market_hang", 88, "top"),
+    ("dishstackdirty", 111, Y), ("sfld_market_desk1", 113, Y), ("medievalbucket", 119, Y), ("dishstack", 121, Y), ("sfld_market_ledge", 119, Y + 4), ("woodenbroom", 125, Y),  ("sfld_market_hang", 88, "top"),
     # 绞盘房：宇航服旁边的换班柜；吊着的三只箱子底下要留空
     ("sfld_dock_sign", 268, Y + 10), ("sfld_dock_seat", 182, Y), ("rollingcart", 196, Y), ("garagetools", 196, Y + 7), ("fireextinguisher", 210, Y + 4), ("milkcarton", 209, Y), ("corkboard", 170, Y + 6),
     # 船底旧轨：检修机要来回跑，地上不放东西，只在墙上留下旧标记和通风口

@@ -10,7 +10,7 @@ import vignette_sets as sets
 OWN = re.compile(r"(\*?)((?:%s)|feed)([12]?)$" % "|".join(sorted(decor.PIECES, key=len, reverse=True)))
 SKIP = ("sfllight", "sfllift")
 DOOR = re.compile(r"door|gate|hatch|portal|teleport|beacon|shiplock|exit", re.I)
-SCREEN = 54, 30
+SCREEN = 80, 45      # 2560 x 1440 下 4 倍的一屏；同一款不超过两件
 # 地图用哪套陈设；chap.PLACE 里有的不用写
 PLACE = dict(sflk17="dock", sflhuie="c1", sfldig="c1", sflfront="c1", sflloaf="c5", sflscales="c8", sflsupper="market")
 # (x0, y0, x1, y1) 之内整块不碰
@@ -152,6 +152,7 @@ class Fill:
             xs = [X + i for i, j in o[0][1] if j == min(q[1] for q in o[0][1])]
             if s.plat[k].any() or not (s.solid[b - 1, xs] | s.deck[b - 1, xs]).all() or "background" in o[0][0] and not s.bg[k].all(): return None
         if wall and any(abs(p - (a + c) / 2) < 14 and abs(q - (b + d) / 2) < 9 for p, q in s.seen[look(n)]) and not hand: return None
+        if "_seat" in n and not hand and any(abs(p - (a + c) / 2) < 60 and abs(q - (b + d) / 2) < 5 for p, q in s.seen[look(n)]): return None      # 凳子每处只有一款：同一层隔开放
         if crowded(s.seen[look(n)] + [q[4] for q in s.plan if look(q[0]) == look(n)], (a + c) / 2, (b + d) / 2): return None
         return a, b, c, d
 
@@ -276,13 +277,13 @@ class Fill:
     def run(s):
         s.dark = DARK.get(s.world, []); s.count = collections.Counter(); ok = reach(s.solid, s.start) if s.start else ~s.solid
         P = [L for L in paths(s.solid, s.plat) if np.mean([ok[y, x] for x, y in L[::4]]) > .3]
-        s.hand(sets.HAND.get(s.world, ()))
+        s.moved = shafts(s); s.hand(sets.HAND.get(s.world, ()))
         for L in P: s.floor(L)
         for L in P: s.walls(L)
         return s
 
 
-def unrepeat(m, place):
+def unrepeat(m, place, keep=()):
     """a third piece of one look on a screen becomes another make of the same size; nothing else of the map changes"""
     seen = collections.defaultdict(list); n_ = 0
     P = [(x, y, e) for (x, y), l in sorted(m.ents.items()) for e in l if e[0] == "object" and e[1].startswith("sfld_")]
@@ -290,13 +291,77 @@ def unrepeat(m, place):
     for x, y, e in P: seen[look(e[1])].append(at(x, y, e[1]))
     for x, y, e in P:
         n = e[1]; k = re.match(r"(sfld_\w+?_(?:%s))([12]?)$" % "|".join(sorted(decor.PIECES, key=len, reverse=True)), n)
-        if not k or "parameters" in e[2]: continue
+        if not k or "parameters" in e[2] or (x, y) in keep: continue
         c = at(x, y, n); rest = list(seen[look(n)]); rest.remove(c)
-        if not crowded(rest, *c): continue
-        for q in sorted((k[1] + v for v in ("", "1", "2") if k[1] + v != n and k[1] + v in anchors.NAME), key=lambda q: len(seen[look(q)])):
-            if dims(q) == dims(n) and [o[:2] for o in anchors.orient(q)] == [o[:2] for o in anchors.orient(n)] and not crowded(seen[look(q)], *c):
+        # 同一层上挨着的一对也换开，三款都用过就换成离得最远的那款；灯和栅栏本来就成排
+        near = lambda L: min((abs(a - c[0]) for a, b in L if abs(b - c[1]) < 4), default=999)
+        pair = not re.search("_(lamp|hang|div)", k[1]) and near(rest) < 40; far = near(rest)
+        if not crowded(rest, *c) and not pair: continue
+        for q in sorted((k[1] + v for v in ("", "1", "2") if k[1] + v != n and k[1] + v in anchors.NAME), key=lambda q: (-min(near(seen[look(q)]), 40), len(seen[look(q)]))):
+            if dims(q) == dims(n) and [o[:2] for o in anchors.orient(q)] == [o[:2] for o in anchors.orient(n)] and not crowded(seen[look(q)], *c) and (not pair or near(seen[look(q)]) > far):
                 seen[look(n)].remove(c); seen[look(q)].append(c); e[1] = q; n_ += 1; break
     return n_
+
+
+def shafts(s):
+    """原有的摆设有几件伸进了升降道：挪到旁边最近的空位，任务物件和彩窗不动"""
+    L = []; n = 0
+    for (x, y), l in s.m.ents.items():
+        for e in l:
+            if e[0] == "object" and e[1].startswith("sfllift"): a, _, c, _ = dims(e[1]); L.append((x + a, y, x + c, y + int(e[1].split("_")[-1])))
+    for (x, y), l in list(s.m.ents.items()):
+        for e in list(l):
+            if e[0] != "object" or "parameters" in e[2] or e[1].startswith(("sfllight", "sfllift", "sflglass")): continue
+            a, b, c, d = dims(e[1]); hit = lambda X: any(X + a < q[2] and X + c > q[0] and y + b < q[3] and y + d > q[1] for q in L)
+            if not hit(x): continue
+            o = [q[0] for q in anchors.orient(e[1])[:1]][0]; s.plan = []; g, s.guard = s.guard, np.zeros_like(s.guard)
+            X = next((x + k * t for k in range(1, 40) for t in (1, -1) if not hit(x + k * t) and s.free(e[1], x + k * t, y, [], "background" in o)), None); s.guard = g
+            if X is None: continue
+            l.remove(e); s.m.ents.setdefault((X, y), []).append(e); s.box(s.occ, X + a, y + b, X + c, y + d); s.box(s.thing, X + a, y + b, X + c, y + d); n += 1
+    for k in [k for k, l in s.m.ents.items() if not l]: del s.m.ents[k]
+    return n
+
+
+def moves(m, world):
+    for n, x, y, X, Y, *q in sets.MOVE.get(world, ()):
+        l = m.ents.get((x, y), []); e = next((e for e in l if e[0] == "object" and e[1] == n), None)
+        if e is None: print("  nothing to move", n, x, y); continue
+        l.remove(e); e[1] = q[0] if q else n; m.ents.setdefault((X, Y), []).append(e)
+        if not l: del m.ents[(x, y)]
+
+
+def cubes(m, place):
+    """奥法秘境的“巨型抽象方块”是画好的成品，但黑白大方格看上去就是缺图：换成本地点等尺寸（5 x 4 格）的桌子或矮栏"""
+    n = 0; seen = collections.defaultdict(list)
+    for (x, y), l in m.ents.items():
+        for e in l:
+            if e[0] == "object" and e[1].startswith("sfld_"): seen[look(e[1])].append((x + 2.5, y + 2))
+    C = [q for q in ("sfld_%s_%s%s" % (place, k, v) for v in ("", "1", "2") for k in ("table", "div")) if q in anchors.NAME and dims(q) == (0, 0, 5, 4)]
+    for (x, y), l in sorted(m.ents.items()):
+        for e in list(l):
+            if e[0] != "object" or e[1] != sets.CUBE or "parameters" in e[2]: continue
+            X = x + dims(e[1])[0]; c = X + 2.5, y + 2
+            near = lambda q: min((abs(a - c[0]) + abs(b - c[1]) for a, b in seen[look(q)]), default=999)
+            q = next((q for q in sorted(C, key=near, reverse=True) if any(anchors.support(m, X, y, o) is None for o in anchors.orient(q))), None)
+            l.remove(e); n += 1
+            if not l: del m.ents[(x, y)]
+            if q: m.ents.setdefault((X, y), []).append(["object", q, dict(e[2])]); seen[look(q)].append(c)
+            else: print("  cube taken away", x, y)
+    return n
+
+
+def posts(s):
+    """夜市上空的两块灯龙招牌原来悬在半空：加两根立柱，落到下面的屋顶或天桥上。只补背墙，招牌本身不动"""
+    n = 0
+    if not s.m.far: return n
+    rib = s.m.mid(s.m.far[0][4][0])
+    for (x, y), l in s.m.ents.items():
+        if not any(e[0] == "object" and e[1] == "sflx_market_dragon" for e in l): continue
+        for a in (x + 2, x + 14):
+            b = y - 1
+            while b > 1 and not (s.solid[b, a:a + 2] | s.plat[b, a:a + 2]).any():
+                k = s.bg[b, a:a + 2] == 0; s.m.bg[b, a:a + 2][k] = rib; n += int(k.sum()); b -= 1
+    return n
 
 
 def rects(ev):
@@ -311,9 +376,9 @@ def rects(ev):
 
 
 def run(m, world, place=None, s=None, ev=()):
-    if world in SPACE: return
+    if world in SPACE or world == "sflmemfour": return       # 第五章的记忆是七间一样的屋子，差别就是线索
     anchors.real("x"); place = PLACE.get(world) or place
     if not place: return
-    n = unrepeat(m, place); F, A = rects(ev); f = Fill(m, world, place, getattr(s, "lifts", ()), getattr(s, "tops", ()), F, A).run(); k = len(f.new)
+    moves(m, world); w = cubes(m, place); n = unrepeat(m, place, {q[3:5] for q in sets.MOVE.get(world, ())}); F, A = rects(ev); f = Fill(m, world, place, getattr(s, "lifts", ()), getattr(s, "tops", ()), F, A).run(); k = len(f.new); world == "sflmsmarket" and posts(f)
     before = {id(e) for l in m.ents.values() for e in l}; bad = anchors.check(m, world, prune=True, quiet=True); lost = len(before) - len({id(e) for l in m.ents.values() for e in l})
-    print("  scenes", world, "%d groups of %d kinds, %d pieces, %d makes changed, %d refused" % (sum(f.count.values()), len(f.count), k, n, lost)); return bad
+    print("  scenes", world, "%d groups of %d kinds, %d pieces, %d makes changed, %d moved out of lifts, %d cubes replaced, %d refused" % (sum(f.count.values()), len(f.count), k, n, f.moved, w, lost)); return bad
