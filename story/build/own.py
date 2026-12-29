@@ -33,6 +33,16 @@ def street(items,place,rng):
     if place not in decor.SET: return items
     from rooms2 import full
     return [g for g in items if all(ok(full(n),place) for n in g.split("+"))]+["+".join(pick(place,q,rng) for q in g.split("+")) for g in STREET.get(place,"lamp plant crate cratel div").split()*2]
+# 大件旁边配的小件：左边、右边，隔开的格数。都不挡路，人从前面走过去
+COMPANY=dict(sflx_market_tank=((2,"seat seat"),(3,"desk")))       # 鱼缸：两张矮凳，一个卖鱼食的带棚小摊
+def company(s,place,n,x,y,w):
+    from town import dims
+    for left,(gap,L) in zip((True,False),COMPANY[n]):
+        X=x-gap if left else x+w+gap
+        for q in L.split():
+            q="sfld_%s_%s"%(place,q); d=dims(q)[2]-dims(q)[0]; X-=d if left else 0
+            if X>8 and X+d<s.W-8 and (s.m.fg[y-1,X:X+d]>0).all(): s.put(q,X,y,"right" if left else "left")
+            X+=-1 if left else d+1
 def signatures(s,place,ys=None):
     """the big one-off pieces: on every deck where the street leaves room, against the back wall, from the ceiling"""
     import numpy as np
@@ -63,6 +73,6 @@ def signatures(s,place,ys=None):
         for i in r.permutation(len(L)):
             x,y=L[i]
             if len(C)>=want: break
-            if all(abs(x-a)>90 or abs(y-b)>40 for a,b in C) and not s.occ[y:y+q["h"],x:x+q["w"]].any(): m.obj(x,y,n,"right"); s.occ[y:y+q["h"],x:x+q["w"]]=True; C.append((x,y))
+            if all(abs(x-a)>90 or abs(y-b)>40 for a,b in C) and not s.occ[y:y+q["h"],x:x+q["w"]].any(): m.obj(x,y,n,"right"); s.occ[y:y+q["h"],x:x+q["w"]]=True; C.append((x,y)); n in COMPANY and company(s,place,n,x,y,q["w"])
         got[n]=len(C)
     return got

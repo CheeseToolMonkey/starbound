@@ -5,8 +5,9 @@ from PIL import ImageDraw
 from chap import *
 from ms import *
 from pix import *
-from props import prop, feet
+from props import prop, feet, SPACES
 WORLD="sflscales"
+PLAIN=["sfld_c8_plant2","sfld_c8_cab","wflowerpot"]        # 不发光的陈设：熄灯时宴会厅要真的黑。方块摆件和方椅远看像缺贴图，不用
 W,H,Y=540,130,40
 # ---------------------------------------------------------------- 占位图
 def stand(p,w): p.box(w/2-2,18,4,18,"iron",bevel=1.5); p.box(1,16,w-2,4,"brass",c=1,bevel=1.5); p.box(w/2-6,35,12,5,"iron",c=2,bevel=2)
@@ -55,6 +56,9 @@ def _(p,u):
     for x in(8,20,32,44): p.poly([(x-3,18),(x+7,18),(x+5,27),(x-1,27)],"ivory",bevel=1.5); None if u else p.glow([(x,24),(x+4,24)],"gold",w=2)
 @prop("sfltsconce",2,3,("background",))
 def _(p,u): p.box(6,8,4,14,"brass",bevel=1.5); p.poly([(3,2),(13,2),(11,10),(5,10)],"ivory",bevel=1.5); None if u else p.glow([(6,6),(10,6)],"gold",w=2)
+SPACES["sfltfloor"]=[[0,0]]          # 桌上东西挨得紧，空出来的只有一格
+@prop("sfltfloor",2,1)
+def _(p,u): p.box(1,5,14,3,"iron",bevel=1); p.glow([(5,5),(10,5)],"gold",halo=False) if u else None      # 应急地灯：平时不亮，厅灯灭了才亮
 def drape(n,mat,sign):
     @prop(n,6,12,("background",))
     def _(p,u):
@@ -193,6 +197,7 @@ def texts():
     link("sflmorningstar",WORLD,"ms_launch"); link(WORLD,"sflscalesout","bt_exit"); Reg.battles+=["sflscalesout"]
 # ---------------------------------------------------------------- 地图
 RAIL=Y+17; XC,XE,X0=207,152,230                        # 席签原位、空椅、餐臂平时停的地方
+FLOOR=[146,170,194,209,220,233,252,270,290]                 # 应急地灯：配电龛到桌子两头，再到东门
 LAMPS=[(178,"l1"),(200,"l2"),(222,"l3"),(244,"l4"),(266,"l5"),(288,"l6")]
 D0,D1=366,496                                             # 穹顶大厅
 def hall_map():
@@ -211,14 +216,17 @@ def hall_map():
     for x,k in((162,"ally"),(184,"guild"),(206,"sand"),(250,"church"),(272,"red")): s.m.obj(x,Y+8,"sfltflag_"+k)
     N=dict(need=["bt_dark"],needText=[["none","（还没开席，先入座吧。）"]])
     P=lambda name,x,uid,dlg=None,**k: s.thing(name,x,Y,uid,reuse=True,**({"dialog":dlg} if dlg else {"interactive":False}),**k)
-    m.start(40,Y+1); s.log(24,Y,"ark_home","bt_home","sflbeacon"); s.scatter(50,72,Y,["mo:deco_1","mo:chair_1","wflowerpot"],.6)
+    m.start(40,Y+1); s.log(24,Y,"ark_home","bt_home","sflbeacon"); s.scatter(50,72,Y,PLAIN,.6)
     s.log(98,Y,"bt_seal","bt_seal","sflstele",need=["bt_dark"],needText=N["needText"]); s.furnish(104,131,Y,14,"kitchen"); s.furnish(81,96,Y,14,"store")
     P("sfltlever",140,"bt_lever","bt_lever",**N); P("sfltempty",XE-2,"bt_empty","bt_card",track="bt_card",**N); P("sfltstain",XE+4,"bt_stainb",track="bt_v_card"); P("sfltscreen",163,"bt_screen")
     for k,x in(("guild",174),("sande",197),("priest",256),("vilga",278)): P("sfltseat",x,"bt_seat_"+k,"bt_seat_"+k,**N)
     P("sfltcard",XC-1,"bt_cardat","bt_card",track="bt_card",**N); P("sfltcup",XC+3,"bt_cupat","bt_cup",track="bt_cup",**N); P("sfltstain",XC+7,"bt_staina",track="bt_dark"); P("sfltkettle",XC+14,"bt_kettle"); P("sflttest",XC+19,"bt_test"); P("sfltkey",229,"bt_key","bt_key",**N); P("sfltmic",235,"bt_mic","bt_mic"); P("sfltbattery",241,"bt_battery","bt_battery",track="bt_unplug",**N); P("sfltcupb",247,"bt_cupb","bt_cup",track="bt_cup",**N)
     for c,x,u in(("colonel",170,"bt_rosa"),("guild",180,"bt_guild"),("sande",202,"bt_sande"),("priest",262,"bt_priest"),("vilga",284,"bt_vilga")): s.person(x,Y,c,uid=u,dialogId=u)
     for x,u in LAMPS: s.m.obj(x-3,Y+20,"sflttlamp","right",uniqueId="bt_"+u,sfl={"uid":"bt_"+u,"interactive":False,"light":[190,164,120],"usedLight":[0,0,0]}); s.m.obj(x,Y+7,"sfltsconce","right",uniqueId="bt_w"+u,sfl={"uid":"bt_w"+u,"interactive":False,"light":[176,150,110],"usedLight":[0,0,0]})     # 壁灯照桌面和人，跟着厅灯一起灭
-    for a,b in((184,196),(264,276),(284,298)): s.scatter(a,b,Y,["mo:deco_1","wflowerpot"],.7)      # 棋盘格的方椅远看像缺贴图，不用
+    k,s.place=s.place,None                                                                             # 只放 PLAIN：本章自己的隔断和落地灯会发光
+    for a,b in((184,196),(264,276),(284,298)): s.scatter(a,b,Y,PLAIN,.7)
+    s.place=k
+    for i,x in enumerate(FLOOR): s.m.obj(x,Y,"sfltfloor","right",uniqueId="bt_f%d"%i,sfl={"uid":"bt_f%d"%i,"interactive":False,"light":[0,0,0],"usedLight":[92,62,26]})
     s.block(136,Y,164,24)                                                                               # 天平一类会发光的摆设不进宴会厅，熄灯时要真的黑
     s.log(326,Y,"bt_letter","bt_letter","sflstele",need=["bt_dark"],needText=N["needText"]); s.furnish(332,349,Y,14,"library"); s.furnish(307,323,Y,14,"noble")
     s.thing("sflloafgate",352,Y,"bt_gate",gate=True,doneFlag="bt_accuse")
@@ -228,7 +236,7 @@ def hall_map():
     return s
 def scene(s):
     on=s.on; D=lambda t,**a:{"delay":t,**a}; rad=lambda *L:{"radio":[list(q) for q in L],"fresh":True}; AT=lambda x:[x,RAIL]
-    lamps=[["bt_"+u for _,u in LAMPS]+["bt_w"+u for _,u in LAMPS]+["bt_test"]]; off={"send":[lamps[0],"sfl_use"]}; lit={"send":[lamps[0],"sfl_reset"]}; load=lambda q:{"group":"arm","order":"sfl_load","arg":q}; go=lambda x,v=26:{"carry":["arm",[AT(x)],v]}
+    lamps=[["bt_"+u for _,u in LAMPS]+["bt_w"+u for _,u in LAMPS]+["bt_f%d"%i for i in range(len(FLOOR))]+["bt_test"]]; off={"send":[lamps[0],"sfl_use"]}; lit={"send":[lamps[0],"sfl_reset"]}; load=lambda q:{"group":"arm","order":"sfl_load","arg":q}; go=lambda x,v=26:{"carry":["arm",[AT(x)],v]}
     on("start",{},{"unflag":["bt_busy","bt_card","bt_cup","bt_unplug","bt_l1"]},{"when":{"flags":["bt_out"]},"unflag":ALL})
     on("hello",{"no":["bt_sat"]},D(1.5,**rad(["sande","就等你了。圆桌在前面，空着的那把椅子是你的。"])))
     on("near",{"enter":[222,Y,250,Y+8],"no":["bt_sat"]},{"dialog":"bt_mic"})

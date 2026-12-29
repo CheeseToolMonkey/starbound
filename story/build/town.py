@@ -1,5 +1,5 @@
 """Dense districts: terraces, furnished houses, streets with things on them, distant skylines. y grows upwards; a floor at y means feet stand in cell y."""
-import sys, math, functools, numpy as np
+import sys, re, math, functools, numpy as np
 sys.path.insert(0,"/home/user/tools")
 from maplib import Map
 from arch import Arch, ARK, octa, polymask, stamp
@@ -17,6 +17,11 @@ def dims(n):
 def base(n):
     if n.startswith("sfl"): return 0
     o=anchors.orient(n); return min(b for _,b in o[0][1]) if o else 0
+BOX=re.compile(r"sfld_(\w+?)_(cratel|crate)([12]?)")
+# 尺寸不同、画面相同的箱子算同一款：船坞和夜市的滚筒、气瓶
+LOOK={"sfld_dock_cratel1":"sfld_dock_crate1","sfld_dock_cratel2":"sfld_dock_crate2","sfld_market_cratel1":"sfld_market_crate1"}
+def look(n): return LOOK.get(n,n)
+ROOM_=44        # a hall wider than this is furnished as several bays
 def topc(n): o=anchors.orient(n); return max(b for _,b in o[0][1])+1 if o else 1
 PLACES="engine dock forge homes market races garden cathedral farm academy archive bridge".split()
 def ST(**k): return dict(ARK,**k)
@@ -54,23 +59,52 @@ class Town(Arch):
         n=full(n); x0,_,x1,_=dims(n); X,Y=int(x)-x0,int(y)-base(n); k={}
         if p: k["sfl"]=p
         if uid: k["uniqueId"]=uid
-        if not (force or uid or s.fits(n,X,Y)): return 0
+        if not (force or uid):
+            if not s.fits(n,X,Y): return 0
+            q=s.fresh(n,int(x),int(y))
+            if q!=n:
+                if not q: return 0
+                n=q; x0,_,x1,_=dims(n); X,Y=int(x)-x0,int(y)-base(n)
+                if not s.fits(n,X,Y): return 0
+        s.__dict__.setdefault("stood",[]).append((look(n),int(x),int(y))); s.last=(n,X,Y)
         return s._set(n,X,Y,d,k)
+    def fresh(s,n,x,y):
+        """the district's own boxes: the main piece of a room stays, a companion that would be the third of its look on one screen
+        becomes another make, then a plant of the district, and otherwise stays away"""
+        m=BOX.fullmatch(n)
+        if not m or m[1]!=s.place: return n
+        near=[k for k,a,b in s.__dict__.setdefault("stood",[]) if abs(a-x)<80 and abs(b-y)<44]; seen=lambda q: near.count(look(q))
+        makes=sorted(("sfld_%s_%s%s"%(m[1],m[2],v) for v in("",1,2)),key=lambda q:(seen(q),q!=n))
+        if s.__dict__.get("main_"): return n if seen(n)<2 else makes[0]
+        if seen(n)<1: return n
+        if seen(makes[0])<2: return makes[0]
+        q=min(("sfld_%s_plant%s"%(m[1],v) for v in("",1,2)),key=seen); return q if seen(q)<2 else None
     def mid(s,n,cx,y,*a,**k): n=full(n); x0,_,x1,_=dims(n); return s.put(n,round(cx-(x1-x0)/2),y,*a,**k)
     def hang(s,n,cx,ceil,force=False):
         """ceil = first solid row above"""
         n=full(n); x0,_,x1,_=dims(n); X,Y=round(cx-(x1-x0)/2)-x0,int(ceil)-topc(n)
         if force or s.fits(n,X,Y): return s._set(n,X,Y,"right",{})
         return 0
-    def lamp(s,n,cx,ceil,j=0):
-        """n = the room's own lamp. Further hooks, and rooms that already see n on the same screen, take another make of this place"""
+    def swap(s,n,a,b):
+        """a fixed place in a drawn house: the lamp hanging there is the make seen least on this screen"""
+        if s.place and re.fullmatch("sfld_%s_hang[12]?"%s.place,n):
+            hung=s.__dict__.setdefault("hung",[]); c=b+3; seen=lambda q: sum(m==q and abs(x-a)<80 and abs(y-c)<44 for m,x,y in hung)
+            n=min((q for q in ("sfld_%s_hang%s"%(s.place,v) for v in("",1,2)) if dims(q)==dims(n)),key=lambda q:(sum(m==q and abs(x-a)<ROOM_ and abs(y-c)<2 for m,x,y in hung),seen(q),q!=n)); hung.append((n,a+1,c))
+        elif BOX.fullmatch(n): s.__dict__.setdefault("stood",[]).append((look(n),int(a),int(b)))
+        return n,a-dims(n)[0],b-min(0,dims(n)[1])
+    def lamp(s,n,cx,ceil,j=0,span=None):
+        """n = the room's own lamp. Further hooks, and rooms that already see n on the same screen, take another make of this place.
+        One room never shows a make twice: a hook without a free make moves a little, and if that does not help it stays empty"""
         import interiors
         hung=s.__dict__.setdefault("hung",[]); L=[n]+[g[0] for g in interiors.own(s.place,"hang") if g[0]!=n]
-        seen=lambda q: sum(m==q and abs(x-cx)<80 and abs(y-ceil)<24 for m,x,y in hung)
-        same=lambda q: any(m==q and abs(x-cx)<30 and abs(y-ceil)<2 for m,x,y in hung)      # 同一间已经挂过的，最后才考虑
-        for q in sorted(L,key=lambda q:(same(q),seen(q)+(0 if q==n and not j else .5))):
-            w=s.hang(q,cx,ceil)
-            if w: hung.append((q,cx,ceil)); return w
+        seen=lambda q: sum(m==q and abs(x-cx)<80 and abs(y-ceil)<44 for m,x,y in hung)
+        lo,hi=span or (cx-ROOM_,cx+ROOM_); lo,hi=(lo-12,hi+12) if hi-lo<13 else (lo,hi)       # 楼梯旁的小隔间和大间看得见彼此
+        room=[m for m,x,y in hung if lo<=x<hi and abs(x-cx)<ROOM_ and abs(y-ceil)<2]
+        if room and min(map(seen,L))>=4: return 0       # 这一屏每款都挂够了，副灯不挂
+        for q in sorted([q for q in L if q not in room],key=lambda q:seen(q)+(0 if q==n and not j else .5)):
+            for d in(0,1,-1,2,-2,3,-3):
+                w=s.hang(q,cx+d,ceil)
+                if w: hung.append((q,cx+d,ceil)); return w
         return 0
     def pin(s,n,cx,y,force=False):
         """on the back wall, lower edge at y"""
@@ -80,13 +114,13 @@ class Town(Arch):
     def block(s,x,y,w,h): s.occ[max(0,int(y)):int(y+h),max(0,int(x)):int(x+w)]=True
     def pick(s,l): return l[int(s.rng.integers(len(l)))]
     # ---- rooms
-    def furnish(s,x0,x1,y,h,kind,gap=(0,2),full_=1.0,home=None,ceil=None):
+    def furnish(s,x0,x1,y,h,kind,gap=(0,2),full_=1.0,home=None,ceil=None,span=None):
         """fill the room x0..x1-1, floor y, h free cells; interiors.py decides what stands where. A long hall becomes several different bays"""
         import interiors
         x0,x1,y=int(x0),int(x1),int(y)
         if x1-x0>44:
             n=max(2,round((x1-x0)/32)); e=[x0+(x1-x0)*i//n for i in range(n+1)]
-            for a,b in zip(e,e[1:]): s.furnish(a,b,y,h,kind,gap,full_,home,ceil)
+            for a,b in zip(e,e[1:]): s.furnish(a,b,y,h,kind,gap,full_,home,ceil,(x0,x1))
             return
         if not hasattr(s,"rooms"): s.rooms=interiors.Rooms(s.name)
         rng=np.random.default_rng([x0,y,sum(map(ord,s.name+kind))]); high=ceil; ceil=y+h; free=[not s.occ[y:y+2,x].any() and not s.m.fg[y:y+2,x].any() for x in range(x0,x1)]+[False]; runs=[]; a=None
@@ -104,14 +138,17 @@ class Town(Arch):
                 if not isinstance(g,list): x+=g; continue
                 for i,n in enumerate(g):
                     w=dims(n)[2]-dims(n)[0]
+                    s.main_=g==r.get("main")
                     for d in range(3):
-                        if x+d+w<=b and s.put(n,x+d,y,"left" if i==len(g)-1 and i else "right"): got.append((n,x+d-dims(n)[0],y-base(n))); x+=d+w; break
+                        if x+d+w<=b and s.put(n,x+d,y,"left" if i==len(g)-1 and i else "right"): got.append(s.last); x+=d+w; break
+                    s.main_=False
         if not runs or max(b-a for a,b in runs)<3: return
         r=room; W=x1-x0; roof=high or next((c for c in range(ceil,min(ceil+3,s.H)) if s.m.fg[c,x0+W//2]),ceil)      # some callers give a height one row short
         if r["lamp"]:
             n=r["lamp"][0]; k=max(1,round(W/13))
             at=[x0+W*(i+.5)/k for i in range(k)] if r["hang"]=="even" or k>2 else [x0+W*.5] if r["hang"]=="one" and W<18 else [x0+W*.3] if r["hang"]=="side" and W<18 else [x0+W*.22,x0+W*.78] if r["hang"]=="one" else [x0+W*.3,x0+W*.55]
-            if not any([s.lamp(n,q,roof,j) for j,q in enumerate(at)]): any(s.lamp(n,q,roof,0) for q in range(x0+2,x1-2,2))
+            span=span or (x0,x1)
+            if not any([s.lamp(n,q,roof,j,span) for j,q in enumerate(at)]): any(s.lamp(n,q,roof,0,span) for q in range(x0+2,x1-2,2))
         if r["top"]: s.hang(r["top"][0],rng.integers(x0+3,max(x0+4,x1-3)),roof)
         L=[g[0] for g in r["wall"]]; step=W/max(1,len(L)); w_=[]
         for i,n in enumerate(L):
@@ -428,7 +465,7 @@ class Town(Arch):
             c=x0-2 if g>0 else x0; s.block(fx(c,c+2)[0],y+y0,2,5)
         for a,b,ww,wh in d["windows"]:                                              # open to the painted backdrop, with bars
             a,_=fx(a,a+ww); m.rect(a-1,y+b-1,ww+2,wh+2,S["frame"],"bg"); m.rect(a,y+b,ww,wh,None,"bg"); [m.rect(c,y+b,1,wh,S["frame"],"bg") for c in range(a+5,a+ww-2,6)]; m.rect(a,y+b+wh//2,ww,1,S["frame"],"bg") if wh>7 else None
-        if out: teahouse.finish(s,x,y,d,S,fx,flip,lambda n,a,b,q:s._set(n,a-dims(n)[0],b-min(0,dims(n)[1]),"left" if flip and q["anchor"]=="floor" else "right",{}))
+        if out: teahouse.finish(s,x,y,d,S,fx,flip,lambda n,a,b,q:s._set(*s.swap(n,a,b),"left" if flip and q["anchor"]=="floor" else "right",{}))
         def ceiling(c,f): return next((r for r in range(f+2,t) if m.fg[r,c]),t-2)
         things=[]
         if own:
@@ -438,7 +475,7 @@ class Town(Arch):
             [s.m.obj(q,min(f+7,ceiling(q,f)-1),"sfllight_warm") for q in range(a+5,b-3,10) if ceiling(q,f)-f>12 or ceiling(q,f)!=ceiling(q+1,f)]    # the lamps under a high ceiling do not reach the floor, and there are none under stairs
             if out: s.m.obj((a+b)//2,min(f+7,ceiling((a+b)//2,f)-1),"sfllight_warm")
             elif own:
-                for j,q in enumerate(range(a+4,b-3,11)): s.lamp("sfld_%s_hang"%s.place,q,ceiling(q,f),j); 
+                for j,q in enumerate(range(a+4,b-3,11)): s.lamp("sfld_%s_hang"%s.place,q,ceiling(q,f),j,(a,b)); 
             else: s.furnish(a+1,b-1,f,min(c-f,10),kinds[i%len(kinds)].split("|")[0],home=(x,y),ceil=top)
         if own and things: s.drawn=getattr(s,"drawn",set())|{n for n,_,_ in things if "cabl" in n}
         s.houses.append((x,y,w,hh)); out or s.roof(x,t,w,roof,S,False,x,x)
