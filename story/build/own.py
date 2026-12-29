@@ -51,7 +51,7 @@ def signatures(s,place,ys=None):
     import numpy as np
     from town import dims
     m=s.m; r=s.rng; got={}
-    P=[(n,q) for n,q in decor.SIG.items() if q["place"]==place]
+    P=[(n,q) for n,q in decor.SIG.items() if q["place"]==place and q["kind"]!="roof"]      # 屋顶设备只由 roofs.py 摆
     ys=ys or sorted({y for _,_,y,_ in getattr(s,"decks",[])}|set(getattr(s,"levels",[]))|{h[1] for h in s.houses})
     for n,q in sorted(P,key=lambda t:-t[1]["w"]):
         want=2 if q["w"]>=13 else 3 if q["w"]>=9 else 4; L=[]

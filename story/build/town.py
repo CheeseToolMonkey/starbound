@@ -207,11 +207,11 @@ class Town(Arch):
                                         X_,Y_=c-pw//2+i_,o+H_-1-j; m.rect(X_-1,Y_,3,1,S["frame"],"bg"); m.rect(X_,Y_-1,1,3,S["frame"],"bg")
                             for j,row in enumerate(g): [m.rect(c-pw//2+i_,o+H_-1-j,1,1,S["win"],"bg") for i_,ch in enumerate(row) if ch=="#"]
                 s.furnish(q0,q1-(1 if i<len(parts)-1 else 0),f,fh-2,p,home=(x,y))
-        t=y+hh; s.houses.append((x,y,w,hh)); s.roof(x,t,w,roof,S,up,zx,zw)
+        t=y+hh; s.houses.append((x,y,w,hh)); s.roof(x,t,w,roof,S,up,zx,zw,[y+k*fh+fh-2 for k in range(n)])
         if sign: s.sign(x+w//2,y,sign)
         return t
-    def roof(s,x,t,w,kind,S,up,zx,zw):
-        m=s.m
+    def roof(s,x,t,w,kind,S,up,zx,zw,beams=()):
+        m=s.m; s.__dict__.setdefault("tops",[]).append((kind,x,t,w,up,zx,zw)); s.__dict__.setdefault("beams",[]).append((S,list(beams),s.houses[-1][1]))
         if kind=="flat":
             m.rect(x-1,t-2,1,2,S["trim2"]); m.rect(x+w,t-2,1,2,S["trim2"]); m.rect(x-1,t-3,1,1,S["trim2"],"bg"); m.rect(x-1,t,1,2,S["trim2"]) if not up else None; m.rect(x+w,t,1,2,S["trim2"]) if not up else None
             if not up or S.get("rooftop"): s.scatter(x+1,x+w-1,t,S.get("rooftop") or ROOFTOP,.75)
@@ -478,7 +478,7 @@ class Town(Arch):
                 for j,q in enumerate(range(a+4,b-3,11)): s.lamp("sfld_%s_hang"%s.place,q,ceiling(q,f),j,(a,b)); 
             else: s.furnish(a+1,b-1,f,min(c-f,10),kinds[i%len(kinds)].split("|")[0],home=(x,y),ceil=top)
         if own and things: s.drawn=getattr(s,"drawn",set())|{n for n,_,_ in things if "cabl" in n}
-        s.houses.append((x,y,w,hh)); out or s.roof(x,t,w,roof,S,False,x,x)
+        s.houses.append((x,y,w,hh)); out or s.roof(x,t,w,roof,S,False,x,x); own and s.__dict__.setdefault("drawnat",[]).append((x-9,y,x+w+9,y+hh))
     def sections(s):
         """the cross-sections drawn for this district"""
         import json,os

@@ -28,6 +28,8 @@ def _(p,u):
 def _(p,u):
     p.box(3,78,42,10,"iron",bevel=2.5); p.box(3,0,42,10,"iron",c=3,bevel=2.5); p.box(8,8,32,72,"steel",bevel=2,base=2); p.gem([(12,14),(35,14),(35,76),(12,76)],"cyan"); [p.poly(ngon(12+5+(i*7)%16+1.5*s_(u,2,i*.3),76-((u+i*.17)%1)*60,1.5+i%3,8),"blue",bevel=1,base=6) for i in range(7)]; p.box(6,40,36,5,"copper",bevel=1.5); [p.box(x,8,3,72,"steel",bevel=1) for x in(8,37)]; p.limb([(39,20),(44,24),(44,80)],[2.4,2.4,2.4],"copper")
 # ---- dock
+# 屋顶设备：没有碰撞，底图和亮层先留空白，画面由 Codex 的成品图覆盖；只由 roofs.py 摆在屋顶上
+for k_,t_ in dict(radar="接收天线。每天夜里对着第十五号泊位转一次，没有人给它排过这个班。",cooler="双扇散热机。左边那扇快半拍，机修工说它在赶时间。",tug="牵引臂。座舱里有一只坐垫，形状已经和上一任驾驶员一样了。").items(): sig("dock",k_,18,6,"roof",text=t_)(lambda p,u:None)
 @sig("dock","crane",16,10,"top",n=1,text="三号吊车。昨晚自己动过一下。")
 def _(p,u):
     p.box(0,0,128,7,"steel",bevel=2); [p.line([(x,2),(x+4,5)],"gold",5) for x in range(4,122,8)]; p.box(40,5,40,14,"gold",c=3,bevel=3); m_anchor(p,60,12,5,"ivory","cyan"); [p.line([(x,18),(x,48)],"steel",4,on=False) for x in(50,51,69,70)]; p.box(44,46,32,10,"steel",c=2,bevel=2.5); p.limb([(60,56),(60,62),(68,70),(60,78),(51,72)],[3,3,3,2.4,1.4],"gold"); p.box(96,5,20,18,"steel",c=2,bevel=2); p.gem([(100,9),(112,9),(112,16),(100,16)],"cyan")
