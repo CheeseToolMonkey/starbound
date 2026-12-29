@@ -75,5 +75,18 @@ K={
 "redwork":room("xe:crate_1 xh:storage_5 xp:deco_2 xh:storage_4 xt:console_1 xp:deco_8 xe:crate_2 xh:deco_4 xh:deco_6 xe:light_1 xp:deco_3 xg:crate_2","xp:deco_16 xt:wireddeco_8 xt:wireddeco_11 xe:light_4","","xe:light_3 xe:light_2",0),
 "scrap":room("sb:storage_1 sb:storage_5 sb:storage_9 an:storage_3 an:storage_7 wo:deco_4 sb:storage_10 xp:deco_8 sb:canister_1 xo:deco_2 sb:chair_1 sb:deco_2","sb:wireddeco_1 mi:poster_5 xp:deco_12","sb:deco_3 sb:deco_4","an:light_1",0),
 "alchem":room("an:deco_1 an:deco_2 an:storage_8 an:chair_1+an:table_1 an:storage_4 an:deco_1 wo:deco_18 an:storage_1 an:light_3","","an:deco_3","an:light_2 an:light_1",0),
+# 各区地下的设备间：机器为主，不摆桌椅柜子
+"boilers":room("steamboiler1 steamboiler2 steamboiler3 wo:deco_17 auto:coalgenerator_1 floorpipe1","ly:walldeco_1 sb:wireddeco_1","sb:deco_3","xe:light_5 wo:light_1",0),
+"pumps":room("floorpipe1+floorpipe2 auto:pump sewertank floorpipe3 wo:deco_18 auto:pump+floorpipe1 liquidpumpwell","sb:wireddeco_1 wo:light_3","sb:deco_4","xe:light_3 wo:light_1",0),
+"breakers":room("metallicmachine3 metallicmachine1 or:server_2 metallicmachine3 xt:deco_2 outpostgenerator","xt:wireddeco_8 xt:wireddeco_9 xt:wireddeco_10","","xe:light_5",0),
+"hoist":room("wo:deco_9 wo:deco_16 wo:deco_5 wo:container_7 wo:deco_3 wo:deco_6","wo:wireddeco_6 xp:deco_16","sb:storage_11","wo:light_2",0),
+"moulds":room("metalbarrel2b sb:storage_10 he:deco_3 he:deco_2 auto:foundry_1 sb:canister_1","sb:wireddeco_2 wo:light_3","sb:deco_4","wo:light_1 xe:light_2",0),
+"smelting":room("lavatanksmall sflx_forge_quench auto:foundry_1 lavatanklarge he:deco_1 xe:crate_2","sb:wireddeco_1 sb:wireddeco_2","sb:deco_3","xe:light_2",0),
+"scrapbay":room("auto:node_iron_top wreckturbine2 wo:deco_4 sb:canister_1 wo:deco_14 wreckgenerator","xp:deco_12 mi:poster_5","sb:storage_11","xe:light_3",0),
+"seedbed":room("or:deco_7 or:deco_10 or:deco_8 xp:deco_25 or:deco_4 or:deco_7+or:deco_8 ly:deco_3 or:deco_10","or:walldeco_1 or:walldeco_2","","or:light_8",0),
+"irrigation":room("floorpipe1+floorpipe2 nightarwatertank liquidpumpwell floorpipe3 ly:storage_2 sewertank","or:walldeco_2 ly:walldeco_1","","or:light_6",0),
+"coldstore":room("applebasket ricebasket ly:storage_3 carrotbasket ly:storage_2 tomatobasket floursack","ly:walldeco_5","","or:light_6",0),
+"radio":room("or:console_4 au:deco_8 or:server_2 xt:console_1 or:deco_14 au:mission_2","or:wireddeco_8 xt:wireddeco_11","or:console_3","au:light_2",0),
+"magazine":room("au:deco_4 xs:deco_4 au:storage_12 xg:crate_3 au:deco_9 wo:deco_16 au:deco_4_2","xp:deco_16 xt:wireddeco_11","sb:storage_11","xe:light_3",0),
 }
 if __name__=="__main__": print(len(K),"room kinds, all names exist")

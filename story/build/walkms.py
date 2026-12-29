@@ -7,7 +7,7 @@ def go(n):
     with contextlib.redirect_stdout(b):
         s=ms.D[n](); ms.finish(s); Y=s.levels[0]; pl={k:tuple(v) for k,v in s.m.places.items() if "gate" not in k and "sealed" not in k}; pl.update(left=(16,Y),right=(s.W-18,Y))
         for i,(a,c,y,_) in enumerate(s.decks): pl["deck%d"%i]=((a+c)//2,y); pl["deck%da"%i]=(a+8,y); pl["deck%db"%i]=(c-10,y)
-        for i,(x,y,w,h) in enumerate(s.houses): pl["house%d"%i]=(x+w//2,y)
+        for i,(x,y,w,h) in enumerate(list(s.houses)+list(getattr(s,"bays",[]))): pl["house%d"%i]=(x+w//2,y)
         for x,y,w,h in getattr(s,"houses_under",[]): pl["under%d"%x]=(x,y)
         walk.check(s.m,(16,Y),pl,n,lifts=s.lifts)
     return b.getvalue()

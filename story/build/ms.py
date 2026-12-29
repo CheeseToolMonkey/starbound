@@ -10,7 +10,7 @@ BRICK=dict(CREAM,shell="hephaestus_tile2",back=RO+"1",skirt="hephaestus_tile6",e
 SLATE=dict(CREAM,shell="monarch_tile5",back="monarch_tile6",skirt="monarch_tile9",edge="monarch_tile3",post="monarch_tile7",slab="monarch_tile6",roof=BL+"7",trim2="monarch_tile9",frame="monarch_tile8")
 WOOD=dict(CREAM,shell=LU+"9",back="studio_tile1",skirt="studio_tile2",edge=LU+"10",post=LU+"8",slab="studio_tile7",roof=LU+"11",trim2=LU+"17",frame=LU+"10",plat=P_+"kuromatsuPlatform")
 WHITE=dict(CREAM,shell=O_+"10",back=O_+"7",skirt=O_+"5",edge=O_+"13",post=O_+"2",slab=O_+"2",roof=O_+"9",trim2=O_+"2",frame=O_+"9",win=O_+"13",plat=P_+"orionPlatform",street=O_+"2")
-UNDER=dict(engine="engine work store cargo bunk foundry",dock="cargo store armory scrap work mess",forge="foundry scrap alchem store work cargo",homes="laundry store bunk cafe pets grocer",market="bar arcade cargo potion scrap records gadget",races="store cargo tea bar kitchen",farm="store green sealab cargo kitchen",academy="lab stacks server clinic store",bridge="barracks armory mess server bunk store")
+UNDER=dict(engine="boilers pumps breakers hoist pumps",dock="hoist cargo pumps scrapbay store",forge="moulds smelting scrapbay hoist",homes="laundry store bunk cafe pets grocer",market="bar arcade cargo potion scrap records gadget",races="store cargo tea bar kitchen",farm="seedbed irrigation coldstore seedbed cargo",academy="lab stacks server clinic store",bridge="radio magazine server breakers magazine")       # 床铺只在居住区
 def below(s):
     if s.name in UNDER: s.under(UNDER[s.name].split())
 def finish(s,kind="warm"):
@@ -72,21 +72,8 @@ def market():
     s.ends(Y); return s
 def races():
     """seven peoples, seven ways to build a street"""
-    W,H=1700,400; s=Town("races",W,H,CREAM,43); m=s.m; Y=46; s.hull(Y,372,ribs=170); s.levels=[Y]; T=Y+92; T2=Y+176
-    B=[("hylotl",WOOD,["homelunar","noodle","tea","dojo","homelunar|homelunar"],("pagoda",),["lu:deco_4","lu:deco_3","lu:light_3","lu:deco_14","lu:chair_4","lu:deco_1"]),
-       ("floran",FLORA,["ruin","green","florist","homesand"],("dome","step"),["ga:deco_6","ga:deco_4","ga:light_2","xp:deco_28","xp:deco_27","ga:deco_5","bush" if 0 else "or:deco_11"]),
-       ("glitch",ROYAL,["noble","dining","armory","library","noble|chapel"],("step","gable"),["mo:deco_7","mo:deco_8","mo:deco_6","ca:light_6","mo:deco_10","mo:chair_3"]),
-       ("avian",AZTEC,["homesand","spice","palace","stacks"],("step",),["so:pot_1","so:pot_2","so:deco_2","so:deco_3" if 0 else "so:deco_4","ru:light_7","ru:deco_13"]),
-       ("apex",APEXY,["redoffice","lab","barracks","homecity","redwork"],("flat",),["xp:deco_7","xo:light_1","xp:deco_25","xh:deco_4","xp:deco_9"]),
-       ("novakid",BARN,["bar","home","records","store","arms"],("gable",),["sp:light_1","sp:deco_1","sp:deco_2","mo:deco_7","sp:storage_1","sp:deco_7"]),
-       ("human",WHITE,["bunk","cafe","gadget","control","cabin"],("flat","dome"),["or:deco_11","or:deco_6","or:light_3","mi:metroBench","or:deco_18"])]
-    n=len(B); span=(W-40)//n
-    for i,(nm,st,pool,roofs,props) in enumerate(B):
-        a=20+i*span; b=a+span-12; kw=dict(styles=[st],roofs=roofs,props=props,widths=(28,50),gap=(8,14),fh=(10,12)); hi=i%2
-        kw["keep"]=((b-60,b-26),); y=T if not hi else T+22; dk=dict(st,mass=st["shell"],inset=st["back"],street=st["slab"]); s.terrace(a,b,y,8,dk); s.terrace(a+24,b-24,y+78,8,dk)
-        s.street_rooms(a+4,b-4,Y,pool,floors=(4,7) if hi else (3,5),**kw); s.street_rooms(a+4,b-30,y,pool,floors=(3,5),**kw); s.scatter(b-28,b-4,y,props,1)
-        yy=y+78; s.street_rooms(a+30,b-30,yy,pool,floors=(3,6),**kw); s.shaft(b-54,Y,yy,(y,))
-    for i in range(n-1): s.bridge(20+(i+1)*span-12,20+(i+1)*span,T,False)
+    W,H=1700,400; s=Town("races",W,H,CREAM,43); Y=46; s.hull(Y,372,bulge=20,ribs=340); s.levels=[Y]
+    trades.races(s,Y,[("hylotl",WOOD),("floran",FLORA),("glitch",ROYAL),("avian",AZTEC),("apex",APEXY),("novakid",BARN),("human",WHITE)])
     s.skyline(14,W-14,Y,150,280,[E_+"21",AU+"6",O_+"9"],[E_+"28",AS+"14",O_+"13"],lit=.4); s.ends(Y); return s
 
 def engine():
@@ -159,19 +146,20 @@ def garden():
         IH.append(y)
     s.shaft(364,Y,Y+206,(Y+76,Y+150)); s.shaft(1210,Y,Y+206,(Y+76,Y+150)); s.bridge(340,361,Y+150,False); s.bridge(1235,1260,Y+150,False); s.bridge(389,420,Y+206,False); s.bridge(1180,1207,Y+206,False)
     s.bridge(560,640,Y+76,False); s.flight(588,Y+76,52,1); s.bridge(960,1040,Y+76,False); s.flight(1011,Y+76,52,-1)
-    kw=dict(styles=[HOLY,BARN,WOOD,LEAF],fh=(10,11),widths=(28,42),roofs=("pagoda","gable","dome","gable"),gap=(20,34),up=0); G=["tea","florist","green","cafe","chapel","library","homesand","studio","dojo","home"]
     pr=["or:deco_11","or:deco_12","lu:deco_4","xp:deco_28","xp:deco_27","ha:deco_7","ha:chair_3","as:deco_10","gl:deco_1","xp:deco_29","ae:deco_2","sp:light_2"]
     # one very old tree, and the pavilions around it
-    for a,b,y in isl: s.occ[y-26:y,a:b]=True; s.street_rooms(a+8,b-8,y,G,floors=(1,4),props=pr,keep=((358,394),(1204,1240)) if y==Y+76 else (),**kw) if (a,b)!=(640,960) else None
+    for a,b,y in isl: s.occ[y-26:y,a:b]=True
+    trades.isles(s,isl,pr)
     c=800; y=Y+128; s.put("sfltree1",c-26,y,force=True); s.put("sfltree2",c-90,y,force=True); s.put("sfltree3",c+62,y,force=True); s.scatter(645,955,y,pr,.8,(1,5))
+    k_=0
     for a,b in((60,350),(410,550),(710,1000),(1100,1200),(1250,1540)):
         x=a+20
         while x<b-10:
-            n=s.pick(["sfltree2","sfltree3","or:deco_11","or:deco_12","sfltree1","lu:deco_4","ha:deco_6","xp:deco_28","HOUSE","HOUSE","ae:pillar_5"]) 
+            n=s.pick(["sfltree2","sfltree3","or:deco_11","or:deco_12","sfltree1","lu:deco_4","ha:deco_6","xp:deco_28","HOUSE","HOUSE","HOUSE","ae:pillar_5"]) 
             if n=="HOUSE" and x+38<b:
                 w=int(s.rng.integers(28,38)); yy=int(h[x-3:x+w+3].min())
                 for q in range(x-3,x+w+3): m.rect(q,yy,1,8,None); m.set(q,yy-1,("dirt","grass")); h[q]=yy
-                s.house(x,yy,w,[s.pick(G) for _ in range(int(s.rng.integers(1,4)))],10,s.pick([HOLY,BARN,WOOD]),s.pick(["pagoda","gable","dome"])); x+=w+14; continue
+                trades.folly(s,k_,x,yy,w); k_+=1; x+=w+14; continue
             if n=="HOUSE": n="sfltree3"
             w=14 if not n.startswith("sfltree") else (40 if n[-1]=="1" else 18); plant(s,n,x+w//2,h); x+=w+int(s.rng.integers(0,6))
         for x in range(a+4,b-4,9): plant(s,s.pick(["xp:deco_19","xp:deco_20","xp:deco_21","xp:deco_27","or:deco_4","ae:deco_1","ha:chair_3","sp:deco_2","gl:deco_3","xp:deco_26"]),x,h)
@@ -213,20 +201,19 @@ def cathedral():
         for k in range(1,4): s.bridge(a,b,Y+k*44); s.scatter(a+22 if d>0 else a+2,b-2 if d>0 else b-22,Y+k*44,["ha:storage_2","ha:bookcase_1","gl:deco_2","ha:table_3+ha:chair_2","ar:light_2","ha:deco_3"],.9,(1,4))
     s.shaft(446,Y,Y+132,(Y+44,Y+88),case=False); s.shaft(1032,Y,Y+132,(Y+44,Y+88),case=False)
     # monks' quarters left and right
-    kw=dict(styles=[HOLY,ROYAL,SEA,HOLY],fh=(10,13),widths=(34,56),roofs=("gable","dome","gable"),gap=(9,16),props=["ha:deco_1","ha:chair_3","or:deco_11","mo:deco_6","ae:deco_3","ae:pillar_4","gl:deco_2","ha:pillar_1","ha:deco_7"]); G=["scribe","chapel","library","bunk","scribe|chapel","stacks","kitchen","dining","studio","homeblue"]
     T1,T2=Y+84,Y+168
-    for a,b in((14,370),(1130,W-14)): s.terrace(a,b,T1); s.terrace(a,b,T2) ; s.street_rooms(a+6,b-4,Y,G,floors=(3,6),**kw); s.street_rooms(a+6,b-4,T1,G,floors=(3,6),**kw); s.street_rooms(a+6,b-4,T2,G,floors=(3,8),**kw)
+    for a,b in((14,370),(1130,W-14)): s.terrace(a,b,T1); s.terrace(a,b,T2)
+    trades.cathedral_wings(s,Y,T1,T2)
     s.shaft(388,Y,T2,(T1,)); s.shaft(1090,Y,T2,(T1,))
     s.skyline(14,W-14,Y,140,270,[MO+"5",BL+"7",E_+"21"],[AS+"11",E_+"28"],lit=.35); s.ends(Y); return s
 def farm():
     W,H=1500,400; s=Town("farm",W,H,LEAF,63); m=s.m; Y=54; S=s.s; s.hull(Y-8,372,ribs=150); s.levels=[Y]
     crops=["wheat","corn","or:deco_10","or:deco_7","or:deco_8","ly:deco_3","or:deco_4","xp:deco_25","ly:deco_2","xp:deco_29","as:deco_9"]; crops=crops[2:]
     h=soil(s,14,W-14,Y,8,1,seed=3,dead=[(330,372),(1130,1172)])
-    kw=dict(styles=[BARN,LEAF,BARN,CREAM],fh=(10,12),widths=(32,52),roofs=("gable","gable","dome"),gap=(16,30),up=0,props=["sp:storage_1","mo:deco_7","mo:deco_8","sp:deco_7","or:deco_10","ly:storage_1","ly:storage_9"]); G=["green","kitchen","store","home","grocer","tea","green|store","pets","homecity","cafe"]
     def level(a,b,y):
         g=y>Y; 
         if g: s.terrace(a,b,y,9); m.rect(a+2,y-4,b-a-4,4,"dirt"); m.rect(a+2,y-1,b-a-4,1,("dirt","grass"))
-        s.street_rooms(a+6,min(b-4,a+130),y,G,floors=(2,4),**kw); x=a+134
+        trades.farm_works(s,int(a>700),ys.index(y),y,a,b) if y in ys else trades.glasshouse(s,a+20,y,90,34,[["or:deco_7","or:deco_8",None],["or:deco_4","ly:deco_3"],["or:deco_8","xp:deco_25"]]); x=a+134
         while x<b-8:
             n=s.pick(crops); k=int(s.rng.integers(3,7))
             for _ in range(k):
@@ -246,19 +233,18 @@ def farm():
     s.flight(393,ys[1],8,1); s.flight(1106,ys[1],8,-1); s.flight(454,ys[2],16,1); s.flight(1045,ys[2],16,-1); s.bridge(720,780,Y+70)
     for x in range(520,980): z=int(round(20*min(1,min(x-520,979-x)/26)))+1; m.rect(x,Y-1-z,1,z+1,None); m.rect(x,Y-1-z,1,z,"dirt","bg"); m.set(x,Y-2-z,("sand",)); m.liquid(x,Y-1-z,1,z,"water")
     m.rect(520,Y-1,460,1,P_+"magiwoodPlatform"); s.scatter(400,1100,Y,["sp:light_2","sp:storage_1","mo:deco_7","or:deco_11","or:deco_12","ly:storage_2","sp:deco_1","mi:metroBench"],.7,(4,14))
-    for x in(560,700,820,930): s.house(x,Y,30,[s.pick(["kitchen","tea","cafe","store"])],10,BARN,"gable")
+    trades.pavilion(s,560,Y,34,12,"gable",[("sp:storage_1",568),("wickerbasket1",580)]); trades.tower_water(s,716,Y,20,18,14); trades.pavilion(s,800,Y,46,14,"gable",[("mi:metroBench",812),("sfld_farm_table",830)]); trades.pavilion(s,926,Y,28,11,"gable",[("burlapsack",940)])
     for x in range(75,W-60,75): m.rect(x-14,330,28,3,O_+"10"); m.rect(x-12,329,24,1,E_+"28"); [m.obj(x+q,328,"sfllight_day") for q in(-8,0,8)]; s.beam(x,333,x,370,3,O_+"7")
     s.skyline(14,W-14,Y,90,200,["elysia_tile3",O_+"5","elysia_tile1"],[O_+"13",E_+"28"],lit=.4); s.ends(Y); return s
 
 def academy():
     W,H=1600,420; s=Town("academy",W,H,WHITE,64); m=s.m; Y=46; S=s.s; s.s.update(mass=E_+"19",inset=O_+"10",rib=O_+"7",line=O_+"13",trim2=O_+"2"); s.hull(Y,392,ribs=160); s.levels=[Y]; T1,T2,T3=Y+70,Y+140,Y+212
     kw=dict(fh=(10,12),widths=(34,60),gap=(8,16),props=["or:deco_11","or:deco_12","mi:metroBench","or:light_3","or:deco_18","or:deco_4","or:chair_2","or:deco_5"])
-    A=["class|class","library","lab","class","server|control","bunk|bunk","cafe","studio","stacks","lab|lab","library|office"]; B=["clinic|clinic","clinic","lab","office|clinic","clinic|lab","cafe","green","bunk|bunk","clinic","sealab"]
     for y in(T1,T2,T3): s.terrace(14,430,y); s.terrace(1170,W-14,y)
-    for y in(Y,T1,T2,T3): s.street_rooms(20,426,y,A,styles=[WHITE,WHITE,SEA],roofs=("flat","dome","step"),floors=(4,6),**kw); s.street_rooms(1174,W-20,y,B,styles=[LEAF,WHITE],roofs=("flat","flat","dome"),floors=(4,6),**kw)
+    trades.academy_wings(s,Y,T1,T2,T3)
     s.shaft(446,Y,T3,(T1,T2)); s.shaft(1132,Y,T3,(T1,T2))
     # the great library tower on the left of the quad, the ward tower on the right, the observatory between them
-    for x,st,K1,rf in((520,SEA,["library|library","stacks|stacks","library|scribe","stacks|library","library|class","stacks|stacks","library|office","library|library","stacks|class"],"dome"),(1000,LEAF,["clinic|clinic|clinic","office|lab|clinic","clinic|clinic|clinic","lab|clinic|lab","clinic|green|clinic","clinic|clinic|office","lab|lab|clinic","clinic|mess|clinic","bunk|bunk|clinic"],"dome")): s.house(x,Y,92,K1,13,st,rf,up=0)
+    for x,st,K1,rf in((520,SEA,["library|library","stacks|stacks","library|scribe","stacks|library","library|class","stacks|stacks","library|office","library|library","stacks|class"],"dome"),(1000,LEAF,["clinic|clinic|clinic","lab|lab|clinic","clinic|clinic|clinic","lab|clinic|lab","clinic|green|clinic","clinic|clinic|lab","lab|lab|clinic","clinic|green|clinic","green|green|green"],"dome")): s.house(x,Y,92,K1,13,st,rf,up=0)
     s.terrace(650,960,Y+88,10); y=Y+88
     s.house(676,y,52,["class|class","lab|lab","control|control"],12,WHITE,"dome"); s.house(884,y,52,["sealab|sealab","lab|class","server|server"],12,WHITE,"dome")
     r=46; c=806; s.ring(c,y+60,r,r+6,O_+"10"); s.ring(c,y+60,r+2,r+3,O_+"13"); s.ring(c,y+60,0,r,O_+"9"); [s.pin("mi:mapHologram",c+q,y+70+(q%7)*3) for q in(-24,-8,8,24)]; s.mid("sflglobe",c,y,force=True)
@@ -272,12 +258,11 @@ def academy():
 def archive():
     W,H=1600,430; s=Town("archive",W,H,OBSID,65); m=s.m; Y=96; S=s.s; s.hull(Y,402,ribs=160); s.levels=[Y]; T1,T2,T3=Y+78,Y+156,Y+228
     kw=dict(fh=(11,13),widths=(40,70),gap=(8,14),props=["precursorobelisk","precursorcrystal2","ho:deco_4","bl:deco_7","bl:deco_8","bl:deco_9","ho:deco_3","precursorpillar1","ho:canister_2","ab:light_3","ar:light_5"])
-    P=["precursor","stacks|stacks","sealab","library","precursor|precursor","stacks","scribe|stacks","sealab|library","server|control","library|library"]
     for y in(T1,T2,T3): s.terrace(14,440,y); s.terrace(1160,W-14,y)
-    for y in(Y,T1,T2,T3): s.street_rooms(20,436,y,P,styles=[OBSID,SEA,OBSID,SAND],roofs=("step","flat","dome"),floors=(4,6),**kw); s.street_rooms(1164,W-20,y,P,styles=[SEA,OBSID],roofs=("step","flat"),floors=(4,6),**kw)
+    trades.archive_wings(s,Y,T1,T2,T3)
     s.shaft(456,Y,T3,(T1,T2)); s.shaft(1122,Y,T3,(T1,T2))
     # shelf towers around the star map
-    for x in(500,1010): s.house(x,Y,90,["stacks|stacks","library|stacks","stacks|stacks","stacks|library","stacks|stacks","library|library","stacks|stacks","stacks|precursor","stacks|stacks","library|stacks"],14,SEA,"step",up=0)
+    with trades.Style(s,dict(frame=BL+"5",trim2=BL+"8")): trades.stackwall(s,500,Y,92,152,(520,560,520,560,520),(24,52,80,108,132)); trades.stackwall(s,1010,Y,92,106,(1030,1070,1030),(28,56,84))
     c=800; R=92; cy=Y+128
     for r0,r1,mt in((R,R+10,"precursorsloped"),(R+4,R+6,"slopedshinygold"),(R-8,R-4,HO+"10"),(56,60,"precursordetail"),(0,56,HO+"6"),(30,33,BL+"12")): s.ring(c,cy,r0,r1,mt)
     for a in range(12): t=a*math.pi/6; s.beam(c+58*math.cos(t),cy+58*math.sin(t),c+R*math.cos(t),cy+R*math.sin(t),4,"precursorpipe")
@@ -295,9 +280,8 @@ def archive():
 def bridge():
     W,H=1500,430; s=Town("bridge",W,H,GOLDY,66); m=s.m; Y=46; S=s.s; s.hull(Y,402,ribs=150); s.levels=[Y]; T1,T2,T3=Y+72,Y+144,Y+216
     kw=dict(fh=(11,13),widths=(36,60),gap=(8,14),props=["au:deco_20","au:deco_5","gi:deco_2","au:chair_2","au:deco_1","mo:deco_6","au:storage_9","au:mission_2"])
-    P=["cabin|cabin","office|control","noble","dining|kitchen","armory","control|server","barracks|barracks","mess|cafe","library","noble|noble","clinic|office","dojo"]
     for y in(T1,T2,T3): s.terrace(14,500,y)
-    for y in(Y,T1,T2,T3): s.street_rooms(20,496,y,P,styles=[GOLDY,ROYAL,GOLDY,WHITE],roofs=("flat","step","dome"),floors=(4,6),**kw)
+    trades.bridge_wings(s,Y,T1,T2,T3)
     s.shaft(516,Y,T3,(T1,T2,Y+116)); 
     # hall of flags, then the bridge itself on top of the bow
     x0,w,h=560,300,96; s.hall(x0,Y,w,h,t=8,c=18,pitch=50,bays="p",lamps=False,skirt=0); s.occ[Y+h-14:Y+h+9,x0:x0+w]=True
@@ -320,7 +304,7 @@ def bridge():
     s.scatter(800,1050,B,["au:deco_8+au:chair_1","or:console_4","au:deco_8+au:chair_1","xt:console_1","or:model_2","au:deco_7","wo:console_2"],1,(1,4)); s.scatter(1270,1450,B,["au:deco_8+au:chair_1","or:console_4","au:deco_8+au:chair_1","xt:console_1","au:deco_20","wo:console_2"],1,(1,4)); s.scatter(630,790,B,["au:mission_2","or:server_2","au:deco_8+au:chair_1","au:storage_9","au:deco_20"],1,(1,3))
     for x in(660,1096,1250): s.hang("sflchandelier",x,B+bh,force=True)
     # under the bridge: the keel hangars seen from the hall of flags
-    s.street_rooms(890,1476,Y,P,styles=[GOLDY,TITAN],roofs=("flat",),floors=(5,7),**kw)
+    trades.keel(s,Y,890,1476)
     s.skyline(14,560,Y,160,310,[AU+"13",AU+"6",E_+"17"],[E_+"28",E_+"28",AU+"12"],lit=.4); s.skyline(860,W-14,Y,80,110,[AU+"13",AU+"6"],[E_+"28"],lit=.4); s.ends(Y); return s
 D=dict(engine=engine,dock=dock,forge=forge,homes=homes,market=market,races=races,garden=garden,cathedral=cathedral,farm=farm,academy=academy,archive=archive,bridge=bridge)
 if __name__=="__main__":

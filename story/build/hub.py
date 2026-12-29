@@ -12,8 +12,8 @@ D=[
 ("dock","船坞","护卫舰、改装台，和你的船。",(16,30,54),(70,110,150),175,"/music/space-explorer.ogg","cool",[(A+"orion_shipcrew",S7),(A+"arcanian_astralPilot",["arcanian","human"]),(A+"titancorp_friendlyAssembler",["human","apex"]),(A+"gilten_seekerguard",["gilten"])],[("merchant","human")],
  ["别站在黄线里面。那条线就是给站在里面的人画的。","那艘护卫舰是你开回来的？左舷少了一半，右舷多了一半，奇迹。","船坞有十五个泊位，十四艘船。空着的那个，我们每天还是照样擦。","飞行员分两种：老的，和大胆的。没有又老又大胆的。","昨晚三号吊车自己动了一下。班长说是风。这里没有风。","新来的？头盔往左拧。往右拧的人已经不需要头盔了。","你要是在外面看见一艘涂着鸭子的船，替我打个招呼。那是我哥。","补给单上写着“勇气，一箱”。仓库居然真的发了，是辣酱。"],""),
 ("forge","铸造坊","船壳上每一块补丁都是这里浇的。",(40,10,4),(196,84,26),150,"/music/pedal-to-the-metal.ogg","fire",[(A+"steelblades_aegisDefender",["glitch","human"]),(A+"steelblades_aegisSharpshooter",["apex","human"]),(A+"titancorp_friendlyElite",["human"]),("arcana_crewmember_roboticist",S7)],[("blacksmith","glitch")],
- ["船壳上每一块补丁我都认识。有几块还有名字。","热？你该夏天来。开玩笑的，这里没有夏天。","这炉铁水昨天还是赤环的驱逐舰。","十五口坩埚，从来没有同时停过。停过一次，那天舰长结婚。","我师父说，铁会记仇。所以浇之前要先跟它道个歉。","你那把刀拿来我看看……嗯。它没事，是你握得太紧。","他们要我造一口钟。我造了十一年了，每次敲都像锅。","眉毛？铸造坊的人不需要眉毛。"],
- "铸造坊。铁水从二十层楼高的地方落下来，没有人抬头看。"),
+ ["船壳上每一块补丁我都认识。有几块还有名字。","热？你该夏天来。开玩笑的，这里没有夏天。","这炉铁水昨天还是赤环的驱逐舰。","整间铸造坊就这一口主炉，从来没有停过。停过一次，那天舰长结婚。","我师父说，铁会记仇。所以浇之前要先跟它道个歉。","你那把刀拿来我看看……嗯。它没事，是你握得太紧。","他们要我造一口钟。我造了十一年了，每次敲都像锅。","眉毛？铸造坊的人不需要眉毛。"],
+ "铸造坊。废舰从最上层进来，到最下层出去的时候，已经是一张新的船壳。没有人抬头看铁水。"),
 ("homes","居住区","三十万人睡在这里。你的舱房也在。",(20,18,40),(140,96,86),165,"/music/by-the-fireplace.ogg","warm",[(A+"romantic_villager",["human"]),(A+"arcanian_villager",["arcanian"]),(A+"gelsemis_villager",["gelsemis"]),(A+"romantic_artist",["human"]),("villager",S7),(A+"romantic_butler",["human"])],[("arcana_npc_gilten_clothesMerchant","gilten")],
  ["我家在六层，走到大教堂要一个小时。我奶奶坚持每天走。","隔壁又在练小号。十一公里长的船，偏偏住我隔壁。","孩子问我，天为什么是黑的。我说天就是黑的，画上那个蓝的才是假的。","顶楼的花盆是谁的？再掉一次我就报告舰长。","新船员？房租用故事付也行，房东喜欢听着陆的故事，他没着过陆。","楼下那只猫是军官编制。别笑，它的军衔比我高。","昨晚灯灭了四秒。整条街的人都走出来，谁也没说话，就站着数。","我结婚那天全楼的人都来了，因为我们家的墙塌了。"],
  "居住区。窗户一格一格亮着，每一格里都有人在吵架、做饭、睡觉。有人把被子晒在离真空只有两米的地方。"),
@@ -73,7 +73,7 @@ def build(out,dump,world,sky):
             USED.add(t); n="sflg%s%d"%(key,len(G)); G.append((n,sp)); resident(out,dump,n,t,lines)
             if len(G)==2: break
         pairs(s,key); crowd(s,(T+G[:1])*2+G[1:] if G else T,NPC); lights(s,glow,26 if key in("cathedral","archive") else 34)
-        q=[h for h in s.houses if h[1]==Y]; q=sorted(q,key=lambda h:abs(h[0]-x))
+        q=[h for h in places(s) if h[1]==Y]; q=sorted(q,key=lambda h:abs(h[0]-x))
         for (t,sp),h in zip(shops,q[1:]): s.folk(h[0]+h[2]//2,Y,t,sp)
         bad=anchors.check(m,name,prune=True,quiet=True)
         if key in("dock","market"): kit.place(s,w); bad+=anchors.check(m,name,prune=True,quiet=True)
@@ -116,9 +116,10 @@ def build(out,dump,world,sky):
     dump(links(),out,"/scripts/sfl/links.config")
     dump({"stations":st},out,"/interface/sfl/stations.config")
 LIFTS=set(); USED=set()   # USED: Arcana townsfolk already living in another district
+def places(s): return list(s.houses)+list(getattr(s,"bays",()))      # 房子，加上各区敞开的工位
 def pairs(s,key):
     """neighbours who have something to say to each other stand side by side: every talk twice, on streets and decks"""
-    m=s.m; H=[h for h in s.houses]; N={k[0]:("sflr%s%d"%(key,i),k[2]) for i,k in enumerate(jobs.J[key])}; n=0
+    m=s.m; H=places(s); N={k[0]:("sflr%s%d"%(key,i),k[2]) for i,k in enumerate(jobs.J[key])}; n=0
     for (a,b),_ in jobs.T[key]*2:
         for _ in range(60):
             h=H[int(s.rng.integers(len(H)))]; x=h[0]+h[2]+3+int(s.rng.integers(0,14)); y=h[1]
@@ -149,7 +150,7 @@ def links():
     return L
 def crowd(s,types,n):
     """residents: two thirds in the houses and on the decks near them, the rest on the streets"""
-    m=s.m; k=0; t=0; H=list(s.houses); r=s.rng
+    m=s.m; k=0; t=0; H=places(s); r=s.rng
     while k<n and t<n*30:
         t+=1; h=H[int(r.integers(len(H)))]; ty,sp=types[k%len(types)]
         if k%2: h=min((H[int(r.integers(len(H)))] for _ in range(5)),key=lambda q:q[1])
