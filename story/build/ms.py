@@ -1,6 +1,7 @@
 """晨星号: every district is a world of its own."""
 import sys, math, numpy as np
 from town import Town, ST, full, E_
+import trades
 O_,AU,RO,LU,BL,AS,RU,HO,WO,HA,MO,NE=["%s_tile"%q for q in("orion","aurea","romantic","lunar","bleuark","astral","runic","horizon","workshop","havencrest","monarch","steelblades")]
 P_="arcana_platform_"
 # ---- how houses are built
@@ -54,12 +55,9 @@ def market():
     T=[Y+58,Y+112,Y+168]; 
     for y,sp in zip(T,(((14,640),(940,W-14)),((14,520),(1060,W-14)),((14,360),(1220,W-14)))): [s.terrace(a,b,y,7) for a,b in sp]
     s.shaft(536,Y,T[1],(T[0],)); s.shaft(1036-22,Y,T[1],(T[0],)); s.shaft(366,T[1],T[2],()); s.shaft(1194,T[1],T[2],())
-    shops=["cafe","bar","noodle","records","grocer","boutique","spice","cloth","potion","arms","gadget","florist","arcade","tea","pets","studio"]; up=["homecity","arcade","bar","records","homelunar","store","office","kitchen|homecity","noodle","gadget"]
+    shops=["cafe","bar","noodle","records","grocer","boutique","spice","cloth","potion","arms","gadget","florist","arcade","tea","pets"]
     st=[DARK,PINK,WOOD,SAND,PINK,DARK]; kw=dict(styles=st,fh=(9,11),widths=(24,46),gap=(7,14),props=["lu:deco_9","as:deco_3","as:deco_4","ru:deco_11","ru:deco_12","mi:vendingMachine_2","mi:vendingMachine_3","mi:cafeVendor","lu:chair_3","lu:light_3","cy:deco_1","cy:deco_2","nt:stall_1","st:deco_6","gi:deco_3"],roofs=("flat","flat","pagoda","step"))
-    s.street_rooms(20,530,Y,shops,floors=(3,5),**kw); s.street_rooms(1042,W-20,Y,shops,floors=(3,5),**kw)
-    s.street_rooms(20,530,T[0],shops+up,floors=(3,5),**kw); s.street_rooms(1042,W-20,T[0],shops+up,floors=(3,5),**kw)
-    s.street_rooms(20,360,T[1],up,floors=(3,5),**kw); s.street_rooms(394,520,T[1],up,floors=(3,7),**kw); s.street_rooms(1064,1190,T[1],up,floors=(3,7),**kw); s.street_rooms(1222,W-20,T[1],up,floors=(3,5),**kw)
-    s.street_rooms(20,358,T[2],up+shops,floors=(3,8),**kw); s.street_rooms(1222,W-20,T[2],up+shops,floors=(3,8),**kw)
+    s.street_rooms(20,530,Y,shops,floors=(2,4),**kw); s.street_rooms(1042,W-20,Y,shops,floors=(2,4),**kw); trades.market_up(s,Y,T)
     s.person(700,Y,'siya',uid='sfl_siya',dialogId='siya_ms'); s.block(610,Y,380,76); s.avoid=[(608,992)]
     # 夜市中段，照 Codex 的剖面手工搭：主路 46，艇顶和桥 90，修理台 68
     wood=dict(s.s,plat=P_+"kuromatsuPlatform",edge=LU+"8"); old=s.s; s.s=wood
@@ -92,29 +90,12 @@ def races():
     s.skyline(14,W-14,Y,150,280,[E_+"21",AU+"6",O_+"9"],[E_+"28",AS+"14",O_+"13"],lit=.4); s.ends(Y); return s
 
 def engine():
-    W,H=1500,420; s=Town("engine",W,H,RUST,51); m=s.m; Y=46; s.hull(Y,392,ribs=150); s.levels=[Y]; T1,T2,T3=Y+76,Y+160,Y+240
-    for a,b in((14,300),(1200,W-14)): s.terrace(a,b,T1); s.terrace(a,b,T2); s.terrace(a,b,T3)
-    s.terrace(370,1130,T1,10); s.terrace(480,1020,T2+14,10)
-    kw=dict(styles=[RUST,TITAN,TITAN],fh=(10,12),widths=(34,58),props=["wo:deco_18","sb:deco_6","wo:deco_17","sb:storage_10","xp:deco_8","wo:container_12","wo:deco_9","mi:yellowScaffold"],roofs=("flat","step"),gap=(8,14))
-    P=["engine","control","work","store","bunk|mess","foundry","server|control","engine|work","chapel","barracks|barracks"]
-    for a,b in((20,300),(1204,W-20)):
-        for y in(Y,T1,T2,T3): s.street_rooms(a,b,y,P,floors=(4,6) if y<T3 else (3,6),**kw)
-    s.shaft(316,Y,T3,(T1,T2)); s.shaft(1164,Y,T3,(T1,T2)); s.bridge(341,370,T1); s.bridge(1130,1161,T1); s.bridge(341,480,T2,False); s.bridge(1020,1161,T2,False); s.flight(465,T2,14,1); s.flight(1034,T2,14,-1)
-    # nine hearts on three gantries
-    for y,xs in((Y,(430,560,750,940,1070)),(T1,(470,610,890,1030)),(T2+14,(560,750,940))):
-        for x in xs:
-            for q in(-34,30): m.rect(x+q,y,4,74,NE+"3","bg"); m.rect(x+q+1,y,1,74,WO+"13","bg")
-            s.ring(x,y+35,34,44,NE+"7"); s.ring(x,y+35,36,38,WO+"13"); s.beam(x,y+66,x,y+84,9,NE+"4"); s.mid("sflreactor",x,y,force=True)
-        s.scatter(xs[0]-52,xs[-1]+52,y,["wo:console_2","wo:deco_3","sb:deco_6","wo:deco_2","xt:console_1","wo:deco_16","wo:deco_6","sb:storage_8"],.8,(6,14))
-    for x in range(400,1120,24): m.rect(x,T2+90,8,H-T2-100,NE+"4","bg"); m.rect(x+3,T2+90,2,H-T2-100,WO+"13" if x%48 else HO+"10","bg")
-    s.skyline(14,W-14,Y,150,330,[NE+"4",WO+"6",E_+"21"],[WO+"13",WO+"13",E_+"28"],lit=.3); s.ends(Y); return s
+    W,H=1500,420; s=Town("engine",W,H,RUST,51); s.hull(46,392,bulge=14,ribs=150); s.levels=[46]; trades.engine(s,46); s.skyline(14,W-14,46,150,330,[NE+"4",WO+"6",E_+"21"],[WO+"13",WO+"13",E_+"28"],lit=.3); s.ends(46); return s
 def dock():
     W,H=1700,420; s=Town("dock",W,H,GOLDY,52); m=s.m; Y=46; s.hull(Y,392,ribs=170); s.levels=[Y]; T1,T2,T3=Y+70,Y+140,Y+214
     for y in(T1,T2,T3): s.terrace(14,330,y); s.terrace(1330,W-14,y)
     s.terrace(470,1190,T1+6,10); s.terrace(560,1100,T2+16,10)
-    kw=dict(fh=(10,12),widths=(32,58),roofs=("flat","flat","step"),gap=(8,14),props=["au:storage_3","au:storage_13","au:deco_7","xh:storage_5","wo:container_15","au:deco_4","or:storage_7","mi:largeOutpostCrate"])
-    A=["cabin|mess","control","store|store","bunk|bunk","office|office","armory","cafe|mess","gadget|store","clinic"]; B=["work|store","cargo","engine|work","cargo","foundry|work","server|control","cargo"]
-    for y in(Y,T1,T2,T3): s.street_rooms(20,328,y,A,styles=[GOLDY,WHITE],floors=(3,5),**kw); s.street_rooms(1334,W-20,y,B,styles=[GOLDY,TITAN],floors=(3,5),**kw)
+    trades.dock_wings(s,Y,T1,T2,T3)
     s.shaft(346,Y,T3,(T1,T2)); s.shaft(1292,Y,T3,(T1,T2)); s.bridge(371,470,T1,False); s.flight(464,T1,6,1); s.bridge(1190,1289,T1,False); s.flight(1195,T1,6,-1); s.bridge(371,560,T2,False); s.flight(545,T2,16,1); s.bridge(1100,1289,T2,False); s.flight(1115,T2,16,-1)
     # berths: ships in cradles, cranes behind them
     k=0
@@ -132,19 +113,7 @@ def dock():
     for x,y in((480,Y+44),(680,Y+48),(860,Y+42),(980,Y+52)): s.pin(["mi:flyingVan_1","mi:flyingVan_2","mi:flyingCar_1"][x%3],x,y,force=True)
     s.skyline(14,470,Y,150,330,[AU+"13",AU+"6",E_+"17"],[E_+"28",O_+"13"],lit=.35); s.skyline(1190,W-14,Y,150,330,[AU+"13",AU+"6",E_+"17"],[E_+"28",O_+"13"],lit=.35); s.ends(Y); return s
 def forge():
-    W,H=1500,420; s=Town("forge",W,H,EMBER,53); m=s.m; Y=46; s.hull(Y,392,ribs=150); s.levels=[Y]; T1,T2,T3=Y+72,Y+148,Y+226
-    for y in(T1,T2,T3): s.terrace(14,360,y); s.terrace(1140,W-14,y)
-    s.terrace(440,1060,T1+8,12); s.terrace(520,980,T2+20,12)
-    kw=dict(styles=[EMBER,RUST,BRICK,TITAN],fh=(11,14),widths=(38,64),roofs=("flat","step","gable"),gap=(8,14),props=["sb:storage_10","sb:storage_5","wo:deco_11","wo:deco_12","he:deco_3","he:deco_1","ho:deco_7","auto:foundry_1","sb:canister_1","an:deco_1"])
-    P=["foundry","work","scrap","foundry|store","alchem","work|armory","bar|mess","bunk|homecity","foundry","engine"]
-    for y in(Y,T1,T2,T3): s.street_rooms(20,356,y,P,floors=(3,5),**kw); s.street_rooms(1144,W-20,y,P,floors=(3,5),**kw)
-    s.shaft(376,Y,T3,(T1,T2)); s.shaft(1102,Y,T3,(T1,T2)); s.bridge(401,440,T1,False); s.flight(432,T1,8,1); s.bridge(1060,1099,T1,False); s.flight(1067,T1,8,-1); s.bridge(401,520,T2,False); s.flight(500,T2,20,1); s.bridge(980,1099,T2,False); s.flight(999,T2,20,-1)
-    for y,xs in((Y,(470,560,650,750,850,940,1030)),(T1+8,(500,620,750,880,1000)),(T2+20,(600,750,900))):
-        for x in xs:
-            m.rect(x-24,y+58,4,24,NE+"7","bg"); m.rect(x+20,y+58,4,24,NE+"7","bg"); s.oct(x-26,y+1,52,60,6,NE+"4",fg=False); s.oct(x-24,y+3,48,56,5,E_+"8",fg=False); s.mid("sflcrucible",x,y,force=True)
-        s.scatter(xs[0]-28,xs[-1]+28,y,["ho:deco_7","wo:deco_12","sb:storage_9","he:deco_1","wo:deco_16","sb:storage_7","xe:crate_2"],.8,(2,8)); m.rect(xs[0]-28,y+62,xs[-1]-xs[0]+56,3,NE+"7","bg"); m.rect(xs[0]-28,y+63,xs[-1]-xs[0]+56,1,WO+"13","bg")
-    for x in range(470,1040,46): m.rect(x,T2+92,12,H-T2-100,"hephaestus_tile6","bg"); m.rect(x+5,T2+92,2,H-T2-100,WO+"13","bg")
-    s.skyline(14,W-14,Y,170,330,["hephaestus_tile6",NE+"4",E_+"8"],[WO+"13",WO+"13","exousia_tile20"],lit=.35); s.ends(Y); return s
+    W,H=1500,380; s=Town("forge",W,H,EMBER,53); s.hull(46,352,bulge=46,ribs=300); trades.forge(s,46); s.ends(46); return s
 
 def soil(s,x0,x1,y,depth,amp=0,mat="dirt",mod="grass",seed=1,dead=()):
     """uneven ground; returns the surface height of every column"""
