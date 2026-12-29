@@ -1,7 +1,7 @@
 -- 剧情物件：终端、黑匣子、闸门、零件。行为全部由参数决定。
 function init()
   self.p = config.getParameter("sfl") or {}
-  -- track：外观一直跟着剧情标记走，标记撤掉就变回原样。
+  -- track：外观一直跟着剧情标记走，标记撤掉就变回原样。可以写一串，全亮才算；trackNo 里有一个亮了就不算。
   self.track = self.p.track
   if self.track then storage.on = nil end
   local uid = config.getParameter("uniqueId") or self.p.uid
@@ -26,11 +26,18 @@ function setGate(open)
   if storage.open ~= nil and storage.open ~= open and animator.hasSound("gate") then animator.playSound("gate") end
   storage.open = open
   animator.setAnimationState("prop", open and "used" or "idle")
-  if open then object.setMaterialSpaces({}) else
+  -- step：平放在地上的舱盖，掀开以后留一道能踩、也能按住下键穿过去的格栅。
+  if open and not self.p.step then object.setMaterialSpaces({}) else
     local m = {}
-    for _, s in ipairs(object.spaces()) do table.insert(m, {s, "metamaterial:door"}) end
+    for _, s in ipairs(object.spaces()) do table.insert(m, {s, open and "metamaterial:objectplatform" or "metamaterial:door"}) end
     object.setMaterialSpaces(m)
   end
+end
+
+function tracked(flags)
+  for _, f in ipairs(type(self.track) == "table" and self.track or {self.track}) do if not flags[f] then return false end end
+  for _, f in ipairs(self.p.trackNo or {}) do if flags[f] then return false end end
+  return true
 end
 
 -- 平时只是背景，标记亮起以后，mat 列出的几行才能站上去。
@@ -61,7 +68,7 @@ function update(dt)
   self.poll = self.poll - dt
   if self.track then
     if self.look and self.look:finished() then
-      if self.look:succeeded() and self.look:result() then setTrack(self.look:result()[self.track] == true) end
+      if self.look:succeeded() and self.look:result() then setTrack(tracked(self.look:result())) end
       self.look = nil
     end
     if self.poll <= 0 and not self.look then
@@ -101,6 +108,10 @@ function update(dt)
   if self.p.radio then world.sendEntityMessage(w.id, "sfl_radio", self.p.radio, true) end
   if self.p.dialog then world.sendEntityMessage(w.id, "sfl_dialog", self.p.dialog, entity.id()) end
   if self.p.give then world.sendEntityMessage(w.id, "sfl_give", self.p.give) end
+  if self.p.move then
+    local at = object.position()
+    world.sendEntityMessage(w.id, "sfl_move", {at[1] + self.p.move[1], at[2] + self.p.move[2]})
+  end
   if self.p.warp then world.sendEntityMessage(w.id, "sfl_warp", self.p.warp) end
   if self.p.mark then world.sendEntityMessage("sfl_scene", "sfl_mark", self.p.mark) end
   if self.p.event then world.sendEntityMessage("sfl_scene", "sfl_event", self.p.event) end

@@ -83,6 +83,13 @@ function init()
   message.setHandler("sfl_warp", function(_, _, target, anim) player.warp(target, anim or "beam", false) end)
   message.setHandler("sfl_cinematic", function(_, _, file) player.playCinematic(file) end)
   message.setHandler("sfl_give", function(_, _, items) for _, i in ipairs(items) do player.giveItem(i) end end)
+  -- 只能领一次的东西：标记和物品一起落账，已经有标记就什么都不给。
+  message.setHandler("sfl_claim", function(_, _, flag, items)
+    if self.data.flags[flag] then return false end
+    setFlag(flag)
+    for _, i in ipairs(items) do player.giveItem(i) end
+    return true
+  end)
   message.setHandler("sfl_money", function(_, _, n) player.addCurrency("money", n) end)
   message.setHandler("sfl_effect", function(_, _, name, time) status.addEphemeralEffect(name, time) end)
   message.setHandler("sfl_relay", function(_, _, uid, name, arg) world.sendEntityMessage(uid, name, arg) end)
@@ -102,7 +109,17 @@ function init()
   end)
   message.setHandler("sfl_push", function(_, _, v) mcontroller.setVelocity(v) end)
   message.setHandler("sfl_opening", function() queueRadio(self.cfg.openings[player.species()] or self.cfg.openings.other) end)
-  message.setHandler("sfl_quest", function(_, _, id) startQuest(id) end)
+  message.setHandler("sfl_quest", function(_, _, id)
+    -- 试玩样板已经走到结局就不再给任务。否则任务窗口一弹出来就当场完成、发钱，再点拒绝又能重新接。
+    for _, own in pairs(self.cfg.worldQuest) do
+      if own == id then
+        local s = root.questConfig(id).scriptConfig.stages
+        if self.data.flags[s[#s].flag] then return end
+        break
+      end
+    end
+    startQuest(id)
+  end)
 
   -- 进入剧情地图时把剧情任务设为追踪，指南针才会指它。
   self.track = (player.worldId() or ""):find("InstanceWorld:sfl") ~= nil

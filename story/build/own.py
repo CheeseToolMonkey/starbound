@@ -34,21 +34,24 @@ def street(items,place,rng):
     from rooms2 import full
     return [g for g in items if all(ok(full(n),place) for n in g.split("+"))]+["+".join(pick(place,q,rng) for q in g.split("+")) for g in STREET.get(place,"lamp plant crate cratel div").split()*2]
 # 大件旁边配的小件：左边、右边，隔开的格数。都不挡路，人从前面走过去
-COMPANY=dict(sflx_market_tank=((5,"seat seat"),(1,"feed")))       # 鱼缸：两张矮凳偏向餐车一侧，鱼食摊贴着缸，和后面的娃娃机留出缝
+COMPANY=dict(sflx_market_tank=((5,"seat table"),(1,"feed")))       # 鱼缸：一把椅子，靠餐车一侧放得下就配一张拉面桌；鱼食摊贴着缸，和后面的娃娃机留出缝
+DINE=dict(sitPosition=[-5,18],sitFlipDirection=True)               # 有桌子的那把椅子：脚踩平地面，脸朝桌子，比椅子中线靠桌 3 像素。翻向后引擎把横坐标也翻过去，所以写负数
 def company(s,place,n,x,y,w):
     from town import dims
     for left,(gap,L) in zip((True,False),COMPANY[n]):
-        X=x-gap if left else x+w+gap
+        X=x-gap if left else x+w+gap; seat=None
         for q in L.split():
             q="sfld_%s_%s"%(place,q); d=dims(q)[2]-dims(q)[0]; X-=d if left else 0
-            if X>8 and X+d<s.W-8 and (s.m.fg[y-1,X:X+d]>0).all(): s.put(q,X,y,"right" if left else "left")
+            if X>8 and X+d<s.W-8 and (s.m.fg[y-1,X:X+d]>0).all() and s.put(q,X,y,"right" if left else "left"):
+                if q.endswith("_seat"): seat=s.last
+                elif q.endswith("_table") and seat: [b[2].setdefault("parameters",{}).update(DINE) for b in s.m.ents[seat[1:]] if b[1]==seat[0]]
             X+=-1 if left else d+1
 def signatures(s,place,ys=None):
     """the big one-off pieces: on every deck where the street leaves room, against the back wall, from the ceiling"""
     import numpy as np
     from town import dims
     m=s.m; r=s.rng; got={}
-    P=[(n,q) for n,q in decor.SIG.items() if q["place"]==place]
+    P=[(n,q) for n,q in decor.SIG.items() if q["place"]==place and q["kind"]!="roof"]      # 屋顶设备只由 roofs.py 摆
     ys=ys or sorted({y for _,_,y,_ in getattr(s,"decks",[])}|set(getattr(s,"levels",[]))|{h[1] for h in s.houses})
     for n,q in sorted(P,key=lambda t:-t[1]["w"]):
         want=2 if q["w"]>=13 else 3 if q["w"]>=9 else 4; L=[]

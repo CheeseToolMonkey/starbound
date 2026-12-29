@@ -43,4 +43,15 @@ import scenery; scenery.run(OUT,DW,dump)
 dump(IW,OUT,"/instance_worlds.config.patch"); dump(DW,OUT,"/dungeon_worlds.config.patch")
 
 art(True)
+def full():
+    """道具的 _full（库存图标和放置预览）是底图加亮层：只交了底图和亮层的，用成品图重新合一张"""
+    B={os.path.relpath(f,r) for r in ROOTS for f in glob.glob(r+"/objects/sfl/*.png")}; n=0
+    for q in sorted(B):
+        k=q[:-4]
+        if k.endswith("_full") or k.endswith("_lit") or k+"_full.png" in B or not os.path.exists(OUT+"/"+k+"_full.png"): continue
+        a=Image.open(OUT+"/"+q).convert("RGBA")
+        if os.path.exists(OUT+"/"+k+"_lit.png"): a.alpha_composite(Image.open(OUT+"/"+k+"_lit.png").convert("RGBA"))
+        a.save(OUT+"/"+k+"_full.png"); n+=1
+    print("  full pictures made from the finished art",n)
+full()
 import maplib; dump(maplib.PLACES,OUT,"/scripts/sfl/places.config")
