@@ -26,9 +26,10 @@ function setGate(open)
   if storage.open ~= nil and storage.open ~= open and animator.hasSound("gate") then animator.playSound("gate") end
   storage.open = open
   animator.setAnimationState("prop", open and "used" or "idle")
-  if open then object.setMaterialSpaces({}) else
+  -- step：平放在地上的舱盖，掀开以后留一道能踩、也能按住下键穿过去的格栅。
+  if open and not self.p.step then object.setMaterialSpaces({}) else
     local m = {}
-    for _, s in ipairs(object.spaces()) do table.insert(m, {s, "metamaterial:door"}) end
+    for _, s in ipairs(object.spaces()) do table.insert(m, {s, open and "metamaterial:objectplatform" or "metamaterial:door"}) end
     object.setMaterialSpaces(m)
   end
 end

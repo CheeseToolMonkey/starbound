@@ -53,6 +53,8 @@ C={
  "baker":dict(name="面包师",species="glitch",gender="male",body=2,hair=("hair","8"),wear={"chest":("chefchest",0),"legs":("cheflegs",0)},title="烤最后一炉的人"),
  "bakerboy":dict(name="小徒弟",species="glitch",gender="male",body=5,hair=("hair","1"),wear={"chest":("peasantchest",3),"legs":("peasantlegs",3)},title="面包店学徒"),
  "bakergirl":dict(name="面包师的女儿",species="glitch",gender="female",body=2,hair=("hair","5"),wear={"chest":("glitchtier3chest",3),"legs":("glitchtier3pants",3)},title="桥头守军"),
+ "alu":dict(name="阿鹭",species="hylotl",gender="female",body=3,hair=("hair","5"),wear={"chest":("chefchest",0),"legs":("cheflegs",0)},title="夜市餐车车主"),
+ "tong":dict(name="佟婶",species="human",gender="female",body=1,hair=("hair","fem5"),wear={"chest":("craftsmenchest",2),"legs":("craftsmenlegs",2)},title="夜班焊工"),
  "sweeper":dict(name="老梁",species="human",gender="male",body=4,hair=("hair","male12"),wear={"chest":("shirtchest",5),"legs":("jeans1legs",3)},title="船坞清扫员"),
  "bridgeguard":dict(name="桥头哨兵",species="glitch",gender="male",body=6,hair=("hair","3"),wear={"chest":("glitchtier3chest",3),"legs":("glitchtier3pants",3)},title="桥头守军"),
  "priest":dict(name="夷则",species="avian",gender="male",body=1,hair=("hair","3"),wear={"chest":("aviantier6schest",1),"legs":("aviantier6spants",1)},title="圣山大祭司"),

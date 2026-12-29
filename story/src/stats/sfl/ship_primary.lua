@@ -3,14 +3,16 @@ function init() self.flash = 0 end
 
 function applyDamageRequest(request)
   if status.statPositive("invulnerable") or request.damageType == "Environment" or request.damageType == "Status" then return {} end
-  local lost = math.min(request.damage, status.resource("health"))
+  -- sflguard：护板合着时挡掉的百分比。引擎的护甲在这里不起作用，要自己算。
+  local guard = math.min(100, status.stat("sflguard"))
+  local lost = math.min(request.damage * (1 - guard / 100), status.resource("health"))
   if lost > 0 then
     status.modifyResource("health", -lost)
     self.flash = 0.06
   end
   return {{
     sourceEntityId = request.sourceEntityId, targetEntityId = entity.id(), position = mcontroller.position(),
-    damageDealt = request.damage, healthLost = lost, hitType = "Hit", damageSourceKind = request.damageSourceKind,
+    damageDealt = request.damage, healthLost = lost, hitType = guard > 0 and "WeakHit" or "Hit", damageSourceKind = request.damageSourceKind,
     targetMaterialKind = "robotic", killed = not status.resourcePositive("health")
   }}
 end
