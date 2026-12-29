@@ -23,14 +23,16 @@ def peak(P):
     n=((x>=X[:,None])&(x<X[:,None]+W)).astype(int)@((y>=Y[:,None])&(y<Y[:,None]+H)).astype(int).T
     i,j=np.unravel_index(n.argmax(),n.shape); return int(n[i,j]),int(X[i]),int(Y[j])
 if __name__=="__main__":
-    with contextlib.redirect_stdout(io.StringIO()): import ms,hub
+    with contextlib.redirect_stdout(io.StringIO()): import ms,hub,lampmix
     for n in sys.argv[2:]:
         with contextlib.redirect_stdout(io.StringIO()): s=ms.D[n](); ms.finish(s)
         L=s.rooms.L; E=objects(hub.WORLD[n]); print("==",n,"rooms",len(L))
-        lamps={r["lamp"][0] for r in L if r["lamp"]}|{"sfld_%s_hang%s"%(n,v) for v in("",1,2)}; A=[q for q in E if q[0] in lamps]
+        lamps={r["lamp"][0] for r in L if r["lamp"]}|{"sfld_%s_hang%s"%(n,v) for v in("",1,2)}|set(lampmix.MORE.get(n,"").split()); A=[q for q in E if q[0] in lamps]
         # 同一道天花板下的灯，所有款式都算，楼上的不算
         under=lambda r: collections.Counter(k for k,x,y in A if r["x0"]<=x<r["x1"] and r["y"]+2<=y<=r["y"]+r["h"]+1); M=[(max(c.values()),r) for r in L for c in [under(r)] if c]
         print("  rooms with a make twice under one ceiling",[(r["kind"],r["x0"],r["y"],m) for m,r in M if m>1],"rooms without a lamp",len(L)-len(M))
+        # 同款灯连着三层：每层高 5 到 14 格，左右错开不超过 16 格
+        up=lambda q: [p for p in A if p[0]==q[0] and 5<=p[2]-q[2]<=14 and abs(p[1]-q[1])<=16]; print("  one make in three storeys above each other",sum(1 for q in A for p in up(q) for r in up(p)))
         P=collections.defaultdict(list); B=collections.defaultdict(list)
         for k,x,y in A: P[k].append((x,y))
         for k,x,y in E:
