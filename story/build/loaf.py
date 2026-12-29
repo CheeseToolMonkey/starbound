@@ -194,7 +194,7 @@ def town_map():
     s.log(X+12,G,"loaf_steles","loaf_steles","sflstele")
     # ---- 街尾：另一段城墙，街到这里为止
     m.rect(504,G,W-504,40,"cobblestone"); m.rect(504,G+38,W-504,2,CASTLE["mass"]); m.rect(504,G+12,W-504,1,CASTLE["mass"]); m.rect(500,G,4,34,rib,"bg"); [m.rect(q,G+40,4,3,CASTLE["mass"]) for q in range(504,W,8)]; m.rect(494,G,10,30,CASTLE["back"],"bg"); m.rect(490,G+30,14,2,CASTLE["trim2"],"bg")
-    for x in(284,352,392,444,492): s.put("medievalstreetlamp",x,G)
+    for x in(284,352,392,444,492): s.put("medievalstreetlamp",x,G,"left")      # 这盏灯朝左和朝右占的格子不同，尺寸表记的是朝左
     # 远处的塔楼：一座比一座旧，尖顶高低错开，只填还空着的背墙
     for x,w,h,rh,k in((272,9,40,12,0),(300,8,52,16,1),(318,12,58,0,2),(341,8,48,14,1),(362,10,42,13,0),(384,9,56,17,1),(440,11,44,0,2),(456,9,60,18,0),(478,10,50,14,1),(492,8,44,12,0)):
         far,edge,top=((E_+"21",E_+"22",BL+"7"),(CASTLE["skirt"],E_+"21",E_+"8"),(E_+"22",E_+"21",None))[k]; free=m.bg==0; L=[]
