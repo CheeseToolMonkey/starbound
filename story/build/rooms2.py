@@ -81,7 +81,7 @@ K={
 "breakers":room("metallicmachine3 metallicmachine1 or:server_2 metallicmachine3 xt:deco_2 outpostgenerator","xt:wireddeco_8 xt:wireddeco_9 xt:wireddeco_10","","xe:light_5",0),
 "hoist":room("wo:deco_9 wo:deco_16 wo:deco_5 wo:container_7 wo:deco_3 wo:deco_6","wo:wireddeco_6 xp:deco_16","sb:storage_11","wo:light_2",0),
 "moulds":room("metalbarrel2b sb:storage_10 he:deco_3 he:deco_2 auto:foundry_1 sb:canister_1","sb:wireddeco_2 wo:light_3","sb:deco_4","wo:light_1 xe:light_2",0),
-"smelting":room("lavatanksmall sflx_forge_quench auto:foundry_1 lavatanklarge he:deco_1 xe:crate_2","sb:wireddeco_1 sb:wireddeco_2","sb:deco_3","xe:light_2",0),
+"smelting":room("lavatanksmall auto:foundry_1 lavatanklarge he:deco_1 xe:crate_2","sb:wireddeco_1 sb:wireddeco_2","sb:deco_3","xe:light_2",0),
 "scrapbay":room("auto:node_iron_top wreckturbine2 wo:deco_4 sb:canister_1 wo:deco_14 wreckgenerator","xp:deco_12 mi:poster_5","sb:storage_11","xe:light_3",0),
 "seedbed":room("or:deco_7 or:deco_10 or:deco_8 xp:deco_25 or:deco_4 or:deco_7+or:deco_8 ly:deco_3 or:deco_10","or:walldeco_1 or:walldeco_2","","or:light_8",0),
 "irrigation":room("floorpipe1+floorpipe2 nightarwatertank liquidpumpwell floorpipe3 ly:storage_2 sewertank","or:walldeco_2 ly:walldeco_1","","or:light_6",0),

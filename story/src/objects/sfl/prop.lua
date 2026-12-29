@@ -66,6 +66,16 @@ end
 function update(dt)
   -- 剧情已经推进过的物件，重新进图时直接显示为完成状态。
   self.poll = self.poll - dt
+  -- label：有人走近时冒一句字，舱门用它说明通往哪一区。
+  if self.p.label then
+    self.near = (self.near or 0) - dt
+    if self.near <= 0 then
+      local seen = #world.playerQuery(object.position(), 16) > 0
+      if seen and not self.seen then object.say(self.p.label) end
+      self.seen = seen
+      self.near = 0.5
+    end
+  end
   if self.track then
     if self.look and self.look:finished() then
       if self.look:succeeded() and self.look:result() then setTrack(tracked(self.look:result())) end

@@ -134,7 +134,7 @@ def garden():
     for x in range(0,W+1,80):
         for y in range(Y,int(top[min(W-1,x)]),1): q=int(x+(x-W/2)*-.10*((y-Y)/300)); m.rect(q-2,y,4,1,MO+"7","bg"); m.rect(q,y,1,1,AS+"8","bg")
     for y in(Y+70,Y+140,Y+210,Y+280): [m.rect(x,y,1,3,MO+"7","bg") for x in range(W) if y<top[x]]
-    pond=[(560,700),(1010,1090)]; h=soil(s,14,W-14,Y,12,2.4,dead=[(14,40),(W-40,W-14),(360,392),(1206,1238)]+[(a-3,b+3) for a,b in pond])
+    pond=[(560,700),(1010,1090)]; h=soil(s,14,W-14,Y,12,2.4,dead=[(14,40),(W-40,W-14),(360,392),(1206,1238),(416,444),(1146,1174)]+[(a-3,b+3) for a,b in pond])
     for a,b in pond:
         for x in range(a,b): z=int(round(8*math.sin((x-a)/(b-a)*math.pi)))+1; m.rect(x,Y-1-z,1,z+1,None); m.set(x,Y-2-z,("sand",)); m.liquid(x,Y-1-z,1,z,"water")
         m.rect(a,Y-1,b-a,1,P_+"magiwoodPlatform"); s.block(a-2,Y,b-a+4,3)
@@ -152,7 +152,7 @@ def garden():
     trades.isles(s,isl,pr)
     c=800; y=Y+128; s.put("sfltree1",c-26,y,force=True); s.put("sfltree2",c-90,y,force=True); s.put("sfltree3",c+62,y,force=True); s.scatter(645,955,y,pr,.8,(1,5))
     k_=0
-    for a,b in((60,350),(410,550),(710,1000),(1100,1200),(1250,1540)):
+    for a,b in((60,350),(446,556),(710,1000),(1092,1120),(1250,1540)):
         x=a+20
         while x<b-10:
             n=s.pick(["sfltree2","sfltree3","or:deco_11","or:deco_12","sfltree1","lu:deco_4","ha:deco_6","xp:deco_28","HOUSE","HOUSE","HOUSE","ae:pillar_5"]) 
@@ -291,6 +291,8 @@ def bridge():
     s.scatter(x0+4,x0+w-4,Y,["au:deco_8+au:chair_1","au:mission_2","au:deco_20","au:storage_9","or:console_4","or:model_2","or:deco_3","au:deco_1","gl:deco_2"],.95,(2,5))
     B=Y+h+20; s.terrace(541,1476,B,12); bx,bw,bh=600,860,176; s.hall(bx,B,bw,bh,t=10,c=36,pitch=215,bays="n",lamps=False,low=5,skirt=0); s.occ[B+bh-30:B+bh+10,bx:bx+bw]=True
     m.air(bx-10,B,10,12,S["dark"]); m.rect(bx-10,B-1,10,1,S["street"]); s.bridge(541,592,B,False)
+    # 舰首检修口：指挥甲板右墙开一道门，外面是舷外平台，一架检修梯一直下到街面尽头
+    m.air(bx+bw,B,10,12,S["dark"]); m.rect(bx+bw,B-1,10,1,S["street"])
     s.oct(800,B+14,640,146,30,S["rib"],fg=False); s.oct(806,B+20,628,134,27,None,fg=False)
     for x in range(884,1434,78): m.rect(x-3,B+14,6,146,S["rib"],"bg"); m.rect(x-1,B+14,2,146,AU+"4","bg")
     for y in(B+64,B+112): m.rect(806,y,628,4,S["rib"],"bg"); m.rect(806,y+1,628,1,AU+"4","bg")
@@ -305,6 +307,7 @@ def bridge():
     for x in(660,1096,1250): s.hang("sflchandelier",x,B+bh,force=True)
     # under the bridge: the keel hangars seen from the hall of flags
     trades.keel(s,Y,890,1476)
+    trades.rungs(s,1478,Y,B); m.rect(1476,B-1,2,1,S["plat"]); m.rect(1470,B+5,16,1,S["rib"],"bg"); m.rect(1470,B+6,16,1,S["trim2"],"bg"); s.put("as:telescope_1",1470,B)
     s.skyline(14,560,Y,160,310,[AU+"13",AU+"6",E_+"17"],[E_+"28",E_+"28",AU+"12"],lit=.4); s.skyline(860,W-14,Y,80,110,[AU+"13",AU+"6"],[E_+"28"],lit=.4); s.ends(Y); return s
 D=dict(engine=engine,dock=dock,forge=forge,homes=homes,market=market,races=races,garden=garden,cathedral=cathedral,farm=farm,academy=academy,archive=archive,bridge=bridge)
 if __name__=="__main__":
