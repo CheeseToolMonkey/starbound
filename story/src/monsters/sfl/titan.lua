@@ -14,6 +14,7 @@ function init()
   self.half = config.getParameter("reach", 60)
   self.hover = config.getParameter("hover", 13)
   self.pace = config.getParameter("pace", 1)
+  self.tagline = config.getParameter("tagline")
   self.t, self.cast, self.castGoal, self.phase = 0, 0, 0, 1
   self.rest = 2.2
   self.turn, self.bag, self.after = {}, {}, {}
@@ -27,12 +28,19 @@ function init()
   message.setHandler("sfl_break", function() status.clearPersistentEffects("sflturn") status.setResource("health", 0) end)
   -- 场景机关打中：打断当前招式，停 time 秒，掉 part 比例的血，最少留一成。
   message.setHandler("sfl_stagger", function(_, _, h)
-    self.co, self.hold, self.push, self.castGoal = nil, nil, nil, 0
+    self.co, self.hold, self.push, self.castGoal, self.line, self.lockAt = nil, nil, nil, 0, nil, nil
     animator.setAnimationState("glow", "idle")
     self.rest = h.time
     status.setResourcePercentage("health", math.max(0.1, status.resourcePercentage("health") - h.part))
     animator.playSound("break")
     shake(0.8, 1.5)
+  end)
+  -- 识别牌被夹到别处：枪口跟着牌子走，立刻朝那里开火。
+  message.setHandler("sfl_lure", function(_, _, h)
+    self.lure = {at = h.at, till = self.t + h.time}
+    self.co, self.force, self.hold, self.push, self.rest, self.lockAt = nil, "fan", nil, nil, 0, nil
+    -- 有锁定线的：准星先滑过去，停住，然后才开火。这段时间它站着不动，近战够得着。
+    if self.tagline then self.force, self.now, self.co = nil, "lured", coroutine.create(function() lured(h.at) end) end
   end)
   message.setHandler("sfl_titan", function() return {phase = self.phase, name = self.now, hp = status.resourcePercentage("health")} end)
   message.setHandler("sfl_try", function(_, _, n) self.co, self.force, self.hold, self.push = nil, n, nil, nil self.rest = 0 end)
@@ -44,7 +52,11 @@ function die() end
 
 -- ---- 小工具
 function me() return mcontroller.position() end
-function prey() return self.id and world.entityExists(self.id) and world.entityPosition(self.id) end
+function prey()
+  if self.lockAt then return self.lockAt end
+  if self.lure and self.t < self.lure.till then return self.lure.at end
+  return self.id and world.entityExists(self.id) and world.entityPosition(self.id)
+end
 function aim(from)
   local p = prey() or vec2.add(me(), {0, -10})
   local d = world.distance(p, from or me())
@@ -81,15 +93,59 @@ function bounds()
   return self.home[1] - self.half, self.home[1] + self.half
 end
 
+-- ---- 识别牌被夹到立柱上：跟随、锁住、击中，三段分开
+function lured(at)
+  animator.setAnimationState("glow", "warn")
+  animator.playSound("warn")
+  self.castGoal = -0.45
+  -- 站在立柱跟前会把柱子挡住：先往场地宽的那边让开，线才看得清
+  local x0, x1 = bounds()
+  local side = at[1] < (x0 + x1) / 2 and 1 or -1
+  local from, t0 = self.id and world.entityExists(self.id) and world.entityPosition(self.id) or me(), self.t
+  while self.t < t0 + 1.1 do
+    local k = (self.t - t0) / 1.1
+    self.push = side * world.distance(me(), at)[1] < 17 and {side * 24, 0} or {0, 0}
+    k = k * k * (3 - 2 * k)
+    self.line = {mode = "follow", to = vec2.add(from, vec2.mul(world.distance(at, from), k))}
+    coroutine.yield()
+  end
+  self.push, self.hold = nil, true
+  self.line = {mode = "lock", to = at}
+  animator.playSound("tick")
+  wait(0.7)
+  self.castGoal = 1
+  for r = 1, 2 do
+    local gun = me()
+    local d = world.distance(at, gun)
+    for i = -1, 1 do shoot(self.look.main, gun, vec2.rotate(vec2.norm(d), i * 0.05), 60, 11, {timeToLive = vec2.mag(d) / 60}) end
+    animator.playSound("fire")
+    wait(vec2.mag(d) / 60)
+    self.line = {mode = "hit", to = at}
+    fx("sflring_" .. self.look.col, at)
+    wait(0.22)
+    self.line = {mode = "lock", to = at}
+  end
+  self.hold, self.line = nil, nil
+end
+-- 每一帧把线送给画面。平时淡淡地跟着玩家胸口的席签，被打懵、换阶段和倒下时熄灭
+function sendLine(p)
+  if not self.tagline then return end
+  local L = self.line
+  if not L and p and not self.safe and not self.dying and (self.co or self.rest < 1.4) then L = {mode = self.lockAt and "lock" or "follow", to = p, dim = not self.lockAt} end
+  monster.setAnimationParameter("line", L and {from = vec2.add(me(), {0, 1}), to = L.to, mode = L.mode, dim = L.dim} or nil)
+end
+
 -- ---- 招式。a 是这一招的参数，f 是当前阶段（1 到 3）
 MOVES = {}
 -- 扇形弹幕，连发几轮
 function MOVES.fan(a, f)
   wind(a.warn or 0.7)
   for r = 1, (a.rounds or 2) + f - 1 do
+    if self.tagline then self.lockAt = prey() wait(0.35) end
     local n, from = (a.n or 5) + f, vec2.add(me(), a.from or {0, 0})
     local d = aim(from)
     for i = 1, n do shoot(a.shot or self.look.main, from, vec2.rotate(d, (i - (n + 1) / 2) * (a.gap or 0.16)), a.speed or 30, a.power or 9) end
+    self.lockAt = nil
     animator.playSound("fire")
     self.castGoal = r % 2 == 0 and 1 or 0.3
     wait((a.every or 0.55) / self.pace)
@@ -392,6 +448,8 @@ function update(dt)
   if self.dying then return dyingUpdate(dt) end
   if not status.resourcePositive("health") then
     self.dying, self.co, self.fly = 2.6, nil, {}
+    self.line, self.lockAt = nil, nil
+    sendLine()
     monster.setDamageBar("None")
     monster.setDamageOnTouch(false)
     for _, id in ipairs(self.kids or {}) do if world.entityExists(id) then world.sendEntityMessage(id, "sfl_remove") end end
@@ -403,7 +461,7 @@ function update(dt)
   if (hp < 0.66 and self.phase == 1) or (hp < 0.33 and self.phase == 2) then
     self.phase = self.phase + 1
     self.pace = self.pace * 1.14
-    self.co, self.push, self.hold, self.tilt, self.hide = nil, nil, nil, 0, nil
+    self.co, self.push, self.hold, self.tilt, self.hide, self.line, self.lockAt = nil, nil, nil, 0, nil, nil, nil
     self.rest, self.safe = 1.6, 1.4
     status.setPersistentEffects("sflturn", {{stat = "invulnerable", amount = 1}})
     animator.playSound("break")
@@ -416,7 +474,7 @@ function update(dt)
   local p = prey()
   move(dt, pos, p)
   if self.co then
-    if not p then self.co, self.push, self.hold = nil, nil, nil ease() else
+    if not p then self.co, self.push, self.hold, self.line, self.lockAt = nil, nil, nil, nil, nil ease() else
       local ok, err = coroutine.resume(self.co)
       if not ok then sb.logWarn("sfl titan %s: %s", self.now, err) self.push, self.hold = nil, nil end
       if coroutine.status(self.co) == "dead" then
@@ -435,6 +493,7 @@ function update(dt)
       self.co = coroutine.create(function() MOVES[a.move](a, self.phase) end)
     end
   end
+  sendLine(p)
   pose(dt)
 end
 

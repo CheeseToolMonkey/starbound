@@ -31,4 +31,5 @@ def run(out,dump):
     V={"ash":pane("c1_vision",[pg("ark","沙子尝起来像旧书页。然后，你不在灰垩了。"),pg("ark","晨星号在燃烧。火是蓝色的，从船头烧到船尾，安静得像一场雪。"),pg("bridge","你站在舰桥上。有人倒在那扇窗前面。你知道那是谁，但是沙子把名字漏掉了。"),pg("hand","十二口钟围成一圈，亮着十一口。一个女人背对着你，抬起了手。"),pg("hand","你听见自己在喊：“别按下去！”\n她回过头。她在哭。"),{"text":"然后第三声钟响了，而你第一次想起来：\n这不是预言。这是回忆。"}])}
     for k,(w,t,L) in CH.items(): V[k]=pane("v_"+k,[pg(k,x,t) for x in L])
     for k,(t,L) in END.items(): V[k]=pane("v_"+k,[pg(k,x,t) for x in L]+[pg("dawn",AFTER,"《铸星遗战》")])
+    import scales; V.update(scales.panes(out))
     dump(V,out,"/interface/sfl/vision.config")

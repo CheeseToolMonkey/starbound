@@ -77,6 +77,7 @@ def build(out,dump,world,sky):
         for (t,sp),h in zip(shops,q[1:]): s.folk(h[0]+h[2]//2,Y,t,sp)
         bad=anchors.check(m,name,prune=True,quiet=True)
         if key in("dock","market"): kit.place(s,w); bad+=anchors.check(m,name,prune=True,quiet=True)
+        if key in("dock","market","homes"): import lampmix; print("  mix",key,lampmix.mix(s,key)); bad+=anchors.check(m,name,prune=True,quiet=True)
         for b in bad: print("  ark",name,*b)
         if key!="dock": m.start(s.W//2 if m.fg[Y-1,s.W//2] and not m.fg[Y:Y+5,s.W//2].any() else x+20,Y+1); 
         S0=[k for k,v in m.ents.items() if ["playerstart"] in v][0]; cell=[S0[0],S0[1]+6]; m.stage(*cell,"sflscene","director",scene="/scripts/sfl/scene_%s.config"%w,cell=cell)
