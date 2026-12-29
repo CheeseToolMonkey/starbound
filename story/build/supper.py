@@ -8,6 +8,7 @@ from props import prop, feet, screen, SPACES
 WORLD="sflsupper"; W,H=460,190
 Y,L=120,96; F=L+8                                          # 夜市和船坞的街面；船底的旧轨；旧隔舱
 HA,HB=128,264                                              # 两个舱盖的左边：回收口、绞盘房
+LA,LB=139,397                                              # 捷径的两头：夜市、旧隔舱
 CART=(152,200); C0,C1=296,404; DOOR2=382                   # 检修机的两块挡板；旧隔舱；半开的门
 BG=("background",)
 # ---------------------------------------------------------------- 占位图
@@ -53,6 +54,12 @@ def _(p,u):
     """入口脚边的回收槽。上面放着那只挂了工牌的饭盒"""
     feet(p,4,34,32,"iron"); p.box(4,20,32,15,"copper",c=2,bevel=3); p.box(9,24,22,7,"black",c=1,bevel=1)
     if not u: lunch(p,12,6); p.box(24,12,7,5,"ivory",c=1,bevel=1); p.glow([(26,14),(29,14)],"cyan",halo=False)
+@prop("sflspmeal",5,5)
+def _(p,u):
+    """出餐口的托架。第 0 帧扣着空碗，第 1 帧是热饭和汤气。只在留线结局、还没领的时候亮"""
+    feet(p,4,34,32,"iron"); p.box(17,24,6,11,"iron",bevel=1.5); p.box(2,20,36,5,"wood",c=1,bevel=1.5)
+    if not u: p.poly([(14,19),(17,13),(24,13),(27,19)],"ivory",bevel=2); return
+    p.poly([(11,11),(29,11),(25,19),(15,19)],"ivory",bevel=2); p.glow([(13,11),(27,11)],"gold",w=2,halo=False); [p.limb([(x,8),(x+2,5),(x,2)],[.7]*3,"bone") for x in(16,23)]
 @prop("sflspbrake",6,7,BG)
 def _(p,u): p.box(2,2,44,52,"iron",c=3,bevel=3); p.box(9,8,30,40,"black",c=2,bevel=2); [p.poly([(9,y),(15,y+3),(9,y+6)],"steel",bevel=1) for y in(12,22,32)]; [p.poly([(39,y),(33,y+3),(39,y+6)],"steel",bevel=1) for y in(12,22,32)]
 @prop("sflspgrid",3,10)
@@ -107,7 +114,7 @@ def art(out,dump):
     def pin(p,k): p.box(0,2,24,20,"iron",c=2,bevel=2.5); p.box(5,6,14,12,"steel" if k=="shut" else "ivory",c=1,bevel=2); (p.glow([(7,12),(17,12)],"gold",w=2) if k=="whole" else p.line([(8,6),(12,11),(10,14),(15,19)],"black",5) if k=="crack" else p.box(3,10,18,4,"iron",bevel=1))
     for n_,t,fn,h_,hp in(("sprope","悬索",rope,32,40),("spjoint","红接头",joint,24,60),("sppin","保险片",pin,24,70)): big.beast(out,dump,n_,t,sheet(("whole","crack","shut"),24,h_,fn),hp,"sptarget.lua",frames=["whole","crack","shut"],states={k:k for k in("whole","crack","shut")},sounds={},cfg={"boss":False})
 # ---------------------------------------------------------------- 对白和任务
-ALL=["sp_sent","sp_stick","sp_hatch","sp_cart","sp_ladder","sp_read","sp_rod","sp_open","sp_fight","sp_card","sp_busy","sp_hold","sp_free","sp_line","sp_path","sp_met","sp_next","sp_end","sp_meal","sp_low"]
+ALL=["sp_sent","sp_stick","sp_hatch","sp_cart","sp_ladder","sp_read","sp_rod","sp_open","sp_fight","sp_card","sp_busy","sp_hold","sp_free","sp_line","sp_path","sp_short","sp_met","sp_next","sp_end","sp_meal","sp_low"]
 act_=lambda **k:["sfl_scene","sfl_act",k]; ev_=lambda i:["sfl_scene","sfl_event",i]
 def texts():
     Reg.extra=getattr(Reg,"extra",[])+[("sfl2_supper","试玩 · 多出来的一份夜饭","^orange;这是一段支线的试玩片段，和主线进度无关。^reset;\n\n打烊以后，餐车又吐出一张加单。单子上的人早就登舰了，送回来的饭盒却还热着。\n\n跟着空盒走一趟，看看是谁在吃这份饭。","卡口通了。以后有人敲三下，这边会敲回去。",("alu","阿鹭"),
@@ -117,7 +124,7 @@ def texts():
       a=n(["这名字又来了。前两晚我都补了汤。今天连筷子也削好送回来了。",["yiluo","把盒子翻过来。"],"底下怎么有个牙印？",["yiluo","夹具咬的。两排齿，朝外拔的那一下带了漆。"]],o("单子上的人是谁？","b"),o("我去看看托盘。")),
       b=n("佟婶，夜班焊工。屏幕上写着“已登舰”，三天了，可是没有人见过她。饭倒是一顿没剩。",o("我去看看托盘。")),
       s=n("饭从新轨送，空盒也该从新轨回来。谁在用这条旧轨？你从回收口钻下去，或者去绞盘房，都碰得到它。"),r=n("那就先把我名字划掉。里面的人还在喘气吗？"),w=n("三下。你听见了吗？她敲的是三下。"),
-      sign=n(["（出餐屏上还是“已登舰”。阿鹭伸手关掉它，朝后墙敲了三下。停了半拍，里面也敲了三下。）","这回算我签收。"],o("（收下旧饭盒，上面插着一双筷子）",set=["sp_end"]),give=[{"name":"sflspmemo","count":1}]),z=n("锅里留了一勺。不是多出来的，是给你的。"))
+      sign=n(["（出餐屏上还是“已登舰”。阿鹭伸手关掉它，朝后墙敲了三下。停了半拍，里面也敲了三下。）","这回算我签收。"],o("（收下旧饭盒，上面插着一双筷子）",set=["sp_end"],no=["sp_memo"],claim=["sp_memo",[{"name":"sflspmemo","count":1}]]),o("（旧饭盒你已经带着了。你也朝后墙敲了三下）",set=["sp_end"],flags=["sp_memo"])),z=n("锅里留了一勺。不是多出来的，是给你的。"))
     talk("sp_tray","none",[{"flags":["sp_sent"],"node":"z"},{"node":"a"}],a=n("（铁饭盒是空的，保温层还热。提手上插着一根筷子，一头削尖了。托盘上方的导轨通向一扇焊死的舱门。）",o("取下筷子，把空盒放回托盘。",set=["sp_stick","sp_sent"]),o("先不动它。")),z=n("（托盘空了。箭头指着导轨那一头。）"))
     talk("sp_lever","none",[{"flags":["sp_ladder"],"node":"z"},{"flags":["sp_cart"],"node":"no2"},{"flags":["lo_end"],"node":"a"},{"node":"no"}],no=n("（三档离合杆，漆磨光了，看不出哪一档接的是什么。拨错了，整条轨道都会反着走。）"),no2=n("（机器已经倒了，杆子空转。）"),
       a=n("（三档离合杆。第一档，轴和门闩一起转。第二档，轴在转，门闩没动。第三档，全停。你在另一座城的门洞里见过同样的一根轴。）",o("拨到第二档。",set=["sp_ladder"]),o("拨到第一档。","b"),o("放着。")),b=n("（门闩弹了一下，又扣回去。检修机照样在跑。）",o("换一档。","a")),z=n("（夹头松开了，放下一截检修梯。）"))
@@ -129,11 +136,11 @@ def texts():
     talk("sp_lock","tong",[{"flags":["sp_open"],"node":"z"},{"flags":["sp_stick"],"node":"a"},{"flags":["sp_rod"],"node":"b"},{"node":"no"}],no=n("（锁眼带一个豁口，里面还有第二道锁舌。得有个细长的东西才能顶到。门边的地上好像有什么。）",who="none"),
       a=n(["那根筷子一头削尖了。你看，能顶到门闩。",["alu","你每次都把它送回来，我还以为你不爱用木头的。"],"你拿尖头试试。正好够到门后那片簧。"],o("（用尖的那头顶）",set=["sp_open"])),b=n("外面有人？弯头朝上，往里再进一指。对，就是那片簧。",o("（用焊条顶）",set=["sp_open"])),z=n("（门开了。风还在往船底吹。）",who="none"))
     talk("sp_slot","none",[{"flags":["sp_free"],"node":"z"},{"flags":["sp_busy"],"node":"w"},{"node":"a"}],a=n("（回收槽。饭盒上夹着佟婶的工牌，头顶有一只空钩。安全机认的是牌子。）",o("把工牌饭盒挂上空钩。",send=ev_("bait")),o("把席签副本夹到止挡上。",send=ev_("card"),flags=["bt_end"]),o("先不送。")),w=n("（钩子已经动了。看右边墙上那根白色的销！）"),z=n("（槽里是空的。）"))
-    talk("sp_tong","tong",[{"flags":["sp_end"],"node":"z"},{"flags":["sp_next","sp_line"],"node":"nl"},{"flags":["sp_next"],"node":"np"},{"flags":["sp_met"],"node":"go"},{"flags":["sp_line"],"node":"l"},{"flags":["sp_path"],"node":"p"},{"node":"in"}],
+    talk("sp_tong","tong",[{"flags":["sp_end","sp_path"],"node":"zp"},{"flags":["sp_end"],"node":"z"},{"flags":["sp_next","sp_line"],"node":"nl"},{"flags":["sp_next"],"node":"np"},{"flags":["sp_met"],"node":"go"},{"flags":["sp_line"],"node":"l"},{"flags":["sp_path"],"node":"p"},{"node":"in"}],
       **{"in":n("别管我，看着上面！"),"l":n(["断电也能送？那别拆。先把读头给我卸了。","他们把旧走廊翻过来当船坞的底板，我在夹层里卸压，牌子留在饭盒上占位。饭盒先回了船，值班台就当我也回来了。",["alu","你敲管子了吧。每次出餐，排烟机一响，我只听见前三下。"]],o("回去吃饭。","go",set=["sp_met"])),
-      "p":n(["（她从里面把货轨抬起来，扣成一段能踩的格栅，拿一截焊条横塞进卡扣。）",["alu","下回来吃饭，还从这儿钻？"],"下回我走正门。你这儿也算个门了。"],o("回去吃饭。","go",set=["sp_met"])),
-      "go":n("走，凉了就不好吃了。",o("一起回夜市。",send=ev_("home")),o("我再看看。")),"nl":n("线留着，读头拆了。谁还在外头干活，饭就能送到谁手上，不用先问他登没登舰。"),"np":n("从这儿下去是船坞，从船坞上来是夜市。三天前要是有这条路，我自己就走回来了。"),"z":n("手别往卡口里伸。筷子伸进去就行。")})
-    talk("sp_window","alu",[{"flags":["sp_line"],"no":["sp_meal"],"node":"a"},{"flags":["sp_line"],"node":"b"},{"node":"z"}],a=n("出舱前先吃一口。碗放回槽里就行。",o("（接过热饭）",set=["sp_meal"]),give=[{"name":"meatstew","count":1}]),b=n("（空碗。佟婶拿筷子疏通着卡口。）",who="none"),z=n("（窗户黑着，窗台上什么都没有。）",who="none"))
+      "p":n(["（她从里面把货轨抬起来，扣成一段能踩的格栅，拿一截焊条横塞进卡扣。）","他们把旧走廊翻过来当船坞的底板，我在夹层里卸压，牌子留在饭盒上占位。饭盒先回了船，值班台认牌子不认人，就当我也回来了。",["alu","所以每送回一只空盒，屏上就多登一次舰，餐车就多吐一张单。"],"牌子我自己揣着了。这条轨往后只走人。",["alu","下回来吃饭，还从这儿钻？"],"下回我走正门。你这儿也算个门了。"],o("回去吃饭。","go",set=["sp_met","sp_short"])),
+      "go":n("走，凉了就不好吃了。",o("一起回夜市。",send=ev_("home")),o("我再看看。")),"nl":n("线留着，读头拆了。谁还在外头干活，饭就能送到谁手上，不用先问他登没登舰。"),"np":n("看见墙边那截梯子没有？从这儿下去是船坞底下，从那头上来是夜市。三天前要是有这条路，我自己就走回来了。"),"zp":n("你看，这门槛才一掌高。往后我能自己走回来了。"),"z":n("手别往卡口里伸。筷子伸进去就行。")})
+    talk("sp_window","alu",[{"flags":["sp_line","sp_next"],"no":["sp_meal"],"node":"a"},{"flags":["sp_line","sp_next"],"node":"b"},{"flags":["sp_path","sp_next"],"node":"p"},{"node":"z"}],a=n("出舱前先吃一口。碗放回槽里就行。",o("（接过热饭）",claim=["sp_meal",[{"name":"meatstew","count":1}]]),o("先放着。")),b=n("（空碗。佟婶拿筷子疏通着卡口。）",who="none"),p=n("（窗关着，不再自动送餐了。碗倒扣在托架上，等人自己上门来盛。）",who="none"),z=n("（卷帘关着，托架上扣着一只空碗。）",who="none"))
     Reg.dialogs["sp_home"]=d("none",[{"node":"a"}],a=n("（回舰信标。）",o("返回晨星号",warp="InstanceWorld:sflmorningstar"),o("从头再来一遍。（清掉这段试玩的全部记录）",send=ev_("restart")),o("留下。")))
     link("sflmorningstar",WORLD,"ms_launch")
 # ---------------------------------------------------------------- 地图
@@ -158,7 +165,7 @@ def town_map():
     s.mid("sflx_market_ramen",84,Y,force=True); s.block(74,Y,22,14); s.person(98,Y,"alu",uid="sp_alu",dialogId="sp_alu"); s.pin("sfld_market_pics2",114,Y+6,force=True)
     s.thing("sflsptray",105,Y,"sp_tray",reuse=True,track="sp_sent",dialog="sp_tray"); put=lambda name,x,y,uid,**k: m.obj(int(x),int(y),name,"right",uniqueId=uid,sfl={"uid":uid,"interactive":False,**k})
     put("sflsphatch",HA,Y-1,"sp_gate1",gate=True,step=True,doneFlag="sp_sent"); put("sflsphatch",HB,Y-1,"sp_gate2",gate=True,step=True,doneFlag="sp_hatch"); s.block(HA-2,Y,12,12); s.block(HB-2,Y,12,22)
-    put("sflspwindow",54,Y+3,"sp_pane",track="sp_line"); s.thing("sflspshelf",142,Y,"sp_shelf",track="sp_path",interactive=False); s.log(65,Y,"sp_window","sp_window","sflspslot",track="sp_meal")
+    put("sflspwindow",54,Y+3,"sp_pane",track=["sp_line","sp_next"]); s.thing("sflspshelf",142,Y,"sp_shelf",track="sp_path",interactive=False); s.log(65,Y,"sp_window","sp_window","sflspmeal",track=["sp_line","sp_next"],trackNo=["sp_meal"])
     # 船底：两块挡板夹着检修机，尽头是一道 8 格高的坎
     put("sflspbumper",CART[0]-6,L,"sp_b1"); put("sflspbumper",CART[1]+2,L,"sp_b2")
     s.thing("sflsplever",141,L,"sp_lever",reuse=True,track="sp_ladder",dialog="sp_lever"); put("sflspwreck",205,L,"sp_wreck",track="sp_cart",mat=[3]); put("sflspladder",211,L,"sp_steps",track="sp_ladder",mat=[3,7])
@@ -170,6 +177,8 @@ def town_map():
     # 旧隔舱门外和里面
     s.thing("sflsprod",276,F,"sp_rodat",reuse=True,track="sp_rod",dialog="sp_rod"); s.thing("sflsplock",286,F,"sp_lock",reuse=True,track="sp_open",dialog="sp_lock"); put("sflloafgate",293,F,"sp_gate3",gate=True,doneFlag="sp_open")
     s.thing("sflspslot",300,F,"sp_slot",reuse=True,track="sp_hold",dialog="sp_slot"); put("sflspgrid",DOOR2,F,"sp_gate4",gate=True,doneFlag="sp_free"); put("sflspbrake",372,F+13,"sp_brake"); s.person(392,F,"tong",uid="sp_tong",dialogId="sp_tong")
+    # 拆爪结局的捷径：佟婶把货轨扣成格栅，夜市和旧隔舱之间一步就到，两头都能走
+    for x,y,uid,dx,dy in((LA,Y,"sp_up",LB-LA,F-Y),(LB,F,"sp_down",LA-LB,Y-F)): s.thing("sflspladder",x,y,uid,reuse=True,interactive=True,track="sp_short",need=["sp_short"],needText=[["none","（一截收着的梯子，卡扣锁死在墙里。）"]],move=[dx+1.5,dy+2.5])
     s.block(C0,F,C1-C0,22); s.block(CART[0]-8,L,70,12); s.scatter(34,52,Y,["sfld_market_crate","sfld_market_plant","sfld_market_table+sfld_market_seat"],.8); s.block(20,Y,106,9); s.scatter(112,126,Y,["sfld_market_plant","sfld_market_crate"],.7); k,s.place=s.place,"dock"
     s.furnish(158,174,Y,14,"store"); s.mid("sflx_dock_suits",190,Y); s.mid("sflx_dock_pump",281,Y); s.scatter(207,216,Y,["sfld_dock_cratel","sfld_dock_crate"],.9); s.scatter(216,234,F,["sfld_dock_cratel","sfld_dock_plant"],.8); s.scatter(246,260,F,["sfld_dock_cab","sfld_dock_crate"],.9)
     for n_,x,y in(("sfld_dock_sign",164,Y+10),("sfld_dock_pic",184,Y+11),("sfld_dock_dial",206,Y+11),("sfld_dock_pics",228,F+5),("sfld_dock_dial",251,F+5),("sfld_dock_pics1",152,L+6),("sfld_dock_flag",172,L+6),("sfld_dock_ledge",281,F+5),("sfld_dock_sign1",120,Y+10)): s.pin(n_,x,y)
@@ -186,7 +195,7 @@ def scene(s):
     go=lambda g,pts,v=14:{"carry":[g,[list(p) for p in pts],v]}; load=lambda g,q:{"group":g,"order":"sfl_load","arg":q}; hit=lambda t,g,at,**p:{"spawn":"monster","type":"sfl"+t,"group":g,"at":list(at),"quiet":True,"keep":True,"params":p}; send=lambda u,m_,*a:{"send":[u,m_,*a]}
     TRAY=[108,Y+13]; near=lambda r,g,at,**w: s.spawners.append({"when":{"enter":r,**w},"every":1,"max":1,"act":{"spawn":"vehicle","type":"sflspclamp","group":g,"at":list(at),"quiet":True}})
     near([20,Y,156,Y+18],"clamp",TRAY); near([HA-4,L,292,F+10],"low",[142,L+11]); near([158,Y,288,Y+24],"back",[268,Y+21])
-    on("start",{},{"unflag":["sp_busy","sp_hold","sp_fight","sp_lout","sp_rout","sp_card"]},{"when":{"flags":["sp_next"]},"place":[["sp_tong",[116,Y+2],-1]]},{"when":{"flags":["sp_open"],"no":["sp_met"]},"checkpoint":[280,F+1]})
+    on("start",{},{"unflag":["sp_busy","sp_hold","sp_fight","sp_lout","sp_rout","sp_card"]},{"when":{"flags":["sp_next"]},"place":[["sp_tong",[116,Y+2],-1]]},{"when":{"flags":["sp_open"],"no":["sp_next"]},"checkpoint":[280,F+1]})
     on("hello",{"no":["sp_sent"]},D(1.5,**rad(["alu","收摊了。……怎么又吐一张单子？"])),D(1.5,objective="看看餐车旁的托盘"))
     # 空盒先走一趟，门外没有走廊
     on("sent",{"flags":["sp_sent"],"no":["sp_open"]},load("clamp","on"),D(.6,**go("clamp",[(120,Y+15),(147,Y+15)])),D(3.4,**load("clamp","off")),D(3.6,**rad(["none","（夹具绕过人群，把盒子送进一扇焊死的舱门。脚下的回收口亮了。）"],["alu","饭从新轨送，空盒也该从新轨回来。谁在用这条旧轨？"])),D(4,**go("clamp",[TRAY])),D(3.6,objective="钻进回收口，或者去右边的绞盘房"))
@@ -216,10 +225,10 @@ def scene(s):
     on("bait",{**never},{"flag":"sp_busy"},{"flag":"sp_hold"},*lure(9),D(1.4,**rad(["none","（瞄线从维修架挪到空钩上，钩口合拢。右边墙上露出一根白色的回卷销！）"])),D(1.4,group="pin",order="sfl_unseal",arg=7),D(1.4,objective="打断右边墙上的白色回卷销"),
       D(8.6,when={"no":["sp_free"]},group="clawl",order="sfl_release"),D(8.6,when={"no":["sp_free"]},group="clawr",order="sfl_release"),D(8.6,when={"no":["sp_free"]},**rad(["none","（钩子松了。托盘把饭盒送回脚边。）"])),D(8.8,unflag=["sp_busy","sp_hold"]),D(9,rearm=["bait"]))
     on("card",{**never},{"flag":"sp_busy"},{"flag":"sp_card"},*lure(9),{"group":"pin","order":"sfl_unseal"},rad(["yiluo","它盯着席签不放了。你的两只手都空着，去打那根销。"]),{"objective":"打断右边墙上的白色回卷销"})
-    on("line",{"dead":"pin","after":["fight",1],"no":["sp_free"]},{"flag":"sp_free"},{"flag":"sp_line"},{"lure":["clawl",hook,-1]},{"lure":["clawr",[375,F+16],-2]},{"shake":[1,1.2]},rad(["none","（拖爪卷回去，拉开了半扇门。另一只被一起拖进制动槽，卡死了。）"]),{"objective":"和佟婶说话"})
+    on("line",{"dead":"pin","after":["fight",1],"no":["sp_free"],"unfired":"both"},{"flag":"sp_free"},{"flag":"sp_line"},{"lure":["clawl",hook,-1]},{"lure":["clawr",[375,F+16],-2]},{"shake":[1,1.2]},rad(["none","（拖爪卷回去，拉开了半扇门。另一只被一起拖进制动槽，卡死了。）"]),{"objective":"和佟婶说话"})
     on("path",{"dead":"clawl","after":["fight",1],"no":["sp_free","sp_line"]},{"flag":"sp_lout"},rad(["wrench","左边哑了。右边那只照旧，等它下来。"]))
     on("pathr",{"dead":"clawr","after":["fight",1],"no":["sp_free","sp_line"]},{"flag":"sp_rout"},rad(["wrench","右边哑了。左边那只照旧，等它下来。"]))
-    on("both",{"flags":["sp_lout","sp_rout"],"no":["sp_free"]},{"flag":"sp_free"},{"flag":"sp_path"},{"clear":["pin"]},{"shake":[1.2,1.4]},rad(["none","（两只拖爪都躺在地上。门后面传来三声敲击，比前几天都清楚。）"]),{"objective":"和佟婶说话"})
+    on("both",{"flags":["sp_lout","sp_rout"],"no":["sp_free"],"unfired":"line"},{"flag":"sp_free"},{"flag":"sp_path"},{"clear":["pin"]},{"shake":[1.2,1.4]},rad(["none","（两只拖爪都躺在地上。门后面传来三声敲击，比前几天都清楚。）"]),{"objective":"和佟婶说话"})
     # 隔天
     on("home",{**never},{"flag":"sp_next"},{"place":[["sp_tong",[116,Y+2],-1]]},{"move":[90,Y+2]},{"checkpoint":[90,Y+1]},{"clear":["clawl","clawr","pin"]},D(1.4,**rad(["none","（第二天，打烊以后。）"])),D(1.4,objective="找阿鹭签收"))
     on("restart",{**never},{"unflag":ALL+["sp_lout","sp_rout"]},{"clear":["cart","joint","ropel","roper","pinb","clawl","clawr","pin"]},*[send("sp_gate%d"%i,"sfl_reset") for i in(1,2,3,4)],*[send("sp_gate%d"%i,"sfl_open",False) for i in(1,2,3,4)],send(["sp_box1","sp_box2","sp_reader"],"sfl_reset"),{"place":[["sp_tong",[392,F+2],-1]]},{"move":[46,Y+2]},{"checkpoint":[46,Y+1]},

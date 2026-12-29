@@ -97,6 +97,7 @@ end
 function choose(o)
   for _, f in ipairs(o.set or {}) do setFlag(f) end
   if o.data then for k, v in pairs(o.data) do self.state[k] = v send("sfl_set", k, v) end end
+  if o.claim then send("sfl_claim", o.claim[1], o.claim[2]) end
   if o.quest then send("sfl_quest", o.quest) end
   if o.warp then send("sfl_warp", o.warp) end
   if o.vision then send("sfl_vision", o.vision) end
