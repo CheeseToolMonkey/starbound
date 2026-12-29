@@ -164,6 +164,11 @@ function updateCompass(dt)
   point(self.pointed)
 end
 
+function completeOnce()
+  self.retry = (self.retry or 0) - 0.4
+  if self.retry <= 0 then self.retry = 4 storage.done = true quest.complete() end
+end
+
 function update(dt)
   self.timer = self.timer - dt
   if self.timer <= 0 then
@@ -173,10 +178,12 @@ function update(dt)
     -- 只按最靠后的已完成步骤推进，跳过的步骤视为完成。
     local reach = 1
     for i, s in ipairs(self.stages) do if f[s.flag] then reach = i + 1 end end
+    -- 刚接任务的那一刻完成不会生效，任务会停在进行中；还在更新就说明没完成，隔几秒再试。
+    if n > #self.stages then completeOnce() return end
     if reach > n then
       storage.stage = reach
       if reach > #self.stages then
-        if not storage.done then storage.done = true quest.complete() end
+        completeOnce()
         return
       end
       show()

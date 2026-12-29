@@ -130,7 +130,28 @@ function launch()
   self.timer = 0
 end
 
+-- 阶段里的 alts 按剧情标记取舍：成立的那几项并进这一阶段，出兵和无线电接在后面。
+function sift(flags)
+  self.base = self.base or copy(self.battle.phases)
+  self.battle.phases = copy(self.base)
+  local function ok(w)
+    for _, f in ipairs(w.flags or {}) do if not flags[f] then return false end end
+    for _, f in ipairs(w.no or {}) do if flags[f] then return false end end
+    return true
+  end
+  for _, p in ipairs(self.battle.phases) do
+    for _, a in ipairs(p.alts or {}) do
+      if ok(a.when or {}) then
+        for k, v in pairs(a) do
+          if k == "spawn" or k == "radio" then p[k] = util.mergeLists(p[k] or {}, v) elseif k ~= "when" then p[k] = v end
+        end
+      end
+    end
+  end
+end
+
 function board(data)
+  sift(data.flags or {})
   local p = phase()
   local at = cellPos(p.start or self.battle.start)
   local params = {facing = 1, copilot = self.battle.copilot or data.copilot or "wrench", arms = data.arms and data.arms.levels, main = data.arms and data.arms.main, hullFactor = (self.battle.hullFactor or 1) * (data.hullFactor or 1) * (1 + 0.3 * math.min(self.losses or 0, 4))}
@@ -156,6 +177,7 @@ function beginPhase()
   self.time = 0
   self.reachStart = nil
   self.counter = 0
+  self.wrongTimer = 0
   self.pending = {}
   self.orders = copy(p.orders or {})
   world.setProperty("sfl_guns_down", 0)
@@ -363,6 +385,14 @@ function run(dt, pos)
     self.reachStart = self.reachStart or math.max(1, d)
     f = 1 - d / self.reachStart
     done = d <= (u.within or 10)
+    -- 几个出口里只有一个是真的，另外两个后面是墙。
+    if done and u.band and math.abs(goal[2] - pos[2]) > u.band then
+      done = false
+      if (self.wrongTimer or 0) < self.time then
+        self.wrongTimer = self.time + 6
+        tell("sfl_radio", u.wrong, true)
+      end
+    end
   elseif u.type == "convoy" then
     local best = 1e9
     local goal = cellPos(u.at)
@@ -391,7 +421,7 @@ end
 
 -- 指南针：要去的地方优先，其次是最近的敌舰，护航时没有敌人就指船队。
 function battleTarget(u, pos)
-  if u.type == "reach" then return cellPos(u.at) end
+  if u.type == "reach" then return cellPos(u.blind and {u.at[1], u.blind} or u.at) end
   local best, dist
   for _, id in ipairs(self.alive) do
     local at = world.entityPosition(id)

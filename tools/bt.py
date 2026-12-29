@@ -3,7 +3,7 @@ import sys,os,time,json; os.environ["SBI"]=sys.argv[1]; sys.path.insert(0,"/home
 I=sys.argv[1]; lim=float(os.environ.get("LIM","75"))
 for a in sys.argv[2:]:
     w,lv,phs=a.split(":"); lv=int(lv)
-    lua("AUTO=nil player.setProperty('sfl',{started=true,rev=2,zoomChecked=true,copilot='wrench',flags={p_enter=true,p_launch=true,p_belt=true,p_done=true,c1_brief=true},arms={levels={pulse=%d,plasma=%d,swarm=%d,nova=%d,hull=%d,shield=%d,engine=%d},salvage=0,main='pulse'}}) player.warp('InstanceWorld:%s','beam') return 1"%((lv,)*7+(w,)))
+    lua(("AUTO=nil player.setProperty('sfl',{started=true,rev=2,zoomChecked=true,copilot='wrench',flags={p_enter=true,p_launch=true,p_belt=true,p_done=true,c1_brief=true"+os.environ.get('FL','')+"},arms={levels={pulse=%d,plasma=%d,swarm=%d,nova=%d,hull=%d,shield=%d,engine=%d},salvage=0,main='pulse'}}) player.warp('InstanceWorld:%s','beam') return 1")%((lv,)*7+(w,)))
     t=time.time()
     while time.time()-t<60 and w not in lua("return player.worldId()"): time.sleep(.4)
     print(w,"loaded %.0f s"%(time.time()-t),flush=True); time.sleep(4)

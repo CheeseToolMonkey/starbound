@@ -70,6 +70,12 @@ def check(m,name="",quiet=False,prune=False):
                     break
             else:
                 for i,j in o[1]: used[(x+i,y+j)]=(n,x,y)
+    # the game keeps only the last of two objects that share a cell: the thing of the story stays, or the one that was there first
+    for (x,y),b in m.ents.items():
+        o=sorted([e for e in b if e[0]=="object"],key=lambda e:"parameters" not in e[2])
+        for e in o[1:]:
+            if "parameters" in e[2]: bad.append((e[1],x,y,"shares its cell with "+o[0][1]))
+            elif prune: b.remove(e); cut+=1; dropped.append(e[1])
     for k in [k for k,b in m.ents.items() if not b]: del m.ents[k]
     M=[q[0] for q in m.mats if q and q[0] not in tiles.MATS() and not q[0].startswith("sfl")]
     if not quiet:

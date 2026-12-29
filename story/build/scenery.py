@@ -7,6 +7,7 @@ PAD=(90,90)    # 上下各补多少行，左右各补多少列，防止看到图
 SIDE=100
 MID=100        # 地图半高处，屏幕中心对着图里的第几行（从下往上数）
 DIM=dict(foot=.86,space=.72,sflyard=.5)   # 压暗一点：人物、弹幕和提示要比背景亮
+SAME=dict(sflscales="sflbalance",sflscalesout="sflbreakout")   # 试玩样板用同一处地方的远景
 SKIP=set()     # 暂时不换远景的世界
 def folder(): return next((p for p in ART if os.path.isdir(p)),None)
 def extend(a,dim):
@@ -24,17 +25,19 @@ def extend(a,dim):
 def layer(kind,W,H):
     """镜头从地图一头走到另一头，远景只挪一小段，刚好把整幅画看完"""
     f=max(20.,W*8/600.); return {"kind":kind,"parallax":[f,40.],"noRandomOffset":True,"nohueshift":True,"unlit":True,"directives":"?scalenearest=%d"%SCALE,"offset":[(300+SIDE)*SCALE-W/2*8/f,(PAD[1]+MID)*SCALE-H/2*8/40.]}
+NIGHT={"sflloaf":"?saturation=-45?multiply=2c4478ff"}       # 会过夜的地图：同一张画再盖一层冷色的，跟着时辰显出来
+def night(w,l): return [{**l,"directives":l["directives"]+NIGHT[w],"timeOfDayCorrelation":"sflnight"}] if w in NIGHT else []
 def run(out,worlds,dump):
     """worlds: dungeon_worlds 的补丁。每个世界复制一份原来的环境，只换远景"""
     d=folder(); n=0
     B={}
     for p in glob.glob(out+"/biomes/*/*.biome"): q=json.load(open(p,encoding="utf8")); B[q["name"]]=q
     for e in worlds:
-        w=e["path"][1:]; f=(d or "")+w+".png"
+        w=e["path"][1:]; f=(d or "")+SAME.get(w,w)+".png"
         if not d or w in SKIP or not os.path.exists(f): continue
         v=e["value"]; b=B.get(v.get("biome"))
         if not b: print("  ! no biome of our own for",w,v.get("biome")); continue
         sp="space" in v["biome"] or "fleet" in v["biome"]; a=extend(Image.open(f),DIM.get(w,DIM["space" if sp else "foot"])); k="sflbg_"+w; p=out+"/parallax/images/%s/base/1.png"%k; os.makedirs(os.path.dirname(p),exist_ok=True); a.save(p,optimize=True)
-        dump({"layers":[layer(k,*v["worldSize"])]},out,"/parallax/sfl/bg_%s.parallax"%w)
+        dump({"layers":[layer(k,*v["worldSize"])]+night(w,layer(k,*v["worldSize"]))},out,"/parallax/sfl/bg_%s.parallax"%w)
         dump({**b,"name":k,"parallax":"/parallax/sfl/bg_%s.parallax"%w},out,"/biomes/surface/%s.biome"%k); v["biome"]=k; n+=1
     print("  scenery",n,"worlds")
