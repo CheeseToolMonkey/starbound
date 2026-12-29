@@ -34,7 +34,7 @@ def street(items,place,rng):
     from rooms2 import full
     return [g for g in items if all(ok(full(n),place) for n in g.split("+"))]+["+".join(pick(place,q,rng) for q in g.split("+")) for g in STREET.get(place,"lamp plant crate cratel div").split()*2]
 # 大件旁边配的小件：左边、右边，隔开的格数。都不挡路，人从前面走过去
-COMPANY=dict(sflx_market_tank=((5,"seat seat"),(1,"feed")))       # 鱼缸：两张矮凳偏向餐车一侧，鱼食摊贴着缸，和后面的娃娃机留出缝
+COMPANY=dict(sflx_market_tank=((5,"seat table"),(1,"feed")))       # 鱼缸：一把椅子，靠餐车一侧放得下就配一张拉面桌；鱼食摊贴着缸，和后面的娃娃机留出缝
 def company(s,place,n,x,y,w):
     from town import dims
     for left,(gap,L) in zip((True,False),COMPANY[n]):
