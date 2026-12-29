@@ -209,7 +209,7 @@ def scene(s):
     on("read2",{"enter":[HB-2,F,290,F+8],"no":["sp_read"]},{"flag":"sp_read"},{"checkpoint":[270,F+1]},load("low","on"),D(1.2,send=["sp_reader","sfl_use"]),D(.8,**rad(["none","（读头还朝着柜门内侧。阿鹭把自己的工牌夹到空盒上，让它走了一趟。出餐屏立刻报她已经离舰。）"],["alu","我人还没走呢。"],["yiluo","回执从闸口发。它认你那张卡，没等你过门。卡再回来，餐车还会替你加一餐。"])),D(3,objective="打开旧隔舱的锁"))
     # 旧隔舱：先看见人，再开打
     on("open",{"flags":["sp_open"],"no":["sp_free"]},{"checkpoint":[280,F+1]},{"shake":[1.2,.6]},D(.4,**rad(["none","（空气冲出来，粉尘都往船底飘。门后的维修架朝破口滑过去，撞在止挡上，停住了。）"])),D(1,objective="进去看看"))
-    on("fight",{"enter":[306,F,370,F+16],"flags":["sp_open"],"no":["sp_free"]},{"flag":"sp_fight"},hit("spclawl","clawl",(322,F+19),zone=[-14,18,-15.5],wait=1.2),hit("spclawr","clawr",(358,F+19),zone=[-18,14,-15.5],wait=2.6),hit("sppin","pin",(375,F+3),shut=True),{"objective":"让拖爪抓住别的东西"},rad(["tong","别过来！它把我和架子算成一件货，超限！"],["wrench","建议一：它认工牌，入口脚边的回收槽里就有一张。建议二：等它砸到地上，打亮着的接头。"]))
+    on("fight",{"enter":[306,F,370,F+16],"flags":["sp_open"],"no":["sp_free"]},{"flag":"sp_fight"},hit("spclawl","clawl",(322,F+19),zone=[-14,18,-16],wait=1.2),hit("spclawr","clawr",(358,F+19),zone=[-18,14,-16],wait=2.6),hit("sppin","pin",(375,F+3),shut=True),{"objective":"让拖爪抓住别的东西"},rad(["tong","别过来！它把我和架子算成一件货，超限！"],["wrench","建议一：它认工牌，入口脚边的回收槽里就有一张。建议二：等它砸到地上，打亮着的接头。"]))
     s.ev[-1]["act"].append({"when":{"flags":["bt_end"]},"delay":9,**rad(["yiluo","止挡上那三条刻纹，和斟酒机上的一样。你手里的席签副本，它也认。"])})
     hook=[312,F+11]
     lure=lambda t:[{"when":{"no":["sp_lout"]},"lure":["clawl",hook,t]},{"when":{"flags":["sp_lout"]},"lure":["clawr",hook,t]}]      # 左爪已经拆了，就换右爪去抓
