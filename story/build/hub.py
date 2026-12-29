@@ -77,7 +77,7 @@ def build(out,dump,world,sky):
         for (t,sp),h in zip(shops,q[1:]): s.folk(h[0]+h[2]//2,Y,t,sp)
         bad=anchors.check(m,name,prune=True,quiet=True)
         if key in("dock","market"): kit.place(s,w); bad+=anchors.check(m,name,prune=True,quiet=True)
-        if key in("dock","homes"): import setmix; print("  set",key,setmix.mix(s,key))
+        if key in("dock","homes"): import setmix; print("  set",key,setmix.mix(s,key)); key=="homes" and print("  set",key,setmix.tidy(s,key))
         if key=="dock": import roofs; print("  roofs",*roofs.finish(s)); bad+=anchors.check(m,name,prune=True,quiet=True)
         if key in("dock","market","homes"): import lampmix; print("  mix",key,lampmix.mix(s,key)); bad+=anchors.check(m,name,prune=True,quiet=True)
         for b in bad: print("  ark",name,*b)

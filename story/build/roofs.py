@@ -67,5 +67,37 @@ def joints(s):
                 for j in range(3): m.rect(q+d*j,y-2+j,1,3-j+(0 if j else 1),S["post"],"bg"); m.rect(q+d*j,y+1,1,1,S["trim2"],"bg")
                 b+=1
     return "seams %d, brackets %d"%(n,b)
+BOARD="sflx_dock_berths"
+def boards(s,reach=14):
+    """the berth screens hang on something: two back-wall arms to the nearest solid wall beside them. A screen with no wall in reach moves to the lift shaft."""
+    m=s.m; S=s.s; out=[]; B=[(box(e,x,y),e) for (x,y),l in m.ents.items() for e in l if e[0]=="object" and not e[1].startswith("sfllight")]
+    def wall(x0,y0,x1,y1):
+        """(cells to the wall, side, its first free column) over the whole height of the screen"""
+        L=[]
+        for d,q in((1,x1),(-1,x0-1)):
+            for n in range(reach):
+                c=m.fg[y0-1:y1+1,q+d*n]
+                if c.all(): L.append((n,d,q)); break
+                if c.any(): break
+        return min(L,default=None)
+    for (x,y),e in [(k,e) for k,l in sorted(m.ents.items()) for e in l if e[0]=="object" and e[1]==BOARD]:
+        b=box(e,x,y); at=wall(b[0]-1,b[1],b[2]+1,b[3])
+        if not at:                                                                  # 附近什么也没有：挪到最近的一处井道外墙边，桥面以上
+            w,h=b[2]-b[0],b[3]-b[1]; C=[]
+            for lv in sorted({q[2] for q in s.decks}|set(s.levels)|{y0 for y0 in(186,116)}):
+                Y=lv+9
+                for X in range(330,1330):
+                    if m.fg[Y-2:Y+h+2,X-1:X+w+1].any() or not m.fg[lv-1,X:X+w].all(): continue
+                    g=wall(X-1,Y,X+w+1,Y+h)
+                    if not g or not 2<=g[0]<=4 or any(x0<X+w+2 and x1>X-2 and y0<Y+h+2 and y1>Y-2 for (x0,y0,x1,y1),_ in B): continue
+                    C.append((abs(X-x)+abs(Y-y),X,Y))
+            if not C: out.append("no wall for %d,%d"%(x,y)); continue
+            _,X,Y=min(C); l=m.ents[(x,y)]; l.remove(e); l or m.ents.pop((x,y)); m.rect(X-1,Y-1,w+2,h+2,S["rib"],"bg"); m.rect(X,Y,w,h,S["dark"],"bg"); m.obj(X,Y,BOARD,"right"); out.append("%d,%d -> %d,%d"%(x,y,X,Y)); b=(X,Y,X+w,Y+h); at=wall(X-1,Y,X+w+1,Y+h)
+        n,d,q=at; x0=q if d>0 else q-n+1; y0,y1=b[1],b[3]; end=q+d*(n-1)
+        for r in(y0,y1-2): m.rect(x0,r,n,2,S["rib"],"bg"); m.rect(x0,r+1,n,1,S["trim2"],"bg")
+        m.rect(min(end,end-d),y0-2,2,y1-y0+4,S["rib"],"bg")                          # 墙上的底板
+        for i in range(min(n-2,y1-y0-4)): m.rect(end-d*(2+i),y0+2+i,1,1,S["rib"],"bg")     # 斜撑
+        out.append("arms %d cells at %d,%d"%(n,b[0],b[1]))
+    return "boards "+", ".join(out)
 def finish(s):
-    a=joints(s); t,L=place(s); return a+"; "+t,L
+    a=joints(s); t,L=place(s); return a+"; "+t+"; "+boards(s),L
