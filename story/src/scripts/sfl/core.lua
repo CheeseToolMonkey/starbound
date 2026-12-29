@@ -110,8 +110,14 @@ function init()
   message.setHandler("sfl_push", function(_, _, v) mcontroller.setVelocity(v) end)
   message.setHandler("sfl_opening", function() queueRadio(self.cfg.openings[player.species()] or self.cfg.openings.other) end)
   message.setHandler("sfl_quest", function(_, _, id)
-    -- 试玩样板做完以后标记还在，再接一次会当场完成、重复发钱。
-    for _, own in pairs(self.cfg.worldQuest) do if own == id and player.hasCompletedQuest(id) then return end end
+    -- 试玩样板已经走到结局就不再给任务。否则任务窗口一弹出来就当场完成、发钱，再点拒绝又能重新接。
+    for _, own in pairs(self.cfg.worldQuest) do
+      if own == id then
+        local s = root.questConfig(id).scriptConfig.stages
+        if self.data.flags[s[#s].flag] then return end
+        break
+      end
+    end
     startQuest(id)
   end)
 
