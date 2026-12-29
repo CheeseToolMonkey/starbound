@@ -235,7 +235,7 @@ def write(out,dump,n,frames,w,h,kind,light,name,text,cycle=1.2,**k):
     t=":<frame>" if N>1 else ":0"; L=[{"image":n+".png"+t}]
     lit=k.pop("lit",lit)
     if lit: b.save(out+D+n+"_lit.png"); dump(fr,out,D+n+"_lit.frames"); L.append({"image":n+"_lit.png"+t,"fullbright":True})
-    an={"floor":"bottom","wall":"background","top":"top"}[kind]; sp=[[x,y] for x in range(w) for y in range(h)]
+    an={"floor":"bottom","roof":"bottom","wall":"background","top":"top"}[kind]; sp=[[x,y] for x in range(w) for y in range(h)]
     dump({"objectName":n,"rarity":"Common","printable":False,"category":"decorative","price":0,"description":text,"shortdescription":name,"race":"generic","inventoryIcon":n+".png:0","unbreakable":True,"smashable":False,**({"lightColor":list(light),"lightPosition":[w//2,h//2]} if light else {}),
       "orientations":[{"imageLayers":L,"imagePosition":[0,0],**({"frames":N,"animationCycle":cycle} if N>1 else {}),"spaces":sp,"anchors":[an],"renderLayer":"Object-%d"%(4 if kind=="wall" else 3 if w>=7 else 2)}],**k},out,D+n+".object")
 def paint(key,pc,v=0):
@@ -258,7 +258,7 @@ def run(out,dump):
     # 鱼缸旁的鱼食摊：占地和夜市柜台一样，单独一件，画面由 Codex 的成品图覆盖
     write(out,dump,"sfld_market_feed",[paint("market","desk")],5,5,"floor",tuple(v//3 for v in GCOL[SET["market"]["g"]]),"鱼食摊","三只料罐，一把量勺。招牌上写着：别喂手指。",lit=True)
     import teahouse; teahouse.run(out,dump)
-    for n,q in SIG.items(): write(out,dump,n,frames(q),q["w"],q["h"],q["kind"],q["light"] and (GCOL.get(q["light"]) or q["light"]),T[q["place"]],q["text"],q["cycle"])
+    for n,q in SIG.items(): write(out,dump,n,frames(q),q["w"],q["h"],q["kind"],q["light"] and (GCOL.get(q["light"]) or q["light"]),T[q["place"]],q["text"],q["cycle"],**(dict(lit=True) if q["place"]=="dock" else {}))      # 船坞的大件都带亮层，没有光的先给空白
 def frames(q):
     o=[]
     for i in range(q["n"]): p=Pix(q["w"]*8,q["h"]*8); q["fn"](p,i/q["n"]); o.append(p)
