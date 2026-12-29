@@ -154,6 +154,9 @@ def run(out,dump,lifts=None):
     for n,desc,li in() if lifts else FORGE:       # 铸造坊的六台机器：不挡路，底边落地
         save(blank(),out,D+n+".png"); dump({"frameGrid":{"size":[256,208],"dimensions":[1,1],"names":[["default"]]}},out,D+n+".frames")
         dump(base(n,desc,lightColor=list(li),lightPosition=[16,8],orientations=[{"imageLayers":[{"image":n+".png:default","fullbright":True}],"imagePosition":[0,0],"spaces":[[x,0] for x in range(8,24)],"anchors":["bottom"],"renderLayer":"Object-5","metaBoundBox":[0,0,32,26]}]),out,D+n+".object")
+    if not lifts:                                 # 学院方庭的折射望远镜：占位和舰长像一样，34 x 60 格，不挡路
+        n="sflrefractor"; save(Image.new("RGBA",(272,480),(255,255,255,0)),out,D+n+".png"); dump({"frameGrid":{"size":[272,480],"dimensions":[1,1],"names":[["default"]]}},out,D+n+".frames")
+        dump(base(n,"目镜里还留着那颗星最后一次上课时的位置。",lightColor=[90,130,160],lightPosition=[17,30],orientations=[{"imageLayers":[{"image":n+".png:default","fullbright":True}],"imagePosition":[0,0],"spaces":[[x,0] for x in range(8,26)],"anchors":["bottom"],"renderLayer":"Object-5","metaBoundBox":[0,0,34,60]}]),out,D+n+".object")
     for n,desc,li in() if lifts else VOYAGE:      # 舰桥旗帜厅的六幅壁画：挂在后墙上，不挡路
         save(Image.new("RGBA",(256,448),(255,255,255,0)),out,D+n+".png"); dump({"frameGrid":{"size":[256,448],"dimensions":[1,1],"names":[["default"]]}},out,D+n+".frames")
         dump(base(n,desc,lightColor=list(li),lightPosition=[16,28],orientations=[{"imageLayers":[{"image":n+".png:default","fullbright":True}],"imagePosition":[0,0],"spaces":[[16,28]],"anchors":["background"],"renderLayer":"Object-5","metaBoundBox":[0,0,32,56]}]),out,D+n+".object")

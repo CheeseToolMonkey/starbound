@@ -252,7 +252,7 @@ def academy():
     s.scatter(735,880,y,["as:telescope_1","or:console_1","or:chair_2","or:server_2","or:model_2","or:console_4"],.9,(1,4))
     s.shaft(628,Y,y,()); s.shaft(964,Y,y,()) if 0 else None; s.bridge(610,625,y,False) if 0 else None
     # the quad
-    s.mid("sflstatue",806,Y,force=True); trades.clearway(s,790,Y,822,Y+40); s.scatter(660,960,Y,["or:deco_11","or:deco_12","xp:deco_28","mi:metroBench","or:light_3","xp:deco_27","or:deco_5","or:chair_2","or:deco_3"],.95,(1,5))
+    s.mid("sflstatue",806,Y,force=True); m.after=[(refractor,)]; trades.clearway(s,790,Y,822,Y+40); s.scatter(660,960,Y,["or:deco_11","or:deco_12","xp:deco_28","mi:metroBench","or:light_3","xp:deco_27","or:deco_5","or:chair_2","or:deco_3"],.95,(1,5))
     for x in(700,900): s.billboard(x,Y+30,60,34,["mi:mapHologram","or:wireddeco_8","mi:mapHologram","or:poster_3"],O_+"7",O_+"9")
     s.skyline(14,W-14,Y,170,310,[O_+"5",O_+"9",E_+"17"],[O_+"13",O_+"13","elysia_tile2"],lit=.4); s.ends(Y); return s
 def archive():
@@ -277,17 +277,27 @@ def archive():
     m.both(676,41,8,37,"precursorsloped"); m.rect(676,34,8,7,None); m.rect(676,34,8,7,HO+"4","bg"); s.block(670,34,20,8); s.mid("sflgate",680,34,uid="ms_sealed1",gate=True); s.mid("sflterminal",662,34,uid="ms_sealterm",reuse=True,dialog="ms_sealed")
     s.ring(850,56,14,20,"slopedshinygold"); s.mid("precursorteleporter",850,34,force=True); s.scatter(690,1020,34,["precursorobelisk","precursorcrystal3","precursorcrystal2","ho:deco_6","precursorcrate","precursormonitorhuge","ho:deco_3","au7x" if 0 else "ho:storage_8"],.95,(2,6))
     s.skyline(14,W-14,Y,160,300,[HO+"4",BL+"7",HO+"9"],[HO+"10",BL+"12",HO+"10"],lit=.35); s.ends(Y); return s
+def refractor(m):
+    """学院方庭立折射望远镜，举星的舰长像只留在大教堂。占位一样，整张地图摆完才换，别处一件不动"""
+    f=[e for l in m.ents.values() for e in l if e[0]=="object" and e[1]=="sflstatue"]; assert len(f)==1; f[0][1]="sflrefractor"
+def murals(m,x0,Y):
+    """《远航录》六幅壁画，换下开间正中的小旗。整张地图摆完才换，别处一件不动；外侧的挂高些，传送门就挡不到第一幅的城市"""
+    for i,q in enumerate((24,18,15,15,18,24)):
+        cx=x0+25+i*50; f=[(p,e) for p,l in m.ents.items() for e in l if p[1]==Y+40 and abs(p[0]-cx)<9 and e[0]=="object" and e[1].startswith("arcana_aurea_deco_1")]; assert len(f)<2,(cx,f)
+        for p,e in f: m.ents[p].remove(e); m.ents[p] or m.ents.pop(p)
+        assert (cx-16,Y+q) not in m.ents; m.obj(cx-16,Y+q,"sflvoyage%d"%(i+1),"right")
+    for i in range(1,6): p=(x0+i*50,Y+5); p in m.ents or m.obj(*p,"sfllight_fire")       # 柱脚的暖光
 def bridge():
     W,H=1500,430; s=Town("bridge",W,H,GOLDY,66); m=s.m; Y=46; S=s.s; s.hull(Y,402,ribs=150); s.levels=[Y]; T1,T2,T3=Y+72,Y+144,Y+216
     kw=dict(fh=(11,13),widths=(36,60),gap=(8,14),props=["au:deco_20","au:deco_5","gi:deco_2","au:chair_2","au:deco_1","mo:deco_6","au:storage_9","au:mission_2"])
     for y in(T1,T2,T3): s.terrace(14,500,y)
     trades.bridge_wings(s,Y,T1,T2,T3)
     s.shaft(516,Y,T3,(T1,T2,Y+116)); 
-    # hall of flags (six murals: the outer ones hang higher, so the portal does not cover the city in the first), then the bridge itself on top of the bow
+    # hall of flags, then the bridge itself on top of the bow
+    m.after=[(murals,560,Y)]      # 六面墙的壁画，最后才换上
     x0,w,h=560,300,96; s.hall(x0,Y,w,h,t=8,c=18,pitch=50,bays="p",lamps=False,skirt=0); s.occ[Y+h-14:Y+h+9,x0:x0+w]=True
     for q in(x0-8,x0+w): m.air(q,Y,8,12,S["dark"]); m.rect(q,Y-1,8,1,S["street"])
-    for i,q in enumerate((24,18,15,15,18,24)): s.mid("sflvoyage%d"%(i+1),x0+25+i*50,Y+q,force=True); trades.clearway(s,x0+8+i*50,Y+14,x0+42+i*50,Y+q+57); s.hang("sflchandelier",x0+25+i*50,Y+h,force=True)
-    for i in range(1,6): m.obj(x0+i*50,Y+5,"sfllight_fire")       # 柱脚的暖光
+    for i in range(6): s.mid("au:deco_14" if i%2 else "au:deco_17",x0+25+i*50,Y+40,force=True); s.hang("sflchandelier",x0+25+i*50,Y+h,force=True)
     for i in range(1,6): s.mid(["mo:deco_12","xp:deco_31","au:deco_14","or:poster_4","mo:deco_13"][i-1],x0+i*50,Y+52,force=True)
     s.scatter(x0+4,x0+w-4,Y,["au:deco_8+au:chair_1","au:mission_2","au:deco_20","au:storage_9","or:console_4","or:model_2","or:deco_3","au:deco_1","gl:deco_2"],.95,(2,5))
     B=Y+h+20; s.terrace(541,1476,B,12); bx,bw,bh=600,860,176; s.hall(bx,B,bw,bh,t=10,c=36,pitch=215,bays="n",lamps=False,low=5,skirt=0); s.occ[B+bh-30:B+bh+10,bx:bx+bw]=True
