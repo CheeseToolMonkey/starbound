@@ -283,10 +283,10 @@ def bridge():
     for y in(T1,T2,T3): s.terrace(14,500,y)
     trades.bridge_wings(s,Y,T1,T2,T3)
     s.shaft(516,Y,T3,(T1,T2,Y+116)); 
-    # hall of flags, then the bridge itself on top of the bow
+    # hall of flags (six murals: the outer ones hang higher, so the portal does not cover the city in the first), then the bridge itself on top of the bow
     x0,w,h=560,300,96; s.hall(x0,Y,w,h,t=8,c=18,pitch=50,bays="p",lamps=False,skirt=0); s.occ[Y+h-14:Y+h+9,x0:x0+w]=True
     for q in(x0-8,x0+w): m.air(q,Y,8,12,S["dark"]); m.rect(q,Y-1,8,1,S["street"])
-    for i in range(6): s.mid("sflvoyage%d"%(i+1),x0+25+i*50,Y+15,force=True); trades.clearway(s,x0+8+i*50,Y+14,x0+42+i*50,Y+72); s.hang("sflchandelier",x0+25+i*50,Y+h,force=True)
+    for i,q in enumerate((24,18,15,15,18,24)): s.mid("sflvoyage%d"%(i+1),x0+25+i*50,Y+q,force=True); trades.clearway(s,x0+8+i*50,Y+14,x0+42+i*50,Y+q+57); s.hang("sflchandelier",x0+25+i*50,Y+h,force=True)
     for i in range(1,6): m.obj(x0+i*50,Y+5,"sfllight_fire")       # 柱脚的暖光
     for i in range(1,6): s.mid(["mo:deco_12","xp:deco_31","au:deco_14","or:poster_4","mo:deco_13"][i-1],x0+i*50,Y+52,force=True)
     s.scatter(x0+4,x0+w-4,Y,["au:deco_8+au:chair_1","au:mission_2","au:deco_20","au:storage_9","or:console_4","or:model_2","or:deco_3","au:deco_1","gl:deco_2"],.95,(2,5))
