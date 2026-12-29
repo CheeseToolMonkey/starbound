@@ -2,7 +2,7 @@
   "name" : "StarforgedLegacy",
   "friendlyName" : "铸星遗战 (Starforged Legacy)",
   "author" : "Claude",
-  "version" : "0.16.1",
+  "version" : "0.16.2",
   "description" : "星际战争与先驱者之谜。序章到终章的完整主线、晨星号十二城区、十一场舰战、四个结局。使用了 Frackin Universe (sayter 等, CC BY 4.0) 的素材与设定。",
   "requires" : ["FrackinUniverse", "Arcana"]
 }

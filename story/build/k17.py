@@ -94,6 +94,7 @@ def K17():
 def build(out,dump):
     import anchors, landmarks, ark
     s=K17(); m=s.m; anchors.check(m,"K-17",prune=True); landmarks.run(out,dump,{(d,b-a) for _,_,a,b,d in s.lifts})
+    import vignette; vignette.run(m,"sflk17",None,s)
     c=m.save(out,"/dungeons/sfl/k17","sflk17",protected=True); y,B=90,216
     N=lambda t,g,at,n=1,**k:{"spawn":"npc","type":t,"group":g,"at":at,"count":n,"species":["human","human","apex"],**k}
     D=lambda g,at,n=1,**k:{"spawn":"monster","type":"sfldrone","group":g,"at":at,"count":n,"quiet":True,**k}
