@@ -83,6 +83,7 @@ def build(out,dump,world,sky):
         for b in bad: print("  ark",name,*b)
         if key!="dock": m.start(s.W//2 if m.fg[Y-1,s.W//2] and not m.fg[Y:Y+5,s.W//2].any() else x+20,Y+1); 
         S0=[k for k,v in m.ents.items() if ["playerstart"] in v][0]; cell=[S0[0],S0[1]+6]; m.stage(*cell,"sflscene","director",scene="/scripts/sfl/scene_%s.config"%w,cell=cell)
+        import vignette; [print("  ark",name,*b) for b in vignette.run(m,w,key,s) or []]       # 最后一遍：空段和空墙
         s.info=dict(w=w,Y=Y,W=s.W,start=S0,first=first,key=key,sky=(top,hor,light),music=music); st[-1]["s"]=s
     # gates know their targets only after all districts have a size
     for a in st:

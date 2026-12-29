@@ -1,5 +1,6 @@
 """Chapter 1, 灰垩: the sand sea, the Precursor well, the front line. Built with the ark's tools on maps of their own size."""
 import json, numpy as np
+import vignette
 from maplib import Map
 from arch import ARK, RING, PRE, polymask
 from ark import A, X, M_, G as GI
@@ -88,7 +89,7 @@ def huie(out):
     m.stage(110,lz+6,"sflscene","director",scene="/scripts/sfl/scene_huie.config",cell=[110,lz+6]); HU.update(lz=lz); s.goals={"east":(1940,y4+1)}
     if out is None: return s
     ready(s,out)
-    c=m.save(out,"/dungeons/sfl/huie","sflhuie",protected=True); g=G; y1=w1
+    vignette.run(m,"sflhuie",None,s); c=m.save(out,"/dungeons/sfl/huie","sflhuie",protected=True); g=G; y1=w1
     ev=[{"id":"cp","when":{"no":["c1_camp"]},"act":[{"checkpoint":[108,lz+1]}]},{"id":"cp2","when":{"flags":["c1_camp"]},"act":[{"checkpoint":[1072,cy+1]}]},
      *__import__("vision").opening("sflhuie")[1],{"id":"land","when":{"no":["c1_land"],"flags":["v_c1"]},"act":[{"flag":"c1_land"},{"delay":1,"radio":[["none","灰垩。白沙一直铺到天边，风一停，就安静得能听见自己的血在流。"],["colonel","活着落地的，到我这里来报到。"]]},{"delay":3,"spawn":"vehicle","type":"hoverbikekhaki","group":"bike","at":[284,g(284)+4],"quiet":True}]},
      {"id":"bike","when":{"flags":["c1_land"]},"act":[{"delay":2,"spawn":"vehicle","type":"hoverbikegreen","group":"bike2","at":[292,g(292)+4],"quiet":True}]},
@@ -145,7 +146,7 @@ def dig(out):
     m.stage(38,395,"sflscene","director",scene="/scripts/sfl/scene_dig.config",cell=[38,395]); s.goals={}
     if out is None: return s
     ready(s,out)
-    c=m.save(out,"/dungeons/sfl/dig","sfldig",protected=True)
+    vignette.run(m,"sfldig",None,s); c=m.save(out,"/dungeons/sfl/dig","sfldig",protected=True)
     ev=[{"id":"cp","act":[{"checkpoint":[38,391]}]},{"id":"in","when":{"no":["c1_dig"]},"act":[{"flag":"c1_dig"},{"delay":1,"radio":[["yiluo","我这边只能听见你的脚步声，和……不对，那不是回声。"],["none","井壁不是石头。它是温的。"]]}]},
      {"id":"g1","when":{"enter":[164,276,186,300]},"act":[{"checkpoint":[172,281]},S("sflredrifle","g1",[250,283],2,step=[8,0]),S("sflredblade","g1",[330,283])]},
      {"id":"g2","when":{"enter":[424,156,452,176]},"act":[{"checkpoint":[428,161]},S("sflredheavy","g2",[290,163]),S("sflredrifle","g2",[310,163],2,step=[8,0])]},
@@ -179,7 +180,7 @@ def front(out):
     m.stage(136,F+6,"sflscene","director",scene="/scripts/sfl/scene_front.config",cell=[136,F+6]); s.goals={"east":(850,G(850)+1),"roof":(140,F+16)}
     if out is None: return s
     ready(s,out)
-    c=m.save(out,"/dungeons/sfl/front","sflfront",protected=False)
+    vignette.run(m,"sflfront",None,s); c=m.save(out,"/dungeons/sfl/front","sflfront",protected=False)
     E=lambda t,g,x,n=1,**k:S(t,g,[x,G(x)+4],n,step=[7,1],keep=True,params={"scriptConfig":{"advance":314}},**k)
     ev=[{"id":"cp","act":[{"checkpoint":[136,F+1]}]},{"id":"in","when":{"no":["c1_walker"]},"act":[{"flag":"c1_front"},{"delay":1,"radio":[["colonel","你回来了！进来说话，把那个罐子收好。"]]},{"spawn":"npc","type":"sflallyrifle","group":"ally","at":[290,F],"count":3,"step":[12,0],"species":["human","glitch","apex"],"quiet":True,"keep":True}]},
      {"id":"w1","when":{"flags":["c1_ready"],"no":["c1_walker"]},"act":[{"objective":"守住战壕：第一波"},{"radio":[["none","天黑得很快。白沙开始发光，像有人在地下点灯。"]]},E("sflredrifle","w1",490,3,delay=6),E("sflredblade","w1",520,2,delay=10),M("sfldrone","w1",[390,F+28],3,step=[8,2],delay=16,keep=True),E("sflredrifle","w1",510,3,delay=22)]},

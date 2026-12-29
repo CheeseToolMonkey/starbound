@@ -125,6 +125,7 @@ class Level(Town):
         if s.first: s.ev.insert(1,{"id":"hello","when":{"no":["see_"+s.world],**({"flags":[seen]} if seen else {})},"act":[{"flag":"see_"+s.world},{"delay":1.2,"radio":s.first}]})
         s.ev[1:1]=pic
         dump({"events":s.ev,"targets":s.targets,"spawners":s.spawners},out,"/scripts/sfl/scene_%s.config"%s.world)
+        import vignette; bad=vignette.run(m,s.world,s.place,s,s.ev) or (); [print("  !",s.name,*b) for b in bad]
         c=m.save(out,"/dungeons/sfl/"+s.world,s.world,protected=kw.pop("protected",True)); top,hor=colors; b=s.world+"b"
         dump({"name":b,"friendlyName":s.name,"airless":False,"mainBlock":getattr(s,"top","exousia_tile21"),"subBlocks":[],"parallax":parallax,"spawnProfile":{"groups":[],"monsterParameters":{}},"statusEffects":[],"hueShiftOptions":[0]},out,"/biomes/surface/%s.biome"%b)
         z=sky(top,light=light)
