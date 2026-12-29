@@ -286,7 +286,8 @@ def bridge():
     # hall of flags, then the bridge itself on top of the bow
     x0,w,h=560,300,96; s.hall(x0,Y,w,h,t=8,c=18,pitch=50,bays="p",lamps=False,skirt=0); s.occ[Y+h-14:Y+h+9,x0:x0+w]=True
     for q in(x0-8,x0+w): m.air(q,Y,8,12,S["dark"]); m.rect(q,Y-1,8,1,S["street"])
-    for i in range(6): s.mid("au:deco_14" if i%2 else "au:deco_17",x0+25+i*50,Y+40,force=True); s.hang("sflchandelier",x0+25+i*50,Y+h,force=True)
+    for i in range(6): s.mid("sflvoyage%d"%(i+1),x0+25+i*50,Y+15,force=True); trades.clearway(s,x0+8+i*50,Y+14,x0+42+i*50,Y+72); s.hang("sflchandelier",x0+25+i*50,Y+h,force=True)
+    for i in range(1,6): m.obj(x0+i*50,Y+5,"sfllight_fire")       # 柱脚的暖光
     for i in range(1,6): s.mid(["mo:deco_12","xp:deco_31","au:deco_14","or:poster_4","mo:deco_13"][i-1],x0+i*50,Y+52,force=True)
     s.scatter(x0+4,x0+w-4,Y,["au:deco_8+au:chair_1","au:mission_2","au:deco_20","au:storage_9","or:console_4","or:model_2","or:deco_3","au:deco_1","gl:deco_2"],.95,(2,5))
     B=Y+h+20; s.terrace(541,1476,B,12); bx,bw,bh=600,860,176; s.hall(bx,B,bw,bh,t=10,c=36,pitch=215,bays="n",lamps=False,low=5,skirt=0); s.occ[B+bh-30:B+bh+10,bx:bx+bw]=True
