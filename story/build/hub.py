@@ -81,7 +81,7 @@ def build(out,dump,world,sky):
     for i,(key,name,text,top,hor,light,music,glow,folk,shops,lines,first) in enumerate(D):
         s=ms.D[key](); w=WORLD[key]; Y=s.levels[0]; m=s.m; ms.below(s); s.link(); [print("  no room for",n) for n in interiors.feature(s)]
         # portal
-        x=spot(s,want={"dock":1050,"bridge":540,"forge":585}.get(key)); assert x,key+": no room for the portal"
+        x=spot(s,want={"dock":1050,"bridge":540,"forge":585,"engine":632}.get(key)); assert x,key+": no room for the portal"
         big=things(m); s.clear(x+2,Y,32,31); [print("  portal took",key,q) for q in sorted(big-things(m))]; s.mid("sflportal",x+18,Y,uid="ark_portal",force=True,reuse=True,portal=i); s.block(x+2,Y,32,31); st.append({"name":name,"text":text,"world":w,"at":[x+20,Y+3]})
         # 舱门在主街上，不在街的尽头：从船尾走到船头只走每个区中间的一段，外翼从同一条街接着走就能到
         gl=[None,None]
@@ -91,6 +91,7 @@ def build(out,dump,world,sky):
             gx=gateway(s,GATES[key][side],[(x-2,x+38)],nb[1]); gl[side]=gx
             s.put("sflhatch",gx,Y,force=True,uid="ark_gate_%s"%("lr"[side]),reuse=True,warp=("L" if side else "R",WORLD[nb[0]]),label=("往船头：%s" if side else "往船尾：%s")%nb[1])
             m.rect(edge,Y,10,12,s.s["mass"])           # 街尽头原来的门洞封死
+        import street; print("  street",key,*street.run(s,key,gl,x),sep=" | ")       # 大件、铺面、半层廊
         print("  first steps taken off",key,hop(s,gl[0] or 14,gl[1] or s.W-14))
         import own; got=own.signatures(s,key,once=key in own.ONCE); print("  set",key,got)
         # residents
@@ -99,7 +100,7 @@ def build(out,dump,world,sky):
             if t=="villager" or t in USED: continue
             USED.add(t); n="sflg%s%d"%(key,len(G)); G.append((n,sp)); resident(out,dump,n,t,lines)
             if len(G)==2: break
-        pairs(s,key); crowd(s,(T+G[:1])*2+G[1:] if G else T,NPC); lights(s,glow,26 if key in("cathedral","archive") else 34)
+        pairs(s,key); crowd(s,(T+G[:1])*2+G[1:] if G else T,NPC-sum(q[6] for q in getattr(s,'shopsites',()))); lights(s,glow,26 if key in("cathedral","archive") else 34)
         q=[h for h in places(s) if h[1]==Y]; q=sorted(q,key=lambda h:abs(h[0]-x))
         for (t,sp),h in zip(shops,q[1:]): s.folk(h[0]+h[2]//2,Y,t,sp)
         bad=anchors.check(m,name,prune=True,quiet=True)
@@ -112,6 +113,7 @@ def build(out,dump,world,sky):
         S0=[k for k,v in m.ents.items() if ["playerstart"] in v][0]; cell=[S0[0],S0[1]+6]; m.stage(*cell,"sflscene","director",scene="/scripts/sfl/scene_%s.config"%w,cell=cell)
         import vignette; [print("  ark",name,*b) for b in vignette.run(m,w,key,s) or []]       # 最后一遍：空段和空墙
         for f,*q in m.__dict__.get("after",()): f(m,*q)
+        import shops; [print("  shop",name,*b) for b in shops.run(s,key,out,dump)]       # 柜台和店员，放在所有换款之后
         s.info=dict(w=w,Y=Y,W=s.W,gates=gl,start=S0,first=first,key=key,sky=(top,hor,light),music=music); st[-1]["s"]=s
     # gates know their targets only after all districts have a size
     for a in st:
@@ -140,7 +142,7 @@ def build(out,dump,world,sky):
         if not space: z["skyType"]="atmospheric"; z["surfaceLevel"]=60; z["spaceLevel"]=4000; z["skyColoring"].update({t+"Colors":[list(top),list(hor)] for t in("morning","day","evening","night")})
         world(q["w"],[s.W,s.H],s.H,z,q["music"],c,80,threat=1,biome="sflin"+q["key"],light=[int(lt*.62)]*3,inst={"beamUpRule":"Anywhere","worldProperties":{"nonCombat":True}})
         LIFTS.update((d,b-a) for _,_,a,b,d in s.lifts)
-    chap.maps(out,dump,world,sky); import landmarks; landmarks.run(out,dump,LIFTS)
+    dump(shops.LIST,out,"/objects/sfl/shops/list.config"); chap.maps(out,dump,world,sky); import landmarks; landmarks.run(out,dump,LIFTS)
     dump(links(),out,"/scripts/sfl/links.config")
     dump({"stations":st},out,"/interface/sfl/stations.config")
 LIFTS=set(); USED=set()   # USED: Arcana townsfolk already living in another district

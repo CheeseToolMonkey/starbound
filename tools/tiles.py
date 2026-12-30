@@ -133,7 +133,7 @@ def obj(name):
     for l in L:
         i=l.get("image")
         if not i: continue
-        i=re.sub(r"<(frame|variant)>","1",i); i=re.sub(r"<color>","default",i); i=re.sub(r"<[^>]+>","",i); fn,_,fr=i.partition(":"); g=rel(f,r,fn); fr=fr.split("?")[0]
+        i=re.sub(r"<(frame|variant)>","1",i); i=re.sub(r"<color>","default",i); i=re.sub(r"<[^>]+>","",i); fn,_,fr=i.partition(":"); g=rel(f,r,fn); cr=re.search(r"\?crop=(\d+);(\d+);(\d+);(\d+)",fr); fr=fr.split("?")[0]
         if not g: continue
         a=img(g); ff=g[:-4]+".frames"; ff=ff if os.path.exists(ff) else os.path.dirname(g)+"/default.frames"
         if os.path.exists(ff):
@@ -144,6 +144,7 @@ def obj(name):
                 else: Y,X=0,0
                 a=a[Y*h:(Y+1)*h,X*w:(X+1)*w]
             except Exception: pass
+        if cr: c0,r0,c1,r1=map(int,cr.groups()); a=a[a.shape[0]-r1:a.shape[0]-r0,c0:c1]      # 大图按高度切开放，y 从底边算
         ims.append(a)
     if not ims: return None
     h=max(a.shape[0] for a in ims); w=max(a.shape[1] for a in ims); c2=np.zeros((h,w,4),np.uint8)
@@ -157,7 +158,7 @@ def draw(bg,fg,names,objs,box,sky=(8,8,18),scale=1.0,fn=None):
         if n and mat(n) and mat(n).kind not in("platform","none"): solid|=fg==i
     layer(C,bg,names,box,.55,solid)
     for x,y,n in objs:
-        if not(x0-20<x<x1+20 and y0-20<y<y1+20): continue
+        if not(x0-120<x<x1+20 and y0-70<y<y1+20): continue
         o=obj(n)
         if o: a,ox,oy,_=o; blit(C,a,(x-x0)*8+ox,(y1-y)*8-oy-a.shape[0])
     layer(C,fg,names,box)

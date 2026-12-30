@@ -18,16 +18,12 @@ def finish(s,kind="warm"):
     below(s); s.link(); import interiors; [print("  no room for",n) for n in interiors.feature(s)]; return anchors.check(s.m,s.name,prune=True)
 def homes():
     W,H=1500,400; s=Town("homes",W,H,CREAM,31); S=s.s; m=s.m; Y0=46
-    s.hull(Y0,372); s.levels=[Y0]; street=["mi:metroBench","or:deco_11","or:deco_12","mi:vendingMachine_1+mi:vendingMachine_4","xp:deco_27","xp:deco_28","mi:urbanTallPlant_1+mi:metroBench","xp:deco_22","gi:deco_2","ro:deco_5+ro:deco_5","mi:newsStand" if 0 else "au:storage_2","xo:light_1","ro:light_4","sp:deco_1"]
-    pool=["home","homecity|kitchen","homeblue","studio","home|kitchen","homelunar","homesand","homecity","library","cafe","homecity|homecity","homeblue|kitchen"]
-    ground=["cafe","grocer","florist","laundry","clinic","pets","boutique","noodle","class","records","office"]
+    s.hull(Y0,372); s.levels=[Y0]
     T1,T2=Y0+66,Y0+132
     for a,b,y in((14,470,T1),(1030,W-14,T1),(14,330,T2),(1170,W-14,T2),(560,940,T1)): s.terrace(a,b,y)
     s.shaft(478,Y0,T2,(T1,)); s.shaft(1000,Y0,T2,(T1,))
-    st=[CREAM,BRICK,SLATE,WOOD,WHITE]; kw=dict(styles=st,props=street,fh=(10,11),roofs=("flat","gable","gable","flat"))
-    s.street_rooms(20,470,Y0,ground+pool,floors=(4,6),**kw); s.street_rooms(1030,W-20,Y0,ground+pool,floors=(4,6),**kw); s.street_rooms(560,940,Y0,ground,floors=(2,4),**dict(kw,keep=((690,810),)))
-    for a,b in((20,464),(1036,W-20)): s.street_rooms(a,b,T1,pool,floors=(3,6),**kw)
-    s.street_rooms(20,326,T2,pool,floors=(4,7),**kw); s.street_rooms(1174,W-20,T2,pool,floors=(4,7),**kw)
+    import dwell; dwell.district(s,Y0,T1,T2,(CREAM,BRICK,SLATE,WOOD,WHITE,BARN))
+    s.put("sflstreet04",703,Y0,force=True); s.block(702,Y0,27,19); trades.clearway(s,701,Y0,729,Y0+19); s.scatter(773,800,Y0,["clothingrack","mannequin","sfld_homes_cabl"],.99,(1,2))
     s.skyline(14,W-14,Y0,120,250,[E_+"21",AU+"6",E_+"17"],[E_+"28",E_+"28",AU+"12"],lit=.5)
     s.ends(Y0); return s
 
@@ -55,9 +51,7 @@ def market():
     T=[Y+58,Y+112,Y+168]; 
     for y,sp in zip(T,(((14,640),(940,W-14)),((14,520),(1060,W-14)),((14,360),(1220,W-14)))): [s.terrace(a,b,y,7) for a,b in sp]
     s.shaft(536,Y,T[1],(T[0],)); s.shaft(1036-22,Y,T[1],(T[0],)); s.shaft(366,T[1],T[2],()); s.shaft(1194,T[1],T[2],())
-    shops=["cafe","bar","noodle","records","grocer","boutique","spice","cloth","potion","arms","gadget","florist","arcade","tea","pets"]
-    st=[DARK,PINK,WOOD,SAND,PINK,DARK]; kw=dict(styles=st,fh=(9,11),widths=(24,46),gap=(7,14),props=["lu:deco_9","as:deco_3","as:deco_4","ru:deco_11","ru:deco_12","mi:vendingMachine_2","mi:vendingMachine_3","mi:cafeVendor","lu:chair_3","lu:light_3","cy:deco_1","cy:deco_2","nt:stall_1","st:deco_6","gi:deco_3"],roofs=("flat","flat","pagoda","step"))
-    s.street_rooms(20,530,Y,shops,floors=(2,4),**kw); s.street_rooms(1042,W-20,Y,shops,floors=(2,4),**kw); trades.market_up(s,Y,T)
+    import bazaar; bazaar.street(s,Y,(DARK,PINK,WOOD,SAND,SEA,WHITE)); trades.market_up(s,Y,T)
     s.person(700,Y,'siya',uid='sfl_siya',dialogId='siya_ms'); s.block(610,Y,380,76); s.avoid=[(608,992)]
     # 夜市中段，照 Codex 的剖面手工搭：主路 46，艇顶和桥 90，修理台 68
     wood=dict(s.s,plat=P_+"kuromatsuPlatform",edge=LU+"8"); old=s.s; s.s=wood
@@ -244,9 +238,9 @@ def academy():
     trades.academy_wings(s,Y,T1,T2,T3)
     s.shaft(446,Y,T3,(T1,T2)); s.shaft(1132,Y,T3,(T1,T2))
     # the great library tower on the left of the quad, the ward tower on the right, the observatory between them
-    for x,st,K1,rf in((520,SEA,["library|library","stacks|stacks","library|scribe","stacks|library","library|class","stacks|stacks","library|office","library|library","stacks|class"],"dome"),(1000,LEAF,["clinic|clinic|clinic","lab|lab|clinic","clinic|clinic|clinic","lab|clinic|lab","clinic|green|clinic","clinic|clinic|lab","lab|lab|clinic","clinic|green|clinic","green|green|green"],"dome")): s.house(x,Y,92,K1,13,st,rf,up=0)
+    import campus; campus.readwell(s,520,Y,SEA); campus.sanatorium(s,1000,Y,LEAF)
     s.terrace(650,960,Y+88,10); y=Y+88
-    s.house(676,y,52,["class|class","lab|lab","control|control"],12,WHITE,"dome"); s.house(884,y,52,["sealab|sealab","lab|class","server|server"],12,WHITE,"dome")
+    campus.lecture(s,678,y,WHITE); campus.sealab(s,876,y,SEA)
     r=46; c=806; s.ring(c,y+60,r,r+6,O_+"10"); s.ring(c,y+60,r+2,r+3,O_+"13"); s.ring(c,y+60,0,r,O_+"9"); [s.pin("mi:mapHologram",c+q,y+70+(q%7)*3) for q in(-24,-8,8,24)]; s.mid("sflglobe",c,y,force=True)
     for q in(-44,30): m.rect(c+q,y,6,24,O_+"7","bg"); 
     s.scatter(735,880,y,["as:telescope_1","or:console_1","or:chair_2","or:server_2","or:model_2","or:console_4"],.9,(1,4))

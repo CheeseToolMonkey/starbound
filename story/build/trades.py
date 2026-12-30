@@ -169,6 +169,14 @@ def racks(s, x, y, w, levels, gap, items, at=(), posts=12, k="frame", board=None
     bay(s, x, y, w, levels * gap)
 
 
+def great(s, n, cx, y, w, h, glows=()):
+    """两座巨构：整图按高度切三段，落在同一根中线上。glows = 发光点，相对底边中点。人从前面走过，脚下和炉口留空"""
+    from landmarks import slices
+    for i, (a, b) in enumerate(slices(h * 8)): s.m.obj(cx - w // 2, y + a, n + ("_%d" % (i + 1) if i else ""), "right")
+    for k, dx, dy in glows: s.m.obj(cx + dx, y + dy, k, "right")
+    s.block(cx - w // 2, y, w, h); clearway(s, cx - w // 2 - 2, y, cx + w // 2 + 2, y + h); keep(s, cx - w // 2 - 2, cx + w // 2 + 2)
+
+
 # ---- 铸造坊
 def machine(s, n, cx, y, w=32, h=28, d="right"):
     """大机器按画板落位，不看图里画了多少，换成品图时位置不变"""
@@ -187,12 +195,13 @@ def forge(s, Y):
     # 楼板和井道是红砖，设备一律用冷灰的钢：吊轨、管道、料仓和成品板才分得清，也衬得出铁水
     brick = s.s; s.s = dict(s.s, frame="workshop_tile2", rib="workshop_tile10", edge="steelblades_tile6", post="workshop_tile6", trim2="steelblades_tile6")
     # ---- 下层：主炉
-    c = 752; machine(s, "sflcrucible", c, Y, 46, 60)
-    pipe(s, [(c + 34, Y + 40), (c + 34, Y + 74), (c + 58, Y + 74), (c + 58, H - 70)], 5)                  # 排烟管，绕开炉子
+    c = 752; great(s, "sflgreatkiln", c, Y, 112, 168, [("sflkilnglow", q, h) for q, h in ((0, 9), (-9, 11), (2, 36), (0, 75), (-20, 118), (18, 150))])
+    for q, w, y0 in ((c - 26, 9, 160), (c, 13, 162), (c + 26, 9, 160)):                                      # 三根烟道，从炉顶接到穹顶
+        B(s, q - w // 2, Y + y0, w, H - 74 - Y - y0, "rib"); B(s, q, Y + y0, 1, H - 74 - Y - y0, "line"); [B(s, q - w // 2 - 1, v, w + 2, 3, "frame") for v in range(Y + y0 + 14, H - 80, 26)]; B(s, q - w // 2 - 2, H - 76, w + 4, 4, "trim2")
     B(s, 610, Y + 4, 90, 1, "line"); B(s, 610, Y + 2, 90, 2, "rib"); [B(s, q, Y, 2, 3, "frame") for q in range(612, 700, 11)]                  # 左边：水冷流槽
-    B(s, 792, Y + 5, 400, 2, "rib"); B(s, 792, Y + 7, 400, 1, "line"); [B(s, q, Y, 2, 5, "frame") for q in range(796, 1190, 13)]      # 右边：一条辊道串起四台机器
+    B(s, 802, Y + 5, 390, 2, "rib"); B(s, 802, Y + 7, 390, 1, "line"); [B(s, q, Y, 2, 5, "frame") for q in range(812, 1190, 13)]      # 右边：一条辊道串起四台机器
     for n, x in (("sflrollmill", 872), ("sflcoolbath", 978), ("sflplatescan", 1094)): machine(s, n, x, Y)
-    crane(s, 800, 1300, Y + 50, ((846, 10, 18, 2), (926, 22, 0, 0), (1036, 8, 26, 2), (1180, 24, 22, 5)))
+    crane(s, 816, 1300, Y + 50, ((846, 10, 18, 2), (926, 22, 0, 0), (1036, 8, 26, 2), (1180, 24, 22, 5)))
     for x in (924, 1038): plates(s, x - 6, Y + 8, 12, 5)
     plates(s, 1136, Y + 6, 30, 9); plates(s, 1176, Y + 6, 24, 14); plates(s, 1212, Y + 2, 34, 6)
     row(s, Y, [("wo:container_12", 1236), ("wo:deco_16", 1160), ("wo:deco_12", 1204), ("sflx_forge_ingots", 1268), ("wo:console_2", 1126)])
@@ -209,7 +218,7 @@ def forge(s, Y):
     row(s, Y, [("lavatanklarge", 124), ("wo:deco_17", 146), ("auto:coalgenerator_1", 172), ("sb:deco_6", 200), ("wo:deco_5", 228)]); bay(s, 110, Y, 120, 26)
     # ---- 中层：电弧炉在井的左沿，液压机在右沿
     machine(s, "sflarcvat", 604, M)
-    s.beam(622, M + 6, 700, M - 26, 4, G(s, "rib")); s.beam(622, M + 7, 700, M - 25, 1, G(s, "line")); hopper(s, 716, M - 44, 20, 16)          # 溜槽把钢水引到主炉上方
+    s.beam(622, M + 6, 700, M - 26, 4, G(s, "rib")); s.beam(622, M + 7, 700, M - 25, 1, G(s, "line"))          # 溜槽把钢水引到主炉炉腰
     for x, y in ((566, M + 34), (548, M + 40), (530, M + 46)): B(s, x, y, 60 if x == 530 else 34, 1, "trim2")                           # 三相电缆
     s.oct(520, M, 26, 40, 4, G(s, "frame"), fg=False); [B(s, 524, M + 6 + i * 8, 18, 5, "dark") or B(s, 526 + i * 3, M + 8 + i * 8, 6, 1, "line") for i in range(4)]
     for i, (x, w, h) in enumerate(((306, 26, 40), (340, 22, 54), (370, 28, 34), (406, 20, 48))): hopper(s, x + w // 2, M, w, h)                   # 合金料仓，高低不一
@@ -311,15 +320,23 @@ def engine(s, Y):
     W, H, m = s.W, s.H, s.m; T1, T2, T3 = Y + 76, Y + 160, Y + 240; C = 750
     # 左翼只有两层高厅，右翼四层，都通井道
     s.terrace(14, 300, T2, 10); s.terrace(1200, W - 14, T1); s.terrace(1200, W - 14, T2); s.terrace(1290, W - 14, T3); s.bridge(1186, 1290, T3)
-    s.terrace(370, 700, T1, 10); s.terrace(800, 1130, T1, 10); s.terrace(470, 700, T2 + 14, 10); s.terrace(800, 1030, T2 + 14, 10); s.bridge(700, 800, T1); s.bridge(700, 800, T2 + 14)
+    s.terrace(370, 688, T1, 10); s.terrace(812, 1130, T1, 10); s.terrace(470, 700, T2 + 14, 10); s.terrace(800, 1030, T2 + 14, 10); s.bridge(688, 812, T1); s.bridge(700, 800, T2 + 14)
     s.shaft(316, Y, T2, (T1,)); s.shaft(1164, Y, T3, (T1, T2)); s.bridge(341, 370, T1); s.bridge(1130, 1161, T1); s.bridge(341, 470, T2, False); s.bridge(1030, 1161, T2, False); s.flight(455, T2, 14, 1); s.flight(1044, T2, 14, -1)
-    # 主汇流柱：十二座堆的能量都并到中间这一根
-    B(s, C - 20, Y, 40, 300, "rib"); B(s, C - 15, Y, 30, 300, "dark"); B(s, C - 4, Y + 4, 8, 290, "line"); B(s, C - 1, Y + 4, 2, 290, "exousia_tile28")
-    for i, y in enumerate(range(Y + 26, Y + 290, 34)): w = 30 - (i % 3) * 5; B(s, C - w, y, 2 * w, 5, "frame"); B(s, C - w, y + 2, 2 * w, 1, "edge")
+    # 主堆：十二座环堆的能量都并到中间这一座，堆顶三股导管接上去
+    B(s, C - 50, Y, 100, 26, "back"); B(s, C - 50, Y + 26, 100, 1, "trim2"); [m_light(s, C + q, Y + 7, "cool") for q in (-38, -14, 14, 38)]      # 基座的缝里看得见墙，不漏远景；脚下照亮
+    great(s, "sflheartcore", C, Y, 112, 176, [("sflcoreglow", q, h) for q, h in ((0, 23), (0, 50), (0, 76), (-8, 114), (0, 122), (9, 130))])
+    for q, w in ((C - 22, 9), (C, 15), (C + 22, 9)):
+        B(s, q - w // 2, Y + 170, w, 134, "rib"); B(s, q - 1, Y + 170, 3, 134, "line"); [B(s, q - w // 2 - 1, v, w + 2, 4, "frame") for v in range(Y + 194, Y + 300, 30)]
+    for y in (Y + 206, Y + 262): B(s, C - 34, y, 68, 5, "frame"); B(s, C - 34, y + 2, 68, 1, "edge")
+    for d in (-1, 1):                                                                                        # 两边楼板的收边：斜撑托住板头，板头立一根灯柱
+        a = C + 62 * d; s.beam(a, T1 - 11, a - 9 * d + (18 * d), T1 - 30, 3, G(s, "frame")); B(s, a + (0 if d > 0 else -2), T1, 2, 12, "frame"); B(s, a + (0 if d > 0 else -2), T1 + 10, 2, 2, "line"); m.obj(a, T1 + 13, "sfllight_fire")
+    V = Y + 108                                                                                              # 观景桥：正对堆芯。左边一部小升降井停三层，右边一架长梯
+    s.shaft(645, T1, T2 + 14, (V,)); s.bridge(671, 838, V); s.bridge(700, 800, V, True); rungs(s, 830, T1, V); [s.beam(q, V - 2, r, V - 16, 2, G(s, "frame")) for q, r in ((690, 672), (810, 828))]
+    row(s, V, [("as:telescope_1", 684), ("mi:metroBench", 676), ("mi:metroBench", 820)]); m.obj(676, V + 6, "sfllight_cool"); m.obj(824, V + 6, "sfllight_cool"); clearway(s, 690, V, 812, V + 30)
     for y, xs in ((Y, (410, 540, 960, 1090)), (T1, (440, 600, 880, 1060)), (T2 + 14, (520, 650, 850, 980))):
         for i, x in enumerate(xs):
             s.mid("sflreactor", x, y, force=True); clearway(s, x - 34, y, x + 34, y + 40); y == Y and keep(s, x - 36, x + 36); d = 1 if x < C else -1; o = 74 if y == T2 + 14 else 64 if i in (0, 3) else 58
-            pipe(s, [(x, y + 58), (x, y + o - 2 + 4), (C - 22 * d, y + o + 2)] if 0 else [(x - 2, y + 60), (x - 2, y + o)] + [(C - 24 * d, y + o)], 4)
+            pipe(s, [(x, y + 58), (x, y + o - 2 + 4), (C - 22 * d, y + o + 2)] if 0 else [(x - 2, y + 60), (x - 2, y + o)] + [(C - (50 if y < T2 else 30) * d, y + o)], 4)
         row(s, y, [("wo:deco_2" if 0 else "sb:deco_6", xs[0] + 66), ("wo:deco_16", xs[2] + 56)])
     # 左下：三座冷却塔，前面一条巡检走道
     for x, w, h, g in ((60, 52, 96, "line"), (142, 40, 122, None), (228, 62, 84, "exousia_tile28")): vessel(s, x, Y, w, h, 9, g)
@@ -391,6 +408,9 @@ def dock_wings(s, Y, T1, T2, T3):
 
 
 # ---- 夜市：摊子、备餐、冷库
+WARES = {"marketstall1": "greens", "marketstall2": "fruit", "marketstall3": "grain", "as:deco_3": "wok", "ru:deco_12": "potter", "nt:stall_1": "potions", "nt:stall_2": "herbs", "as:deco_4": "yarn", "lu:deco_9": "tea", "ru:deco_11": "curios", "sflx_market_tank": "tackle"}      # 摊上的主货 -> 货单
+
+
 def stall(s, x, y, w, sign, goods, c=("lunar_tile14", "lunar_tile1"), loft=True):
     """一个摊：柜台后面是货，头上是条纹篷，再上面一间放货的小阁楼"""
     B(s, x, y, w, 9, "back"); B(s, x, y, w, 3, "skirt"); [B(s, q, y, 1, 13, "post") for q in (x, x + w - 1)]
@@ -401,7 +421,8 @@ def stall(s, x, y, w, sign, goods, c=("lunar_tile14", "lunar_tile1"), loft=True)
     q = x + 1
     for n in goods:
         v = s.put(n, q, y); q += v + 1
-    s.lamp("sfld_market_hang", x + w // 2, y + 9) if 0 else m_light(s, x + w // 2, y + 7); bay(s, x, y, w, 12)
+    s.lamp("sfld_market_hang", x + w // 2, y + 9) if 0 else m_light(s, x + w // 2, y + 7); bay(s, x, y, w, 12); th = WARES.get(goods[0])
+    if th: import shops; from town import full; shops.site(s, th, x - 1, x + w + 1, y, y, "^" + full(goods[0]) + "$", False)
 
 
 def m_light(s, x, y, k="warm"): s.m.obj(int(x), int(y), "sfllight_" + k)
@@ -413,7 +434,7 @@ def hoods(s, x, y, w, things, duct):
     B(s, x, duct, w, 6, "rib"); B(s, x, duct + 2, w, 1, "line")
     for a in range(x + 4, x + w - 18, 24): s.poly([(a, y + 9), (a + 18, y + 9), (a + 12, y + 17), (a + 6, y + 17)], G(s, "frame"), fg=False); B(s, a, y + 8, 19, 1, "trim2"); B(s, a + 7, y + 17, 5, duct - y - 17, "rib"); m_light(s, a + 9, y + 7)
     while q < x + w - 6: v = s.put(things[i % len(things)], q, y); i += 1; q += v + 2 + int(s.rng.integers(0, 4))
-    bay(s, x, y, w, 14)
+    bay(s, x, y, w, 14); s.__dict__.setdefault("kitchens", []).append((x - 2, y - 1, x + w + 2, y + 16))      # 后厨，不对外卖
 
 
 def market_up(s, Y, T):
@@ -530,6 +551,7 @@ def races(s, Y, B7):
             if nm == "hylotl":
                 teahall(s, L + 4, Y, 62, 16, [("lu:crafting_1", L + 14), ("sflx_races_hylotl", L + 30), ("lu:deco_9", L + 48), ("zenteatray", L + 58)]); teahall(s, L + 88, Y, 50, 22, [("lu:deco_10", L + 96), ("lu:deco_1", L + 108), ("lu:deco_10", L + 120), ("lu:deco_15", L + 131)])
                 teahall(s, L + 10, y1, 118, 18, [("lu:chair_1", L + 18), ("lu:table_1", L + 23), ("lu:chair_1", L + 28), ("hylotlshojiscreen", L + 42), ("lu:chair_1", L + 56), ("lu:table_1", L + 61), ("teapot1", L + 70), ("lu:deco_4", L + 86), ("lu:chair_1", L + 102), ("lu:table_1", L + 108)])
+                import shops; shops.site(s, "teahouse", L + 8, L + 130, y1, y1 + 3, "lunar_deco_4 lunar_table")
                 teahall(s, L + 44, y2, 44, 24, [("hylotlclassicgong", L + 66), ("lu:deco_3", L + 52), ("lu:deco_3", L + 80)]); row(s, y2, [("lu:light_3", L + 30), ("lu:deco_4", L + 102)])
             elif nm == "floran":
                 import ms; ms.bigtree(s, L + 78, Y - 3, 70, ms.GREENS, "studio_tile8", 7)
@@ -551,6 +573,7 @@ def races(s, Y, B7):
             elif nm == "novakid":
                 saloon(s, L + 6, Y, 78, 26, [("frontierfurnace", L + 16), ("sp:storage_1", L + 32), ("steamboiler3", L + 48), ("toolshelf", L + 64), ("fuwoodbarrels", L + 76)]); row(s, Y, [("frontierwindmill", L + 128), ("fuhaystackwheelbarrow", L + 116)])
                 saloon(s, L + 10, y1, 104, 30, [("saloonpiano", L + 22), ("sp:light_1" if 0 else "fuwoodbarrels", L + 36), ("woodstool", L + 48), ("sp:deco_7", L + 60), ("woodstool", L + 72), ("sflx_races_novakid", L + 92)], False)
+                import shops; shops.site(s, "saloon", L + 8, L + 118, y1, y1 + 3, "fuwoodbarrels sflx_races_novakid")
                 saloon(s, L + 46, y2, 48, 20, [("sp:deco_2", L + 56), ("sp:deco_2", L + 84), ("steamclock", L + 70)], False)
             else:
                 dome(s, L, Y, 74, [("wo:deco_9" if 0 else "or:model_1", L + 14), ("or:deco_6", L + 30), ("or:console_4", L + 44), ("or:storage_7", L + 58)]); dome(s, L + 86, Y, 52, [("or:deco_18", L + 112), ("or:storage_12", L + 98), ("or:deco_1", L + 124)], False)
