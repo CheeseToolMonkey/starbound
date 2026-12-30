@@ -37,10 +37,10 @@ def cinema(T, x, y, st, flip):
     """放映厅：座位一排比一排高，银幕占满一面墙；门厅楼上是放映间，从最后一排的后门进去"""
     L = Shop(T, x, y, 70, st, flip); e = 30; L.wall(0, 0, e); L.wall(68, 0, e); L.floor(0, 70, e + 2); L.plain(2, 68, 0, e, low=2); L.door(0, 0); L.door(68, 0)
     L.wall(20, 6, 15); L.bg(20, 0, 2, 6, "shell"); L.floor(2, 22, 15); L.wall(20, 21, e); L.door(20, 15)
-    L.fill(2, 20, 0, 13, "sc:storage_6 sfld_market_table mi:vendingMachine_3", "hylotlmovieposter2 hylotlmovieposter3"); L.fill(2, 20, 15, 13, "ne:deco_4 tvstation sc:deco_5 sfld_market_seat", "bunkerpanel1")
+    L.counter(11, 0, "sfld_market_desk2", "snackbar", 6); L.fill(2, 11, 0, 13, "mi:vendingMachine_3", "hylotlmovieposter2 hylotlmovieposter3"); L.fill(2, 20, 15, 13, "ne:deco_4 tvstation sc:deco_5 sfld_market_seat", "bunkerpanel1")
     for i in range(5): a = 46 - i * 6; L.deck(a - 6, a, 3 * (i + 1)) ; L.put(a - 6, a, 3 * (i + 1), "sc:chair_1 sc:chair_1" if i % 2 else "sc:chair_1"); L.bg(a - 6, 0, 6, 3 * i + 1, "skirt")
     L.win(50, 9, 16, 12); L.T.pin("mi:neonSign_2", L.X(58), y + 13, force=True); L.put(48, 67, 0, "sc:deco_1 sfld_market_div sc:deco_1"); L.light(57, 15, "cool"); L.light(34, 24, "cool"); L.light(44, 6); L.spot(24, 34, 12, "seats")
-    L.neon(8, e + 6, 14, 5, "mi:neonSign_6"); L.rungs(60, 0, e + 2); L.yard(24, 60, e + 2, "sfld_market_seat+sfld_market_table1+sfld_market_seat sfld_market_plant neonhologram sfld_market_lamp", rail=True); L.sells("snackbar", "scorpio_storage_6"); return L.done(70, e)
+    L.neon(8, e + 6, 14, 5, "mi:neonSign_6"); L.rungs(60, 0, e + 2); L.yard(24, 60, e + 2, "sfld_market_seat+sfld_market_table1+sfld_market_seat sfld_market_plant neonhologram sfld_market_lamp", rail=True); return L.done(70, e)
 
 
 def bathhouse(T, x, y, st, flip):
@@ -58,8 +58,8 @@ def traindiner(T, x, y, st, flip):
     """列车餐厅：两节退役的车厢停在轨道上当厨房，站台雨棚就是二楼的露天座"""
     L = Shop(T, x, y, 68, st, False); f = 15; L.bg(0, 0, 68, 1, "rib"); [L.bg(q, 0, 2, 1, "edge") for q in range(1, 66, 5)]
     for q in (3, 24, 45, 64): L.bg(q, 0, 2, f - 1, "post"); L.beam(q + 1, f - 6, q + 5, f - 2, 1, "frame")
-    T.put("mi:metroTrainBack", x + 8, y + 1, force=True); T.put("mi:metroTrainMid", x + 30, y + 1, force=True); L.block(8, 1, 46, 9); L.counter(58, 0, "sfld_market_cabl1", "diner"); L.put(1, 8, 0, "mi:floorSign")
-    L.deck(0, 68, f, True); L.rungs(58, 0, f); L.spot(10, 40, f, "deck"); L.put(1, 57, f, "sfld_market_seat+sfld_market_table+sfld_market_seat sfld_market_lamp sflx_market_ramen sfld_market_seat+sfld_market_table1+sfld_market_seat sfld_market_plant1", more=3)
+    T.put("mi:metroTrainBack", x + 8, y + 1, force=True); T.put("mi:metroTrainMid", x + 30, y + 1, force=True); L.block(8, 1, 46, 9); L.counter(56, 0, "sfld_market_cabl1", "diner", 2); L.put(1, 8, 0, "mi:floorSign")
+    L.deck(0, 68, f, True); L.rungs(64, 0, f); L.spot(10, 40, f, "deck"); L.put(1, 57, f, "sfld_market_seat+sfld_market_table+sfld_market_seat sfld_market_lamp sflx_market_ramen sfld_market_seat+sfld_market_table1+sfld_market_seat sfld_market_plant1", more=3)
     [L.bg(q, f, 2, 15, "post") for q in (4, 33, 62)]; [L.both(q, f + 15 + (q // 4) % 2, 1, 2, ("roof", "trim2")[(q // 4) % 2]) for q in range(0, 68)]; [L.light(q, f + 8) for q in (12, 33, 56)]; [L.light(q, 11, "cool") for q in (18, 42)]; [L.lamp(q, f + 15) for q in (12, 24, 44, 56)]
     L.block(0, f + 15, 68, 4); L.neon(26, f + 21, 14, 4, "mi:neonSign_5"); return L.done(68, f + 17)
 

@@ -110,7 +110,7 @@ def kiosk(L, w):
 
 def board(L, w):
     """图板：立在两条腿上的一整面图，线和点都是画上去的"""
-    [L.bg(q, 0, 2, 6, "post") for q in (4, w - 6)]; L.bg(1, 5, w - 2, 14, "frame"); L.bg(2, 6, w - 4, 12, "dark"); r = L.r; P = sorted((int(r.integers(4, w - 5)), int(r.integers(8, 16))) for _ in range(max(4, w // 6)))
+    [L.bg(q, 0, 2, 6, "post") for q in (4, w - 6)]; L.bg(1, 5, w - 2, 14, "frame"); L.bg(2, 6, w - 4, 12, "dark"); r = L.r; P = sorted({int(r.integers(4, w - 5)): int(r.integers(8, 16)) for _ in range(max(4, w // 6))}.items())
     for (a, h), (b, g) in zip(P, P[1:]): L.beam(a, h, b, g, 1, "edge")
     [L.bg(a - 1, h, 3, 1, "win") or L.bg(a, h - 1, 1, 3, "win") for a, h in P]; L.bg(0, 19, w, 1, "trim2"); L.low(1, w - 1, 0, 2.6); L.glow((w // 4, 12), (3 * w // 4, 12)); return 20
 
@@ -196,15 +196,17 @@ or:model_1 mi:metroBench sfld_bridge_plant2;sfld_bridge_pic1 or:poster_4;as:tele
 capturestation sfld_bridge_cabl outpostradardish;sfld_bridge_ledge1 mi:wallMonitor;gi:deco_2 sfld_bridge_crate"""))
 # 街面大件: 想放的位置；左右两边配的小物
 STREET = dict(engine=("sflstreet01", 868, "sfld_engine_seat watercooler", "sfld_engine_cabl protectoratetoolbox"), dock=("sflstreet02", 1163, "sfld_dock_crate sfld_dock_cab", "sfld_dock_seat sfld_dock_lamp"), forge=("sflstreet03", 648, "mannequin sfld_forge_seat", "sfld_forge_cab sfld_forge_lamp"),
- market=("sflstreet05", 642, "sfld_market_seat sfld_market_table sfld_market_seat", "sfld_market_seat+sfld_market_table1 sfld_market_lamp1"), races=("sflstreet06", 1180, "woodstool lu:chair_1", "frontierchair ga:deco_4 medievalchair"), garden=("sflstreet07", 1070, "sfld_garden_seat flowerbed1", "xp:deco_25 mi:metroBench"), cathedral=("sflstreet08", 690, "ha:chair_3 vaseclassiclarge1", "ha:chair_3"),
+ market=("sflstreet05", 632, "sfld_market_seat sfld_market_table sfld_market_seat", "sfld_market_seat+sfld_market_table1 sfld_market_lamp1"), races=("sflstreet06", 1180, "woodstool lu:chair_1", "frontierchair ga:deco_4 medievalchair"), garden=("sflstreet07", 1070, "sfld_garden_seat flowerbed1", "xp:deco_25 mi:metroBench"), cathedral=("sflstreet08", 690, "ha:chair_3 vaseclassiclarge1", "ha:chair_3"),
  farm=("sflstreet09", 655, "sfld_farm_crate flowerbed1", "sfld_farm_seat+sfld_farm_table1"), academy=("sflstreet10", 905, "xs:table_1 xs:chair_1", "or:chair_2 or:deco_7"), archive=("sflstreet11", 885, "sfld_archive_shelf sfld_archive_seat", "protectoratebooks sfld_archive_lamp"), bridge=("sflstreet12", 880, "sfld_bridge_seat sfld_bridge_cab", "sfld_bridge_plant mi:metroBench"))
 
 
 class View:
     """哪里是空的：没有前景方块、后墙一片同色、上方没有东西"""
-    def __init__(v, s):
+    def __init__(v, s, key=None):
         from vignette import grids
-        m = s.m; v.s = s; H, W = m.fg.shape; v.solid, v.plat = grids(m); x = np.where(m.fg > 0, m.fg.astype(int) + 100000, m.bg); same = np.ones((H, W), bool)
+        m = s.m; v.s = s; H, W = m.fg.shape; v.solid, v.plat = grids(m); back = m.bg.astype(int).copy()
+        for a, b, free, c, _ in m.far: q = back[a:a + free.shape[0], b:b + free.shape[1]]; q[free & (q == c)] = 0      # 远处的假楼存盘前会拆掉，算空
+        x = np.where(m.fg > 0, m.fg.astype(int) + 100000, back); same = np.ones((H, W), bool)
         for ax in (0, 1):
             for d in (-1, 1): same &= np.roll(x, d, ax) == x
         v.same = same; v.tall = np.zeros((H, W), bool); v.hold = np.zeros((H, W), bool)
@@ -216,6 +218,10 @@ class View:
                 elif e[0] in ("npc", "stagehand", "playerstart"): v.hold[max(0, b - 5):b + 4, max(0, a - 4):a + 5] = True
         for a, b, c, d in getattr(m, "keepout", ()): v.hold[int(b):int(d), max(0, int(a)):int(c)] = True
         for a, b, c, d in s.houses: v.hold[int(b):int(b + d), max(0, int(a)):int(a + c)] = True
+        if key in ("dock", "market"):
+            import kit
+            for r in kit.table() + kit.LATER:
+                if r["world"] == ("sflmorningstar" if key == "dock" else "sflms" + key) and r["variant"] != "repair" and int(r["height"]) > 2: v.hold[int(r["bottom"]):int(r["bottom"]) + int(r["height"]), int(r["left"]) - 1:int(r["left"]) + int(r["width"]) + 1] = True
         for l in s.lifts: v.hold[l[2]:l[3] + 4, max(0, l[0] - 8):l[0] + 16] = True
         for a, b in m.places.values(): v.hold[max(0, int(b) - 3):int(b) + 14, max(0, int(a) - 6):int(a) + 7] = True
     def ok(v, x, y, w, h, clean=.93):
@@ -227,6 +233,8 @@ class View:
 def piece(s, key, V, x0, x1):
     """街面大件：主路上离想放的位置最近、放得下的一处"""
     n, want, left, right = STREET[key]; Y = s.levels[0]; m = s.m; best = None
+    if key == "market":      # 夜市主路只剩工棚和楼梯之间这一格宽的空当，不立棚柱，正好放下
+        x = 940; assert not m.fg[Y:Y + 18, x + 1:x + 25].any() and not V.hold[Y:Y + 18, x + 1:x + 25].any(); s.clear(x + 1, Y, 24, 18); s.occ[Y:Y + 18, x + 1:x + 25] = False; m.obj(x + 1, Y, n, "right"); s.block(x + 1, Y, 24, 18); m.__dict__.setdefault("keepout", []).append((x + 1, Y, x + 25, Y + 19)); V.took(x + 1, Y, 24, 20); Lot(s, x, Y, 26, {}).light(13, 16); return "%s at %d,%d" % (n, x + 1, Y)
     for x in range(x0 + 4, x1 - 28):
         for y in range(Y - 4, Y + 9):
             if not (V.solid[y - 1, x:x + 26] | V.plat[y - 1, x:x + 26]).all() or m.fg[y:y + 19, x:x + 26].any() or V.hold[y:y + 19, x:x + 26].any(): continue
@@ -272,6 +280,6 @@ def flats(V, start):
 
 
 def run(s, key, gates, portal):
-    Y = s.levels[0]; s.m.__dict__.setdefault("keepout", []).append((portal - 2, Y, portal + 38, Y + 32)); V = View(s); x0, x1 = gates[0] or 16, (gates[1] or s.W - 26) + 10; out = []
+    Y = s.levels[0]; s.m.__dict__.setdefault("keepout", []).append((portal - 2, Y, portal + 38, Y + 32)); V = View(s, key); x0, x1 = gates[0] or 16, (gates[1] or s.W - 26) + 10; out = []
     if key in STREET: out.append(piece(s, key, V, x0, x1))
     F = flats(V, (portal + 20, Y)); road = [q for q in F if abs(q[2] - Y) < 7]; out.append(fill(s, key, V, road, (8, 15), "street")); out.append(fill(s, key, V, [q for q in F if abs(q[2] - Y) >= 7 and q[2] > 30], (12, 26), "upper")); return out

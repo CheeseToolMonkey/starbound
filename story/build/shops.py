@@ -90,7 +90,7 @@ def run(s, key, out, dump):
             spots = sorted((q for q in range(a - 5, c + 5) if all((solid[y0 - 1, q + k] or plat[y0 - 1, q + k]) and not solid[y0:y0 + 5, q + k].any() and not plat[y0:y0 + 2, q + k].any() for k in (0, 1, -1))), key=lambda q: (any(abs(q - v) < 3 and abs(w - y0) < 3 for v, w in stand), abs(q - (c + 1)) if q > (a + c) / 2 else abs(q - (a - 2)) + .5))
             if not spots: bad.append((i, "no place for the clerk", x, y))
             else:
-                q = spots[0]; stand.append((q, y0)); t = "sflk_" + i; person(out, dump, t, theme, name, i); m.npc(q, y0 + 3, sp, t); s.people += 1; row["clerk"] = [q, y0 + 3, t]
+                q = spots[0]; stand.append((q, y0)); t = "sflv_" + i; person(out, dump, t, theme, name, i); m.npc(q, y0 + 3, sp, t); s.people += 1; row["clerk"] = [q, y0 + 3, t]
         LIST[i] = row
 
     for theme, x0, x1, y0, y1, at, clerk, name in s.__dict__.get("shopsites", ()):

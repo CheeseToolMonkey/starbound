@@ -195,7 +195,7 @@ def forge(s, Y):
     # 楼板和井道是红砖，设备一律用冷灰的钢：吊轨、管道、料仓和成品板才分得清，也衬得出铁水
     brick = s.s; s.s = dict(s.s, frame="workshop_tile2", rib="workshop_tile10", edge="steelblades_tile6", post="workshop_tile6", trim2="steelblades_tile6")
     # ---- 下层：主炉
-    c = 752; great(s, "sflgreatkiln", c, Y, 112, 168, [("sflkilnglow", q, h) for q, h in ((-14, 6), (12, 8), (0, 52), (-22, 104), (20, 120), (0, 160))])
+    c = 752; great(s, "sflgreatkiln", c, Y, 112, 168, [("sflkilnglow", q, h) for q, h in ((0, 9), (-9, 11), (2, 36), (0, 75), (-20, 118), (18, 150))])
     for q, w, y0 in ((c - 26, 9, 160), (c, 13, 162), (c + 26, 9, 160)):                                      # 三根烟道，从炉顶接到穹顶
         B(s, q - w // 2, Y + y0, w, H - 74 - Y - y0, "rib"); B(s, q, Y + y0, 1, H - 74 - Y - y0, "line"); [B(s, q - w // 2 - 1, v, w + 2, 3, "frame") for v in range(Y + y0 + 14, H - 80, 26)]; B(s, q - w // 2 - 2, H - 76, w + 4, 4, "trim2")
     B(s, 610, Y + 4, 90, 1, "line"); B(s, 610, Y + 2, 90, 2, "rib"); [B(s, q, Y, 2, 3, "frame") for q in range(612, 700, 11)]                  # 左边：水冷流槽
@@ -323,12 +323,15 @@ def engine(s, Y):
     s.terrace(370, 688, T1, 10); s.terrace(812, 1130, T1, 10); s.terrace(470, 700, T2 + 14, 10); s.terrace(800, 1030, T2 + 14, 10); s.bridge(688, 812, T1); s.bridge(700, 800, T2 + 14)
     s.shaft(316, Y, T2, (T1,)); s.shaft(1164, Y, T3, (T1, T2)); s.bridge(341, 370, T1); s.bridge(1130, 1161, T1); s.bridge(341, 470, T2, False); s.bridge(1030, 1161, T2, False); s.flight(455, T2, 14, 1); s.flight(1044, T2, 14, -1)
     # 主堆：十二座环堆的能量都并到中间这一座，堆顶三股导管接上去
-    great(s, "sflheartcore", C, Y, 112, 176, [("sflcoreglow", q, h) for q, h in ((0, 30), (-16, 62), (16, 78), (0, 100), (0, 130), (-8, 160))])
+    great(s, "sflheartcore", C, Y, 112, 176, [("sflcoreglow", q, h) for q, h in ((0, 23), (0, 50), (0, 76), (-8, 114), (0, 122), (9, 130))])
     for q, w in ((C - 22, 9), (C, 15), (C + 22, 9)):
         B(s, q - w // 2, Y + 170, w, 134, "rib"); B(s, q - 1, Y + 170, 3, 134, "line"); [B(s, q - w // 2 - 1, v, w + 2, 4, "frame") for v in range(Y + 194, Y + 300, 30)]
     for y in (Y + 206, Y + 262): B(s, C - 34, y, 68, 5, "frame"); B(s, C - 34, y + 2, 68, 1, "edge")
     for d in (-1, 1):                                                                                        # 两边楼板的收边：斜撑托住板头，板头立一根灯柱
         a = C + 62 * d; s.beam(a, T1 - 11, a - 9 * d + (18 * d), T1 - 30, 3, G(s, "frame")); B(s, a + (0 if d > 0 else -2), T1, 2, 12, "frame"); B(s, a + (0 if d > 0 else -2), T1 + 10, 2, 2, "line"); m.obj(a, T1 + 13, "sfllight_fire")
+    V = Y + 108                                                                                              # 观景桥：正对堆芯。左边一部小升降井停三层，右边一架长梯
+    s.shaft(645, T1, T2 + 14, (V,)); s.bridge(671, 838, V); s.bridge(700, 800, V, True); rungs(s, 830, T1, V); [s.beam(q, V - 2, r, V - 16, 2, G(s, "frame")) for q, r in ((690, 672), (810, 828))]
+    row(s, V, [("as:telescope_1", 684), ("mi:metroBench", 676), ("mi:metroBench", 820)]); m.obj(676, V + 6, "sfllight_cool"); m.obj(824, V + 6, "sfllight_cool"); clearway(s, 690, V, 812, V + 30)
     for y, xs in ((Y, (410, 540, 960, 1090)), (T1, (440, 600, 880, 1060)), (T2 + 14, (520, 650, 850, 980))):
         for i, x in enumerate(xs):
             s.mid("sflreactor", x, y, force=True); clearway(s, x - 34, y, x + 34, y + 40); y == Y and keep(s, x - 36, x + 36); d = 1 if x < C else -1; o = 74 if y == T2 + 14 else 64 if i in (0, 3) else 58
