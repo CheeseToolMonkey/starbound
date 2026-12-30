@@ -75,6 +75,7 @@ class Map:
                 if not gone[slice(min(Y),max(Y)+1),slice(min(X),max(X)+1)].any(): continue
                 edge=np.ones(g.shape,bool); edge[1:-1,1:-1]=False; z=s.bg[b]; free=g&(z==0); z[free&edge]=s.mid(rib); z[free&~edge]=s.mid(dark); keep+=1
         print("  far walls cleared",int(gone.sum()),"cells,",keep,"boards kept")
+        if getattr(s,"sweep",0): import access; print("  specks at the seam",access.specks(s,s.sweep))
     def save(s,out,path,name,protected=True,extra=None):
         PLACES[name]=s.places; s.clear_far()
         d=out+path; os.makedirs(d,exist_ok=True)

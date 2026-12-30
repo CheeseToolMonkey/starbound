@@ -369,13 +369,18 @@ def hangar(s, x, y, w, h, k="back"):
 
 
 def boxes(s, x, y, cols, seed=1, w=24, h=9):
-    """集装箱堆场：一列几只，颜色各异，箱门、编号和角件画在箱面上"""
+    """集装箱堆场。方块画的假箱只占位置，别的陈设照原样避让；存盘前拆掉，换成一箱一图的货柜（access.freight）"""
+    box = slice(y, y + max(cols) * h + 1), slice(x - 1, x + len(cols) * (w + 2) + 3); old = s.m.bg[box].copy()
     r = np.random.default_rng([x, seed]); C = [("workshop_tile8", "workshop_tile13"), ("aurea_tile13", "aurea_tile4"), ("hephaestus_tile5", "hephaestus_tile3"), ("orion_tile9", "orion_tile13"), ("steelblades_tile6", "steelblades_tile7"), ("elysia_tile2", "elysia_tile4")]; last = -1
     for i, n in enumerate(cols):
         for j in range(n):
             c = int(r.integers(len(C))); c = (c + 1) % len(C) if c == last else c; last = c; a, b = C[c]; q = x + i * (w + 2) + int(r.integers(0, 3)); f = y + j * h
             B(s, q, f, w, h - 1, a); B(s, q, f, w, 1, "frame"); B(s, q, f + h - 2, w, 1, b); [B(s, q + v, f + 1, 1, h - 3, "frame") for v in range(3, w - 1, 4)]; B(s, q + w - 7, f + 2, 5, h - 5, b); B(s, q + w - 5, f + 2, 1, h - 5, "frame"); B(s, q, f, 1, h - 1, "trim2"); B(s, q + w - 1, f, 1, h - 1, "trim2")
-    bay(s, x, y, len(cols) * (w + 2), 20)
+    drawn = s.m.bg[box].copy(); s.m.__dict__.setdefault("after", []).append((unbox, box, old, drawn)); bay(s, x, y, len(cols) * (w + 2), 20)
+
+
+def unbox(m, box, old, drawn):
+    q = m.bg[box]; mine = (q == drawn) & (drawn != old); q[mine] = old[mine]
 
 
 def dock_wings(s, Y, T1, T2, T3):
