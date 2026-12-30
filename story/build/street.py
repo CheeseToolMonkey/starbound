@@ -256,7 +256,7 @@ def fill(s, key, V, floors, gap, tag):
                 lo, hi = WIDE[q]
                 if any(z == q and abs(u - x) < 90 and abs(v - y) < 40 for u, v, z in U): continue
                 for w in range(hi, lo - 1, -3):
-                    if x + w <= b and V.ok(x, y, w, HIGH[q] + 1): done = w; break
+                    if x + w <= b and V.ok(x, y, w, HIGH[q] + 1, .6 if key == "forge" else .93): done = w; break
                 if done: break
             if not done: x += 3; continue
             L = Bay(s, x, y, w, {}, bool(s.rng.random() < .5), int(s.rng.integers(0, 4))); L.small = small; L.k0 = light; k = L.near(range(len(sets)), w // 2, 0, 260, "set"); L.g, L.p, L.u = sets[k]; L.g2 = sets[(k + 1 + int(s.rng.integers(0, len(sets) - 1))) % len(sets)][0]

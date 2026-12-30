@@ -174,7 +174,7 @@ def great(s, n, cx, y, w, h, glows=()):
     from landmarks import slices
     for i, (a, b) in enumerate(slices(h * 8)): s.m.obj(cx - w // 2, y + a, n + ("_%d" % (i + 1) if i else ""), "right")
     for k, dx, dy in glows: s.m.obj(cx + dx, y + dy, k, "right")
-    s.block(cx - w // 2, y, w, 40); clearway(s, cx - w // 2 - 2, y, cx + w // 2 + 2, y + h); keep(s, cx - w // 2 - 2, cx + w // 2 + 2)
+    s.block(cx - w // 2, y, w, h); clearway(s, cx - w // 2 - 2, y, cx + w // 2 + 2, y + h); keep(s, cx - w // 2 - 2, cx + w // 2 + 2)
 
 
 # ---- 铸造坊

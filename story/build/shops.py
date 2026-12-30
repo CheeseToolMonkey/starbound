@@ -75,7 +75,8 @@ def data(theme, name=None):
 
 
 def run(s, key, out, dump):
-    """整张图摆完以后：给柜台装上交易功能，安排店员。返回没办成的店"""
+    """整张图摆完以后：给柜台装上交易功能，安排店员。返回没办成的店。
+    物件的 interactData 必须是货单本身：写成文件路径，按 E 会把玩家踢回标题画面（实测）。"""
     from vignette import grids
     m = s.m; bad = []; used = set(); n = 0; O = [(x, y, e) for (x, y), l in m.ents.items() for e in l if e[0] == "object"]; solid, plat = grids(m); stand = []
 
@@ -84,7 +85,7 @@ def run(s, key, out, dump):
     def open_(theme, x, y, e, clerk, name):
         nonlocal n
         n += 1; i = "%s%02d" % (key, n); p = e[2].setdefault("parameters", {}); used.add((x, y, e[1])); a, b, c, d = box(x, y, e); u = p.setdefault("uniqueId", "shop_" + i)
-        dump(data(theme, name), out, "/objects/sfl/shops/%s.config" % i); p.update(interactAction="OpenMerchantInterface", interactData="/objects/sfl/shops/%s.config" % i, interactive=True); row = dict(world=s.name, id=i, uid=u, theme=theme, name=name or T[theme][0], obj=e[1], at=[x, y], box=[a, b, c, d], items=stock(theme)[2])
+        dump(data(theme, name), out, "/objects/sfl/shops/%s.config" % i); p.update(interactAction="OpenMerchantInterface", interactData=data(theme, name), interactive=True); row = dict(world=s.name, id=i, uid=u, theme=theme, name=name or T[theme][0], obj=e[1], at=[x, y], box=[a, b, c, d], items=stock(theme)[2])
         if clerk:
             sp, wear = K[theme]; y0 = next((v for v in range(b, b - 3, -1) if solid[v - 1, (a + c) // 2] or plat[v - 1, (a + c) // 2]), b)
             spots = sorted((q for q in range(a - 5, c + 5) if all((solid[y0 - 1, q + k] or plat[y0 - 1, q + k]) and not solid[y0:y0 + 5, q + k].any() and not plat[y0:y0 + 2, q + k].any() for k in (0, 1, -1))), key=lambda q: (any(abs(q - v) < 3 and abs(w - y0) < 3 for v, w in stand), abs(q - (c + 1)) if q > (a + c) / 2 else abs(q - (a - 2)) + .5))
