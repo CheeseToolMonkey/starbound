@@ -37,12 +37,12 @@ stone="medievalbed medievalcabinet medievaldresser|medievalfireplace medievalcha
 # 手艺：地上 | 墙上 | 露台、屋顶或门口晾着摆着的
 TRADE = dict(
 baker="craftingfurnace+rusticoven floursack floursack breadloaf+woodtable baguettebox|kitchentools kitchenshelf|applebasket firewood",
-watch="sfld_homes_cab1 studylamp sfld_homes_desk1 grandfatherclock medievalclock|owlclock sfld_homes_dial medievalclock|frontierclock",
+watch="sfld_homes_cab1 studylamp grandfatherclock medievalclock|owlclock sfld_homes_dial medievalclock|frontierclock",
 potter="craftingwheel claypot1 claypot3 bigjar1 craftingfurnace claypot2|coppershelf sfld_homes_ledge2|claypot2 bigjar1 claypot1",
-painter="st:deco_3 st:storage_1 st:deco_4 stepladder|paintingstarrynight paintingcreationofpixel st:painting_2|st:deco_5 stepladder",
-music="sflx_homes_piano frontiergramophone protectorateguitar protectorateamp|hylotlstyleposter mi:poster_4|protectorateguitar sfld_homes_seat",
-cats="pethouse sfld_homes_seat kennel milkcarton burlapsack|sfld_homes_pics2 paintingapexpixellisa|pethouse milkcarton",
-botany="gardeningtools plantshelf tulipflowerpot weatheredplanter farmable_x plantrack|plantrack sfld_homes_ledge|flowerbed1 gardeningtools lavenderflowerpot",
+painter="st:storage_1 stepladder mannequin|paintingstarrynight paintingcreationofpixel st:painting_2|stepladder woodenbookcase",
+music="sflx_homes_piano protectorateguitar protectorateamp|hylotlstyleposter mi:poster_4|protectorateguitar sfld_homes_seat",
+cats="sfld_homes_seat sflx_homes_cat milkcarton burlapsack|sfld_homes_pics2 paintingapexpixellisa|milkcarton sfld_homes_seat",
+botany="gardeningtools tulipflowerpot weatheredplanter giantflowerlamp|plantrack sfld_homes_ledge|flowerbed1 gardeningtools lavenderflowerpot",
 tailor="sfld_homes_cabl mannequin clothingrack mannequin|sfltea_thread hangingcoatrack|clothingrack sfltea_shoes",
 books="librarybookcaseN2 protectoratebooks+medievaldesk medievalglobe librarybookcaseS1|chalkboard medievalmap|protectoratebooks woodenbookcase",
 stars="sfld_homes_desk sunmodel saturnmodel telescope jupitermodel|sfld_homes_pic2 mi:wallMonitor|telescope sfld_homes_seat",
@@ -79,7 +79,6 @@ SMALL = """sfld_homes_plant sfld_homes_plant1 sfld_homes_plant2 sfld_homes_seat 
  lavenderflowerpot mi:urbanSmallTable mi:urbanChest medievaldresser frontierwaterpump turtleplush bearplush protectoratelobbyplant""".split()
 WALLS = """sfld_homes_ledge sfld_homes_ledge1 sfld_homes_ledge2 sfld_homes_pics sfld_homes_pics1 sfld_homes_pics2 sfld_homes_pic sfld_homes_pic1 sfld_homes_pic2 sfltea_hooks sfltea_coat sfltea_thread sfltea_leaf mi:poster_1 mi:poster_2 mi:poster_3 mi:calendar_1
  mi:notice_1 kitchenshelf owlclock medievalclock st:painting_1 st:painting_2 ro:deco_6 genericpainting1 frontierhatrack frontierpainting2 hangingcoatrack woodenceilingcabinet2 hylotllibraryposter1 paintingpearlearring apexpainting3 protectorateposter1 hylotlwallshelf""".split()
-LAMPS = ["sfld_homes_hang", "sfld_homes_hang1", "sfld_homes_hang2", "ro:light_2", "ro:light_3", "woodenlamp3", "frontierlamp", "copperceilinglight", "apexlamp3"]
 
 
 def known(n):
@@ -90,6 +89,8 @@ def known(n):
 
 class Lot:
     """一块地上的一栋房子"""
+    small = SMALL; walls = WALLS
+    lamps = ["sfld_homes_hang", "sfld_homes_hang1", "sfld_homes_hang2", "ro:light_2", "ro:light_3", "woodenlamp3", "frontierlamp", "copperceilinglight", "apexlamp3"]
     def __init__(s, T, x, y, w, st, flip=False, v=0):
         s.T, s.m, s.x, s.y, s.w, s.flip, s.v = T, T.m, int(x), int(y), int(w), flip, v; s.S = dict(T.s, **st); s.r = np.random.default_rng([int(x), int(y), 9]); s.top = 0
     def X(s, a, w=1): return s.x + (s.w - a - w if s.flip else a)
@@ -144,6 +145,7 @@ class Lot:
         """花架：几根细柱一道横梁，藤叶从梁上垂下来，全在背景里，不挡路"""
         [s.bg(q, h, 1, t, "frame") for q in range(a, b, 6)]; s.bg(b - 1, h, 1, t, "frame"); s.bg(a - 1, h + t, b - a + 2, 1, "frame")
         for q in range(a - 1, b + 1): n = int(s.r.integers(1, 5)); s.bg(q, h + t - n + 1, 1, n, leaf); s.r.random() < .6 and s.bg(q, h + t + 1, 1, 1, leaf)
+    def spot(s, a, b, h, use): s.T.__dict__.setdefault("spots", []).append((s.X((a + b) // 2), s.y + h, use))
     def light(s, a, h, k="warm"):
         x, y = s.X(a), s.y + h
         if 0 < y < s.T.H and not s.m.fg[y, x] and (x, y) not in s.m.ents: s.m.obj(x, y, "sfllight_" + k)
@@ -158,7 +160,7 @@ class Lot:
         while g and sum(map(W, g)) > b - a: LOST.append((s.T.name, g[-1][0][0], s.x, s.y + h)); g.pop()
         for i in range(9):                                       # 还空着的地方补小件，一处一样，和附近不重
             if not more or b - a - sum(map(W, g)) <= more * (len(g) + 1): break
-            n = s.near([q for q in SMALL if known(q)], (a + b) // 2, h, 110, "s"); w = dims(full(n))[2] - dims(full(n))[0]
+            n = s.near([q for q in s.small if known(q)], (a + b) // 2, h, 110, "s"); w = dims(full(n))[2] - dims(full(n))[0]
             if w <= b - a - sum(map(W, g)): g.insert(1 + (i * 2) % (len(g) + 1) if i else len(g), [(n, w)])
         if not g: return
         g = g[::-1] if s.flip else g; free = b - a - sum(map(W, g)); gap = free / (len(g) + (0 if tight else 1)); x = s.X(a, b - a) + (0 if tight else gap); end = s.X(a, b - a) + b - a
@@ -176,11 +178,11 @@ class Lot:
         if more:
             for i in range(9):
                 if sum(dims(full(n))[2] - dims(full(n))[0] + 3 for n in l) + 5 > b - a: break
-                l.insert((i * 2 + 1) % (len(l) + 1), s.near([q for q in WALLS if known(q)], (a + b) // 2, h, 110, "w"))
+                l.insert((i * 2 + 1) % (len(l) + 1), s.near([q for q in s.walls if known(q)], (a + b) // 2, h, 110, "w"))
         for i, n in enumerate(l):
             c = s.X(a, b - a) + (b - a) * (i + .5) / len(l)
             any(s.T.pin(n, c + d, s.y + h + e) for e in (0, 1, -1, 2) for d in (0, 2, -2, 4, -4, 6, -6))
-    def lamp(s, c, h, n=None): s.T.lamp(n or s.near(LAMPS, c, h, 44), s.X(c), s.y + h)
+    def lamp(s, c, h, n=None): s.T.lamp(n or s.near(s.lamps, c, h, 44), s.X(c), s.y + h)
     def near(s, l, a, h, reach=150, tag=None):
         """附近用得最少的一款"""
         U = s.T.__dict__.setdefault("dwelt", {}); X, Y = s.X(a), s.y + h; l = list(l); r = s.r.random(len(l))
@@ -188,7 +190,7 @@ class Lot:
         n = l[min(range(len(l)), key=cost)]; U.setdefault((tag, n), []).append((X, Y)); return n
     def room(s, a, b, h, t, use, back=True, lamp=True):
         """use: bed live kit 加一套家具名（bed:cabin），或 work:手艺；不写名字就挑附近没有的。a..b 是净宽，t 是净高"""
-        s.T.__dict__.setdefault("spots", []).append((s.X((a + b) // 2), s.y + h, use)); back and s.back(a, b, h, t); kind, _, n = use.partition(":"); w = b - a
+        s.spot(a, b, h, use); back and s.back(a, b, h, t); kind, _, n = use.partition(":"); w = b - a
         if kind == "work": n = n or s.near(TRADE, (a + b) // 2, h, 260, "t"); fl, wl, _ = TRADE[n].split("|"); s.did = n
         else: n = n or s.near(FURN, (a + b) // 2, h, 200, "f"); p = FURN[n].split("|"); fl, wl = p[dict(bed=0, live=1, kit=2)[kind]], p[3]
         once = s.T.__dict__.setdefault("tenants", {})
@@ -199,7 +201,7 @@ class Lot:
         for q in range(a + 7, b, 15): s.light(q, h + 5)
     def yard(s, a, b, h, use=None, rail=True):
         """露台、屋顶、阳台：有用途，有栏杆"""
-        s.T.__dict__.setdefault("spots", []).append((s.X((a + b) // 2), s.y + h, "yard")); rail and s.rail(a, b, h); n = use or s.near([k for k in ROOF if sum(dims(full(q))[2] - dims(full(q))[0] for e in ROOF[k].split() for q in e.split("+") if known(q)) <= b - a - 1] or ["box"], (a + b) // 2, h, 200, "r")
+        s.spot(a, b, h, "yard"); rail and s.rail(a, b, h); n = use or s.near([k for k in ROOF if sum(dims(full(q))[2] - dims(full(q))[0] for e in ROOF[k].split() for q in e.split("+") if known(q)) <= b - a - 1] or ["box"], (a + b) // 2, h, 200, "r")
         s.put(a + (1 if b - a > 12 else 0), b - (1 if b - a > 12 else 0), h, ROOF.get(n, n), more=3); s.light((a + b) // 2, h + 5)
     def done(s, w=None, h=None, a=0):
         w = w or s.w; s.T.houses.append((s.X(a, w), s.y, w, h or s.top)); return s
