@@ -113,6 +113,8 @@ def build(out,dump,world,sky):
         S0=[k for k,v in m.ents.items() if ["playerstart"] in v][0]; cell=[S0[0],S0[1]+6]; m.stage(*cell,"sflscene","director",scene="/scripts/sfl/scene_%s.config"%w,cell=cell)
         import vignette; [print("  ark",name,*b) for b in vignette.run(m,w,key,s) or []]       # 最后一遍：空段和空墙
         for f,*q in m.__dict__.get("after",()): f(m,*q)
+        import access; print("  access",*access.run(s,key,name,glow,st[-1],gl),sep=" | ")       # 坡道、驱逐舰、传送门地基、首尾环廊、值班房、堆场
+        bad=[b for b in anchors.check(m,name,prune=False,quiet=True)]; [print("  ark",name,"access",*b) for b in bad]
         import shops; [print("  shop",name,*b) for b in shops.run(s,key,out,dump)]       # 柜台和店员，放在所有换款之后
         s.info=dict(w=w,Y=Y,W=s.W,gates=gl,start=S0,first=first,key=key,sky=(top,hor,light),music=music); st[-1]["s"]=s
     # gates know their targets only after all districts have a size

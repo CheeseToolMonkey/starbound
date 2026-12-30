@@ -188,9 +188,10 @@ def run(out,dump,lifts=None):
     if not lifts: portalfiles(out,dump,D,base)
     for d,h in sorted(lifts or ()): column_files(out,dump,D,base,d,h)
 def portalfiles(out,dump,D,base):
-    p=portal(); save(p,out,D+"sflportal.png"); dump({"frameGrid":{"size":[224,240],"dimensions":[4,1],"names":[["idle.1","idle.2","idle.3","idle.4"]]},"aliases":{"used.%d"%i:"idle.%d"%i for i in range(1,5)}},out,D+"sflportal.frames")
-    dump({"animatedParts":{"stateTypes":{"prop":{"default":"idle","states":{k:{"frames":4,"cycle":.8,"mode":"loop"} for k in("idle","used")}}},"parts":{"prop":{"properties":{"zLevel":0,"centered":False,"fullbright":True},"partStates":{"prop":{k:{"properties":{"image":"/objects/sfl/sflportal.png:idle.<frame>"}} for k in("idle","used")}}}}},"sounds":{"use":["/sfx/interface/ship_confirm1.ogg"]}},out,D+"portal.animation")
-    dump(base("sflportal","晨星号的城区传送门。选一个城区，走进去就到。",interactive=True,lightColor=[130,200,240],lightPosition=[14,15],orientations=[{"image":"sflportal.png:idle.1","imagePosition":[0,0],"spaces":[[x,y] for x in range(4,24) for y in range(26)],"anchors":["bottom"],"renderLayer":"Object"}],animation="portal.animation",animationPosition=[0,0],scripts=["/objects/sfl/portal.lua"],scriptDelta=10),out,D+"sflportal.object")
+    # 八帧一横排，成品图在 docs/art/dock-masterworks；这里的旧画法只有四帧，放两遍占位
+    q=portal(); p=Image.new("RGBA",(1792,240)); p.paste(q,(0,0)); p.paste(q,(896,0)); save(p,out,D+"sflportal.png"); dump({"frameGrid":{"size":[224,240],"dimensions":[8,1],"names":[["idle.%d"%i for i in range(1,9)]]},"aliases":{"used.%d"%i:"idle.%d"%i for i in range(1,9)}},out,D+"sflportal.frames")
+    dump({"animatedParts":{"stateTypes":{"prop":{"default":"idle","states":{k:{"frames":8,"cycle":1.25,"mode":"loop"} for k in("idle","used")}}},"parts":{"prop":{"properties":{"zLevel":0,"centered":False,"fullbright":True},"partStates":{"prop":{k:{"properties":{"image":"/objects/sfl/sflportal.png:idle.<frame>"}} for k in("idle","used")}}}}},"sounds":{"use":["/sfx/interface/ship_confirm1.ogg"]}},out,D+"portal.animation")
+    dump(base("sflportal","晨星号的城区传送门。选一个城区，走进去就到。",interactive=True,lightColor=[150,190,250],lightPosition=[14,15],orientations=[{"image":"sflportal.png:idle.1","imagePosition":[0,0],"spaces":[[x,y] for x in range(4,24) for y in range(26)],"anchors":["bottom"],"renderLayer":"Object"}],animation="portal.animation",animationPosition=[0,0],scripts=["/objects/sfl/portal.lua"],scriptDelta=10),out,D+"sflportal.object")
 def column_files(out,dump,D,base,d,h):
     if 1:
         n="sfllift_%s_%d"%("up" if d>0 else "dn",h); c=column(h,d>0); save(c,out,D+n+".png"); dump({"frameGrid":{"size":[48,h*8],"dimensions":[4,1],"names":[["1","2","3","4"]]}},out,D+n+".frames")
