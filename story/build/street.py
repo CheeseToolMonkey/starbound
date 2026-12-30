@@ -230,6 +230,38 @@ class View:
     def took(v, x, y, w, h): v.hold[y:y + h, x:x + w] = True
 
 
+def behind(L, key, a):
+    """街面大件身后的一点背景，每区一种轮廓，只画后墙，不出大件左右各两格；居住区和七族街的大件自己有檐和串旗，不加"""
+    R = lambda q, h, w, t, k: L.bg(a + q, h, w, t, k)
+    if key == "engine":      # 冷却管从右侧上去，拐向罐顶
+        R(25, 0, 2, 19, "steelblades_tile6"); R(17, 17, 9, 2, "steelblades_tile6"); [R(24, h, 4, 1, k) for h, k in ((0, "frame"), (5, "edge"), (11, "edge"))]; [R(q, 16, 1, 4, "edge") for q in (17, 22)]
+    elif key == "forge":      # 右侧一垛隔热砖，外沿一级级矮下去
+        for q, t in ((23, 14), (24, 14), (25, 11), (26, 11), (27, 6)): R(q, 0, 1, t, "roof"); [R(q, h, 1, 1, "slab") for h in range(2 + (q // 2) % 2, t, 4)]; R(q, t, 1, 1, "post")
+    elif key == "garden":      # 两侧矮花台
+        for q, l in ((-2, (1, 2, 2, 1, 1)), (23, (1, 1, 2, 3, 1))): R(q, 0, 5, 2, "post"); R(q, 1, 5, 1, "slab"); [R(q + i, 2, 1, n, "jadeMorass_tile2") for i, n in enumerate(l)]
+    elif key == "cathedral":      # 三级矮阶座
+        [R(-2 + i, i, 30 - 2 * i, 1, k) for i, k in enumerate(("post", "slab", "post"))]
+    elif key == "farm":      # 右侧一片葡萄架
+        [R(q, 0, 1, 14, "frame") for q in (23, 27)]; [R(23, h, 5, 1, "frame") for h in (5, 9, 13)]
+        for q, h, t in ((23, 11, 4), (24, 12, 3), (25, 10, 5), (26, 12, 3), (27, 9, 6), (24, 8, 2), (26, 7, 3), (27, 4, 2)): R(q, h, 1, t, "jadeMorass_tile2")
+    elif key == "academy":      # 左侧一根仪器柱
+        R(-2, 0, 4, 1, "frame"); R(-1, 1, 2, 15, "post"); R(-2, 16, 4, 1, "frame"); R(-1, 17, 2, 1, "edge"); [R(-1, h, 2, 2, "edge") for h in (4, 8, 12)]
+    elif key == "archive":      # 半高墙裙
+        R(-2, 0, 30, 8, "back"); R(-2, 0, 30, 1, "skirt"); [R(q, 1, 1, 7, "post") for q in range(-2, 28, 5)]; R(27, 1, 1, 7, "post"); R(-2, 8, 30, 1, "trim2")
+    elif key == "bridge":      # 右侧接出两根信号线，进墙边的线盒
+        [R(21, h, 4, 1, "orion_tile13") for h in (6, 9)]; R(24, 4, 3, 8, "frame"); R(25, 5, 1, 6, "win")
+
+
+def rack(L, a):
+    """吊架：两根柱子一根横梁"""
+    [L.bg(q, 0, 1, 21, "post") for q in (a - 1, a + 26)]; L.bg(a - 2, 21, 30, 1, "trim2"); L.bg(a - 1, 20, 28, 1, "edge"); [L.beam(q, 17, q + 3 * d, 20, 1, "frame") for q, d in ((a, 1), (a + 25, -1))]
+
+
+def swap(m, L, key, a, box, old, drawn):
+    """吊架只留在船坞；别处先让它占着格子，后面挂画的随机顺序才不会变，存盘前拆掉，换成这个区自己的背景"""
+    q = m.bg[box]; mine = (q == drawn) & (drawn != old); q[mine] = old[mine]; behind(L, key, a)
+
+
 def piece(s, key, V, x0, x1):
     """街面大件：主路上离想放的位置最近、放得下的一处"""
     n, want, left, right = STREET[key]; Y = s.levels[0]; m = s.m; best = None
@@ -240,7 +272,7 @@ def piece(s, key, V, x0, x1):
             if not (V.solid[y - 1, x:x + 26] | V.plat[y - 1, x:x + 26]).all() or m.fg[y:y + 19, x:x + 26].any() or V.hold[y:y + 19, x:x + 26].any(): continue
             d = abs(x + 13 - want); best = (d, x, y) if best is None or d < best[0] else best
     assert best and best[0] < 130, (key, "no room for", n, best); _, x, y = best; s.clear(x - 1, y, 28, 19); s.occ[y:y + 19, x - 1:x + 27] = False; L = Bay(s, x - 9, y, 44, {}); a = 9
-    [L.bg(q, 0, 1, 21, "post") for q in (a - 1, a + 26)]; L.bg(a - 2, 21, 30, 1, "trim2"); L.bg(a - 1, 20, 28, 1, "edge"); [L.beam(q, 17, q + 3 * d, 20, 1, "frame") for q, d in ((a, 1), (a + 25, -1))]; L.light(a + 13, 18)
+    box = slice(y, y + 22), slice(x - 2, x + 28); old = m.bg[box].copy(); rack(L, a); L.light(a + 13, 18); key == "dock" or m.__dict__.setdefault("after", []).append((swap, L, key, a, box, old, m.bg[box].copy()))
     s.m.obj(x + 1, y, n, "right"); s.block(x + 1, y, 24, 18); m.__dict__.setdefault("keepout", []).append((x - 1, y, x + 27, y + 19)); V.took(x - 2, y, 30, 22); L.put(0, 8, 0, left, more=5); L.put(a + 27, 44, 0, right, more=5); return "%s at %d,%d" % (n, x + 1, y)
 
 
