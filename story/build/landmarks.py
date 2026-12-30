@@ -91,6 +91,13 @@ FORGE=(("sflgantry","磁吊一松手，半艘驱逐舰就落进料斗。",(120,1
  ("sflrollmill","钢板进去的时候有手掌厚，出来的时候能映出人脸。",(220,120,60)),("sflcoolbath","先是一声长长的嘶，然后是白雾，然后才是钢板。",(120,170,200)),("sflplatescan","蓝光走过一遍，才算是晨星号的一部分。",(90,160,240)))
 VOYAGE=(("sflvoyage1","《远航录》之一，故土。老船员路过，总会放慢一步。",(120,140,150)),("sflvoyage2","《远航录》之二，升空。据说那一夜全船没有人睡。",(170,130,90)),("sflvoyage3","《远航录》之三，编队。出发的时候，船比现在多。",(100,130,170)),
  ("sflvoyage4","《远航录》之四，风暴。带孩子来看的人，讲到这一幅会停一停。",(120,110,160)),("sflvoyage5","《远航录》之五，修补。船工们最喜欢这一幅。",(170,130,90)),("sflvoyage6","《远航录》之六，晨星。画到这里为止，路还没有。",(170,150,110)))
+# 十二个城区主街上各一件近景大件，和住宅里的六件小物：占位登记在这里，成品图在 docs/art/deck-details
+STREETS=(("sflstreet01","泵响着，这一段路就是暖的。",(110,150,180)),("sflstreet02","换下来的，或者正要装回去的。问过三个人，答案都不一样。",(160,150,130)),("sflstreet03","尺寸是人的尺寸，重量不是。",(190,130,80)),
+ ("sflstreet04","这条街的人，衣服上都有同一个人的针脚。",(190,150,120)),("sflstreet05","队伍排到哪里，香味就到哪里。",(210,140,80)),("sflstreet06","七族街唯一不分口音的地方。",(190,150,130)),
+ ("sflstreet07","鱼不知道自己在船上。",(120,160,150)),("sflstreet08","每艘没有回来的船，都有人替它点灯。",(200,160,100)),("sflstreet09","今年的蜜比去年的淡。花换了一批。",(190,170,110)),
+ ("sflstreet10","水是从一颗已经没有海的星球上带来的。",(110,170,200)),("sflstreet11","修书的人说，纸比人记性好，但也更怕潮。",(190,150,100)),("sflstreet12","全舰队的早安都从这里转一遍。",(120,160,200)))
+TENANTS=(("sfltenant1","比主人先醒。",(150,190,130)),("sfltenant2","每一只都走得很准，只是不在同一个时区。",(190,160,110)),("sfltenant3","裂的那一只，主人自己留着用。",(190,140,100)),
+ ("sfltenant4","房客是它，不是人。",(190,160,130)),("sfltenant5","还没画完。住户说，已经画了六年。",(180,170,150)),("sfltenant6","整层楼的人都会哼它的第一首歌。",(200,150,100)))
 def blank(): return Image.new("RGBA",(256,208),(255,255,255,0))      # 空白占位，32 x 26 格；成品图在 docs/art 里，构建时盖上
 def column(h,up):
     """light column 6 cells wide, h cells high, 4 frames"""
@@ -160,6 +167,10 @@ def run(out,dump,lifts=None):
     for n,desc,li in() if lifts else VOYAGE:      # 舰桥旗帜厅的六幅壁画：挂在后墙上，不挡路
         save(Image.new("RGBA",(256,448),(255,255,255,0)),out,D+n+".png"); dump({"frameGrid":{"size":[256,448],"dimensions":[1,1],"names":[["default"]]}},out,D+n+".frames")
         dump(base(n,desc,lightColor=list(li),lightPosition=[16,28],orientations=[{"imageLayers":[{"image":n+".png:default","fullbright":True}],"imagePosition":[0,0],"spaces":[[16,28]],"anchors":["background"],"renderLayer":"Object-5","metaBoundBox":[0,0,32,56]}]),out,D+n+".object")
+    for (w,h),l in () if lifts else (((192,144),STREETS),((80,64),TENANTS)):      # 都不挡路，单帧全亮，脚踩地面
+        for n,desc,li in l:
+            save(Image.new("RGBA",(w,h),(255,255,255,0)),out,D+n+".png"); dump({"frameGrid":{"size":[w,h],"dimensions":[1,1],"names":[["default"]]}},out,D+n+".frames")
+            dump(base(n,desc,lightColor=list(li),lightPosition=[w//16,h//16],orientations=[{"imageLayers":[{"image":n+".png:default","fullbright":True}],"imagePosition":[0,0],"spaces":[[x,0] for x in range(w//8)],"anchors":["bottom"],"renderLayer":"Object-5","metaBoundBox":[0,0,w//8,h//8]}]),out,D+n+".object")
     for n,li in() if lifts else (("sfllight_warm",(236,208,164)),("sfllight_cool",(150,196,236)),("sfllight_fire",(255,164,92)),("sfllight_leaf",(214,176,240)),("sfllight_day",(240,238,220))):   # light without a lamp, for the depth of the great halls
         save(Image.new("RGBA",(8,8),(255,255,255,0)),out,D+n+".png"); dump({"frameGrid":{"size":[8,8],"dimensions":[1,1],"names":[["default"]]}},out,D+n+".frames")
         dump(base(n,"",lightColor=list(li),orientations=[{"image":n+".png:default","imagePosition":[0,0],"spaces":[[0,0]],"anchors":[],"renderLayer":"Object-9"}]),out,D+n+".object")

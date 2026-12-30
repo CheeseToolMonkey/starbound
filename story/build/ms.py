@@ -18,16 +18,12 @@ def finish(s,kind="warm"):
     below(s); s.link(); import interiors; [print("  no room for",n) for n in interiors.feature(s)]; return anchors.check(s.m,s.name,prune=True)
 def homes():
     W,H=1500,400; s=Town("homes",W,H,CREAM,31); S=s.s; m=s.m; Y0=46
-    s.hull(Y0,372); s.levels=[Y0]; street=["mi:metroBench","or:deco_11","or:deco_12","mi:vendingMachine_1+mi:vendingMachine_4","xp:deco_27","xp:deco_28","mi:urbanTallPlant_1+mi:metroBench","xp:deco_22","gi:deco_2","ro:deco_5+ro:deco_5","mi:newsStand" if 0 else "au:storage_2","xo:light_1","ro:light_4","sp:deco_1"]
-    pool=["home","homecity|kitchen","homeblue","studio","home|kitchen","homelunar","homesand","homecity","library","cafe","homecity|homecity","homeblue|kitchen"]
-    ground=["cafe","grocer","florist","laundry","clinic","pets","boutique","noodle","class","records","office"]
+    s.hull(Y0,372); s.levels=[Y0]
     T1,T2=Y0+66,Y0+132
     for a,b,y in((14,470,T1),(1030,W-14,T1),(14,330,T2),(1170,W-14,T2),(560,940,T1)): s.terrace(a,b,y)
     s.shaft(478,Y0,T2,(T1,)); s.shaft(1000,Y0,T2,(T1,))
-    st=[CREAM,BRICK,SLATE,WOOD,WHITE]; kw=dict(styles=st,props=street,fh=(10,11),roofs=("flat","gable","gable","flat"))
-    s.street_rooms(20,470,Y0,ground+pool,floors=(4,6),**kw); s.street_rooms(1030,W-20,Y0,ground+pool,floors=(4,6),**kw); s.street_rooms(560,940,Y0,ground,floors=(2,4),**dict(kw,keep=((690,810),)))
-    for a,b in((20,464),(1036,W-20)): s.street_rooms(a,b,T1,pool,floors=(3,6),**kw)
-    s.street_rooms(20,326,T2,pool,floors=(4,7),**kw); s.street_rooms(1174,W-20,T2,pool,floors=(4,7),**kw)
+    import dwell; dwell.district(s,Y0,T1,T2,(CREAM,BRICK,SLATE,WOOD,WHITE,BARN))
+    s.put("sflstreet04",703,Y0,force=True); s.scatter(773,800,Y0,["clothingrack","mannequin","sfld_homes_cabl"],.99,(1,2))
     s.skyline(14,W-14,Y0,120,250,[E_+"21",AU+"6",E_+"17"],[E_+"28",E_+"28",AU+"12"],lit=.5)
     s.ends(Y0); return s
 
