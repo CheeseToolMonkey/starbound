@@ -8,8 +8,8 @@ import trades
 
 D = "/objects/sfl/"
 RAMP = "sflrampplatform"          # 看不见的走道面：垫在画好的斜坡和阳台下面，能站、能从下往上跳、按下能落
-DUTY = (("sflduty1", 112, 40, "三十四个泊位，谁几点进、几点出，都在这张台子上。"), ("sflduty2", 56, 32, "钥匙一把不少。第十五号钩子空着，没有人去填。"),
-        ("sflduty3", 96, 56, "钢索按长短挂好，最短的那根也够绕船一圈。"), ("sflduty4", 48, 40, "绞盘的刹车是新换的，把手还是旧的那只。"))
+DUTY = (("sflduty1", 112, 40, "屏幕上每个亮点都是一艘等着进坞的船。调度员刚把驱逐舰旁的泊位划成了禁停区。"), ("sflduty2", 56, 32, "点火钥匙还在。十五号泊位那一栏，挂钩上只有一道干净的印子。"),
+        ("sflduty3", 96, 56, "蓝绳牵引，红绳制动。两副吊钩的锁舌上都抹了新油。"), ("sflduty4", 48, 40, "钢索一圈圈排在卷筒上，最外一圈还沾着甲板上的金漆。"))
 FREIGHT = ["sflfreight%02d" % i for i in range(1, 9)]
 SHIP = "sfldestroyer"; SW, SH = 288, 80; COLS, ROWS = 4, 2      # 舰体切成八块：一屏放不下的整图只看见锚点附近
 RING = "本区环廊：往前走还是%s，不会到别的城区。"
@@ -28,7 +28,7 @@ def files(out, dump):
     def still(n, desc, w, h, layer, light=(0, 0, 0), crop="", name=None, spaces=None):
         dump(base(name or n, desc, lightColor=list(light), lightPosition=[w // 2, h // 2], orientations=[{"imageLayers": [{"image": n + ".png:default" + crop, "fullbright": True}], "imagePosition": [0, 0], "spaces": spaces or [[w // 2, 0]], "anchors": [], "renderLayer": layer, "metaBoundBox": [0, 0, w, h]}]), out, D + (name or n) + ".object")
     for n, w, h, desc in DUTY: pic(n, w, h); still(n, desc, w // 8, h // 8, "Object-5", (70, 74, 70))
-    for n in FREIGHT: pic(n, 192, 72); still(n, "封条完好。里面装的什么，箱门上写得很清楚，字已经磨掉了。", 24, 9, "Object-13", spaces=[[12, 8]])
+    for n in FREIGHT: pic(n, 192, 72); still(n, "箱角的吊孔磨得发亮，门闩上还扣着出港时的封条。", 24, 9, "Object-13", spaces=[[12, 8]])
     pic(SHIP, SW * 8, SH * 8); w, h = SW // COLS, SH // ROWS
     for i in range(COLS * ROWS): c, r = i % COLS, i // COLS; still(SHIP, "新下水的驱逐舰。舰名还蒙着布，船坞里的人已经先给它起了三个外号。", w, h, "Platform-1", (54, 58, 66), "?crop=%d;%d;%d;%d" % (c * w * 8, r * h * 8, (c + 1) * w * 8, (r + 1) * h * 8), part(i), [[w // 2, h * 5 // 8]])
     # 斜坡面：一块贴着画走的斜板。方块台阶做不出这么缓的坡，走路的人会从中间穿过去
@@ -189,7 +189,7 @@ def ring(s, key, name, kind):
         if t < Y and Y - t > 30: continue
         x = X[6 if key == "engine" and t == Y else 17]
         if t in [q[0] for q in ends]: continue
-        m.obj(x, t + 5, "sflringsign", "right", sfl={"reuse": True, "label": "本区环廊，往前仍是%s" % name, "radio": [["none", RING % name + "去别的城区，走街上的舱门或蓝色传送门。"]]})
+        m.obj(x, t + 5, "sflringsign", "right", sfl={"reuse": True, "label": "本区环廊，往前仍是%s" % name, "radio": [["none", RING % name + "去别的城区，走街上的舱门或星门。"]]})
     s.occ[:, X] = True
     m.sweep = Y      # 远处的假楼到存盘前才拆，碎块那时才看得出来（maplib.clear_far）
     for (x, y), l in m.ents.items():      # 引擎圣堂和舰桥各有一扇真的外舱门，立在环廊里
@@ -248,8 +248,8 @@ def berth(s):
     for x in range(1150, 1290, 26): light(m, x, Y + 6, "warm")
     # 看点：按 E 有说明
     say = lambda x, y, t: m.obj(x, y, "sflterminal", "right", sfl={"reuse": True, "label": t[0], "radio": [["none", t[1]]]})
-    say(SX + 66, A, ("气闸", "气闸门上贴着一张纸：“里面在刷漆，明天再来。”日期是上个月的。")); say(SX + 14, A, ("主推进器", "四只主喷口，每一只都能停下你的船。它们一次也没有点过火，铸造坊的人每天来擦。"))
-    say(SX + 84, U, ("舰桥", "隔着窗能看见舰桥里的灯。舵轮上还包着塑料膜。")); say(SX + 122, U, ("主炮", "主炮的炮口塞着一块红布。检修单上写：“开炮前请先取下。”")); say(SX + 200, A, ("前炮", "前炮的转盘刚上过油。地上的油印里有一行猫的脚印，没有人见过那只猫。"))
+    say(SX + 66, A, ("气闸", "气闸两侧的压力表都归了零。门上挂着船务员的手牌：“舰内抽空查漏，请走外侧检修廊。”")); say(SX + 14, A, ("主推进器", "三具喷口里的蓝光来自检修灯。点火钥匙还挂在值班室，等最后一名检修员下船才能取走。"))
+    say(SX + 84, U, ("舰桥", "前窗亮着，驾驶席上却没有人。值班室正在从岸上逐块测试舰桥显示屏。")); say(SX + 122, U, ("主炮", "炮管正对着船坞外壁。炮闩已经拆下，装在楼下的封存箱里。")); say(SX + 200, A, ("前炮", "炮座边留了一串细小的油印。顺着看过去，最后一个爪印停在检修廊的栏杆上。"))
     return n
 
 
