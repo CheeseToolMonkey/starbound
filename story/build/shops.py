@@ -46,7 +46,6 @@ seeds=("种子车", "发不发芽，三天后才知道", "carrotseed tomatoseed 
 tackle=("观赏鱼摊", "缸和鱼食分开算", "apexaquarium1 seaweedpot fishingrod fishinglurelight fishingluresinking fishingreelfast fishingreelstrong"),
 saloon=("星之子酒馆", "晚上不开灯，看得见老板就行", "juicekeg thornjuice cactusjuice grapejuice sweetpunch chili cornpeckers stickyribs cookedribmeat harmonica banjo"),
 teahouse=("鲛人茶社", "水开三遍，话说一遍", "arcana_teabag_greenTeabag arcana_teabag_oolongTeabag arcana_food_oolongTea ricecake sushi hylotlcalligraphy1 hylotlpainting1 koto"),
-messhall=("船坞大排档", "吃完把凳子放回去", "meatstew fishstew boiledrice cookedham cookedfish cannedfood bread porridge coffee bottledwater"),
 )
 # 店员：称呼、种族、衣服、招呼。衣服是原版物品
 W = dict(
@@ -54,10 +53,18 @@ chef=({"head": ("chefhead", 0), "chest": ("chefchest", 0), "legs": ("cheflegs", 
 crafts=({"chest": ("craftsmenchest", 1), "legs": ("craftsmenlegs", 1)}), monk=({"chest": ("monkchest", 4), "legs": ("monklegs", 4)}), mech=({"head": ("weldershelmethead", 0), "chest": ("jumpsuitchest", 3), "legs": ("jumpsuitlegs", 3)}), plain=({"chest": ("tshirtchest", 4), "legs": ("jeans2legs", 0)}), hood=({"chest": ("hoodiechest", 4), "legs": ("jeans3legs", 0)}), peasant=({"head": ("floppyhathead", 2), "chest": ("peasantchest", 2), "legs": ("peasantlegs", 2)}))
 K = dict(   # 主题: 种族, 衣服
 noodle=("human", "chef"), snackbar=("apex", "smart"), pawn=("avian", "smart"), curry=("floran", "chef"), karaoke=("novakid", "smart"), herbs=("hylotl", "monk"), arcade=("human", "hood"), limbs=("apex", "mech"), diner=("human", "chef"), bath=("hylotl", "plain"), carlift=("glitch", "mech"), tea=("hylotl", "crafts"), boxing=("glitch", "plain"),
-aquarium=("hylotl", "peasant"), tavern=("novakid", "seller"), dye=("floran", "crafts"), octopus=("human", "chef"), tailor=("human", "smart"), baker=("human", "chef"), potter=("avian", "crafts"), cafe=("apex", "plain"), toys=("glitch", "smart"), books=("avian", "monk"), seeds=("floran", "peasant"), saloon=("novakid", "seller"), teahouse=("hylotl", "monk"), messhall=("apex", "chef"))
+aquarium=("hylotl", "peasant"), tavern=("novakid", "seller"), dye=("floran", "crafts"), octopus=("human", "chef"), tailor=("human", "smart"), baker=("human", "chef"), potter=("avian", "crafts"), cafe=("apex", "plain"), toys=("glitch", "smart"), books=("avian", "monk"), seeds=("floran", "peasant"), saloon=("novakid", "seller"), teahouse=("hylotl", "monk"))
 NATIVE = re.compile(r"arcana_misc_(cafeVendor|vendingMachine_\d)$|arcana_luye_vendor_[35]$|^(stationvendingmachine|vendingmachine|hylotldrinks)$")      # 自带货单的机器，照原样留着
 LOOSE = [(re.compile("^marketcart1$"), "flea"), (re.compile("^arcana_nether_stall_[12]$"), "herbs"), (re.compile("^marketstall[1245]$"), "fruit"), (re.compile("^marketstall3$"), "grain"), (re.compile("^fumerchantcart$"), "seeds"), (re.compile("^sflstreet05$"), "octopus"), (re.compile("^sflstreet04$"), "tailor")]
+# 这两件原来是箱子，按 E 只会打开格子，不会交易；当柜台用的换成外观相同、不能存东西的同款（图仍按名字用原模组的）
+CLONE = {"fumerchantcart": ("sflshop_cart", "/objects/generic/farm/fumerchantcart.png:default", [-48, 0], "商人的货车"), "fuwoodbarrels": ("sflshop_kegs", "/objects/generic/farm/woodstorage/fuwoodbarrels.png:default", [-4, 0], "木制酒桶")}
 LIST = {}       # 店的编号 -> 说明，给检查脚本用
+
+
+def objects(out, dump):
+    for n, img, at, title in CLONE.values():
+        dump({"objectName": n, "rarity": "Common", "printable": False, "category": "decorative", "price": 0, "description": "按 E 看看有什么卖。", "shortdescription": title, "race": "generic", "inventoryIcon": "/objects/sfl/sflblackbox_full.png:idle", "unbreakable": True, "smashable": False,
+              "orientations": [{"image": img, "imagePosition": at, "spaceScan": 0.1, "anchors": ["bottom"]}]}, out, "/objects/sfl/shops/%s.object" % n)
 
 
 def site(s, theme, x0, x1, y0, y1, at, clerk=True, name=None):
@@ -82,9 +89,13 @@ def run(s, key, out, dump):
 
     def box(x, y, e): a, b, c, d = dims(e[1]); return x + a, y + b, x + c, y + d
 
+    def swap(x, y, e):
+        if e[1] not in CLONE: return e
+        l = m.ents[(x, y)]; i = l.index(e); l[i] = type(e)([e[0], CLONE[e[1]][0], *e[2:]]); return l[i]
+
     def open_(theme, x, y, e, clerk, name):
         nonlocal n
-        n += 1; i = "%s%02d" % (key, n); p = e[2].setdefault("parameters", {}); used.add((x, y, e[1])); a, b, c, d = box(x, y, e); u = p.setdefault("uniqueId", "shop_" + i)
+        n += 1; i = "%s%02d" % (key, n); p = e[2].setdefault("parameters", {}); used.add((x, y, e[1])); e = swap(x, y, e); a, b, c, d = box(x, y, e); u = p.setdefault("uniqueId", "shop_" + i)
         dump(data(theme, name), out, "/objects/sfl/shops/%s.config" % i); p.update(interactAction="OpenMerchantInterface", interactData=data(theme, name), interactive=True); row = dict(world=s.name, id=i, uid=u, theme=theme, name=name or T[theme][0], obj=e[1], at=[x, y], box=[a, b, c, d], items=stock(theme)[2])
         if clerk:
             sp, wear = K[theme]; y0 = next((v for v in range(b, b - 3, -1) if solid[v - 1, (a + c) // 2] or plat[v - 1, (a + c) // 2]), b)

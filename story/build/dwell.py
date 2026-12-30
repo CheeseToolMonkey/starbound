@@ -193,10 +193,10 @@ class Lot:
         s.spot(a, b, h, use); back and s.back(a, b, h, t); kind, _, n = use.partition(":"); w = b - a
         if kind == "work": n = n or s.near(TRADE, (a + b) // 2, h, 260, "t"); fl, wl, _ = TRADE[n].split("|"); s.did = n
         else: n = n or s.near(FURN, (a + b) // 2, h, 200, "f"); p = FURN[n].split("|"); fl, wl = p[dict(bed=0, live=1, kit=2)[kind]], p[3]
-        once = s.T.__dict__.setdefault("tenants", {})
-        if kind == "work" and n in TENANT and n not in once and w >= 17 and t >= 9: once[n] = (s.x + a, s.y + h); fl = TENANT[n] + " " + fl
+        once = s.T.__dict__.setdefault("tenants", {}); up = 0
+        if kind == "work" and n in TENANT and n not in once and w >= 17 and t >= 9: up = 8; once[n] = (s.x + a, s.y + h); fl = TENANT[n] + " " + fl
         if w >= 30 and kind != "work": fl += " " + FURN[n].split("|")[1 if kind != "live" else 0].split()[0]
-        s.put(a + 1, b - 1, h, fl, more=1.6); t >= 8 and s.pins(a + 1, b - 1, h + (6 if t >= 10 else 5), wl, True)
+        s.put(a + 1, b - 1, h, fl, more=1.6); t >= 8 and s.pins(a + 1, b - 1, h + (min(up, t - 4) if up else 6 if t >= 10 else 5), wl, True)
         if lamp: [s.lamp(a + int((b - a) * (i + .5) / max(1, round(w / 22))), h + t) for i in range(max(1, round(w / 22)))]
         for q in range(a + 7, b, 15): s.light(q, h + 5)
     def shop(s, theme, a, b, n="sfld_homes_cabl"):

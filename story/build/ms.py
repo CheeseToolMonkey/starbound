@@ -23,7 +23,7 @@ def homes():
     for a,b,y in((14,470,T1),(1030,W-14,T1),(14,330,T2),(1170,W-14,T2),(560,940,T1)): s.terrace(a,b,y)
     s.shaft(478,Y0,T2,(T1,)); s.shaft(1000,Y0,T2,(T1,))
     import dwell; dwell.district(s,Y0,T1,T2,(CREAM,BRICK,SLATE,WOOD,WHITE,BARN))
-    s.put("sflstreet04",703,Y0,force=True); s.scatter(773,800,Y0,["clothingrack","mannequin","sfld_homes_cabl"],.99,(1,2))
+    s.put("sflstreet04",703,Y0,force=True); s.block(702,Y0,27,19); trades.clearway(s,701,Y0,729,Y0+19); s.scatter(773,800,Y0,["clothingrack","mannequin","sfld_homes_cabl"],.99,(1,2))
     s.skyline(14,W-14,Y0,120,250,[E_+"21",AU+"6",E_+"17"],[E_+"28",E_+"28",AU+"12"],lit=.5)
     s.ends(Y0); return s
 

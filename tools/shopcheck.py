@@ -1,7 +1,7 @@
 """Every shop and stall of the ship: is there a counter or a clerk a player can walk to, and a list of goods that can really be bought?
 usage: python3 shopcheck.py <census label> [-v] [--md file]
 Needs a finished build (story/out) and the dump of tools/census.py from the same build. For each entry of objects/sfl/shops/list.config:
-  counter  the object is on the final map at that place, opens the trade window and names a file that exists
+  counter  the object is on the final map at that place, is no chest, opens the trade window and names a file that exists
   reach    a player without any tech can walk from the start to a spot within 4 cells of the counter
   clerk    stands on a floor, not in a wall, and that floor can be reached
   goods    3 or more items, all known (item files, or /tmp/items_game.json with names the running game confirmed), all with a price, none from a quest and none of the mod's own story items
@@ -17,6 +17,9 @@ I = pickle.load(open("/tmp/items.pkl", "rb")); L = json.load(open(OUT + "/object
 LOOKS = re.compile(r"stall|vend(?!er)|(?<!milk)cart(?!on)|store_|(?<!work)shop|sflstreet0[45]|kiosk|arcana_misc_ramen|merchant", re.I); GAME = set(json.load(open("/tmp/items_game.json"))) if os.path.exists("/tmp/items_game.json") else set(); fails = []; done = []; W = {}
 
 
+def kind(n): import tiles; f = tiles.OBJS().get(n); return tiles.J(f[0]).get("objectType", "object") if f else "unknown"
+
+
 def world(n):
     n = n if n.startswith("sfl") else "sflmorningstar" if n == "dock" else "sflms" + n
     if n not in W:
@@ -28,6 +31,7 @@ for r in rows:
     m, solid, plat, ok = world(r["world"]); x, y = r["at"]; why = []; a, b, c, d = r["box"]; H, Wd = solid.shape
     e = next((e for e in m["ents"].get((x, y), []) if e[0] == "object" and e[1] == r["obj"]), None); p = e and e[2].get("parameters", {})
     if not e: why.append("counter is gone")
+    elif kind(e[1]) == "container": why.append("counter is a chest and only opens its slots")
     elif p.get("interactAction") != "OpenMerchantInterface": why.append("counter does not trade")
     elif not isinstance(p["interactData"], dict): why.append("goods must stand in the map itself, a path crashes the client")
     else:

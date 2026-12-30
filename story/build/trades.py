@@ -323,6 +323,7 @@ def engine(s, Y):
     s.terrace(370, 688, T1, 10); s.terrace(812, 1130, T1, 10); s.terrace(470, 700, T2 + 14, 10); s.terrace(800, 1030, T2 + 14, 10); s.bridge(688, 812, T1); s.bridge(700, 800, T2 + 14)
     s.shaft(316, Y, T2, (T1,)); s.shaft(1164, Y, T3, (T1, T2)); s.bridge(341, 370, T1); s.bridge(1130, 1161, T1); s.bridge(341, 470, T2, False); s.bridge(1030, 1161, T2, False); s.flight(455, T2, 14, 1); s.flight(1044, T2, 14, -1)
     # 主堆：十二座环堆的能量都并到中间这一座，堆顶三股导管接上去
+    B(s, C - 50, Y, 100, 26, "back"); B(s, C - 50, Y + 26, 100, 1, "trim2"); [m_light(s, C + q, Y + 7, "cool") for q in (-38, -14, 14, 38)]      # 基座的缝里看得见墙，不漏远景；脚下照亮
     great(s, "sflheartcore", C, Y, 112, 176, [("sflcoreglow", q, h) for q, h in ((0, 23), (0, 50), (0, 76), (-8, 114), (0, 122), (9, 130))])
     for q, w in ((C - 22, 9), (C, 15), (C + 22, 9)):
         B(s, q - w // 2, Y + 170, w, 134, "rib"); B(s, q - 1, Y + 170, 3, 134, "line"); [B(s, q - w // 2 - 1, v, w + 2, 4, "frame") for v in range(Y + 194, Y + 300, 30)]

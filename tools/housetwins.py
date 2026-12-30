@@ -1,5 +1,5 @@
 """Do neighbouring houses share one build? Works on the dumps of tools/census.py and on the house boxes the map code registers.
-usage: python3 housetwins.py boxes <label> [build folder]     collects the boxes of a tree into /tmp/census/<label>/houses.pkl
+usage: python3 housetwins.py boxes <label> [build folder]     collects the boxes of a tree into /tmp/census/<label>.houses.pkl
        python3 housetwins.py <label> [label2] [world ...] [-v]
 Each house is reduced to its floors, stairs and walls (foreground blocks), scaled to 48 x 32. Two houses match when these overlap by 60% or more, straight or mirrored, with up to two steps of shift. Colours and furniture are left out on purpose.
   houses   boxes on the final map
@@ -16,7 +16,7 @@ def boxes(label, build):
     import ms
     from concurrent.futures import ProcessPoolExecutor
     with ProcessPoolExecutor(3) as p: r = dict(p.map(box, [k for k in KEYS if k in ms.D]))
-    pickle.dump(r, open("/tmp/census/%s/houses.pkl" % label, "wb")); print({k: len(v) for k, v in r.items()})
+    pickle.dump(r, open("/tmp/census/%s.houses.pkl" % label, "wb")); print({k: len(v) for k, v in r.items()})
 
 
 def box(k):
@@ -45,7 +45,7 @@ def grow(a): return a | np.roll(a, 1, 1) | np.roll(a, 1, 0)
 
 
 def one(label, k):
-    m = pickle.load(open("/tmp/census/%s/%s.pkl" % (label, NAME[k]), "rb")); B = [h for h in pickle.load(open("/tmp/census/%s/houses.pkl" % label, "rb"))[k] if h[2] >= 20 and h[3] >= 10]; S = [grow(shape(m["fg"], h)) for h in B]; n = len(B); same = np.eye(n, dtype=bool); near = 0; P = []
+    m = pickle.load(open("/tmp/census/%s/%s.pkl" % (label, NAME[k]), "rb")); B = [h for h in pickle.load(open("/tmp/census/%s.houses.pkl" % label, "rb"))[k] if h[2] >= 20 and h[3] >= 10]; S = [grow(shape(m["fg"], h)) for h in B]; n = len(B); same = np.eye(n, dtype=bool); near = 0; P = []
     for i in range(n):
         for j in range(i):
             (a, b, w, t), (c, d, v, u) = B[i], B[j]; alike = .7 < w / v < 1.43 and .7 < t / u < 1.43 and match(S[i], S[j]) >= .6; same[i, j] = same[j, i] = alike

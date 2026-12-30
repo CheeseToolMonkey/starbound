@@ -68,7 +68,7 @@ def run(out,world,dump):
     mission("sfl_k17","sflk17","残骸 K-17","重返残骸 K-17","求救信号的来源是一艘断裂的船。船体编号尚未启用。警告：信号的时间戳晚于当前时间，偏差三年。")
     # Frackin Universe replaces the ship computer and keeps its own mission list
     dump([{"op":"add","path":"/Data/missions/main/-","value":["/ai/sfl_k17.aimission","sfl2_p1"]}],out,"/zb/newSail/data.config.patch")
-    import landmarks; landmarks.run(out,dump); import decor; decor.run(out,dump); import kit; kit.run(out,dump)
+    import landmarks; landmarks.run(out,dump); import shops; shops.objects(out,dump); import decor; decor.run(out,dump); import kit; kit.run(out,dump)
     import anchors,town,tiles; anchors.NAME.clear(); anchors.ORI.clear(); town.dims.cache_clear(); [f.cache_clear() for f in(tiles.OBJS,tiles.obj) if hasattr(f,'cache_clear')]
     c=k17.build(out,dump)
     from battles import sky
