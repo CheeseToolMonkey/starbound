@@ -199,6 +199,9 @@ class Lot:
         s.put(a + 1, b - 1, h, fl, more=1.6); t >= 8 and s.pins(a + 1, b - 1, h + (6 if t >= 10 else 5), wl, True)
         if lamp: [s.lamp(a + int((b - a) * (i + .5) / max(1, round(w / 22))), h + t) for i in range(max(1, round(w / 22)))]
         for q in range(a + 7, b, 15): s.light(q, h + 5)
+    def shop(s, theme, a, b, n="sfld_homes_cabl"):
+        """临街的铺面：门边一张柜台，店员守着"""
+        import shops; x = s.X(a, b - a); assert s.T.put(n, x, s.y, force=True); s.T.block(x, s.y, 6, 4); shops.site(s.T, theme, x - 1, x + 1, s.y, s.y, "^sfld_homes_cabl")
     def yard(s, a, b, h, use=None, rail=True):
         """露台、屋顶、阳台：有用途，有栏杆"""
         s.spot(a, b, h, "yard"); rail and s.rail(a, b, h); n = use or s.near([k for k in ROOF if sum(dims(full(q))[2] - dims(full(q))[0] for e in ROOF[k].split() for q in e.split("+") if known(q)) <= b - a - 1] or ["box"], (a + b) // 2, h, 200, "r")
@@ -220,7 +223,7 @@ def shophouse(T, x, y, st, flip=False, v=0, use=()):
     for a, b, h, t in ((10, 52, 0, 12), (10, 52, f1, 10), (10, 52, f2, 10)): L.plain(a, b, h, t)
     [L.wall(a, 0, e) for a in (8, 52)]; L.floor(8, 54, f1); L.floor(8, 54, f2); L.floor(8, 54, e)
     L.stair(38, 0, f1, 1); L.stair(23, f1, f2, -1)
-    L.door(8, 0); L.door(52, 0); L.win(12, 7, 22, 4); L.room(10, 37, 0, 12, U("work:cafe"), back=False); L.awning(1, 8, 10); L.awning(54, 61, 10)
+    L.door(8, 0); L.door(52, 0); L.win(12, 7, 22, 4); use0 = U("work:cafe"); L.shop(use0.partition(":")[2], 11, 17); L.room(17, 37, 0, 12, use0, back=False); L.awning(1, 8, 10); L.awning(54, 61, 10)
     L.room(25, 38, f1, 10, U("live")); L.put(39, 51, f1, "sfld_homes_plant1 sfld_homes_crate"); L.pins(40, 52, f1 + 6, "sfld_homes_pics")
     L.room(24, 52, f2, 10, U("bed"))
     L.door(8, f1); L.deck(0, 8, f1); L.bracket(8, f1, 6, -1); L.yard(0, 8, f1, "tulipflowerpot deckchair"); L.door(52, f2); L.deck(54, 62, f2); L.bracket(53, f2, 6, 1); L.yard(54, 62, f2, "sfld_homes_plant woodstool sfld_homes_plant2")
@@ -409,7 +412,7 @@ def gatehouse(T, x, y, st, flip=False, v=0, use=()):
     for a in (0, 46): L.back(a + 2, a + 16, 0, 15); L.wall(a, 0, f); L.wall(a + 16, 0, f); L.door(a, 0); L.door(a + 16, 0)
     L.floor(0, 64, f); L.floor(0, 64, e); [L.wall(a, f, e) for a in (0, 62)]; L.back(2, 62, f, 10)
     for q in range(28): u = abs((q + .5) / 28 * 2 - 1); t = 10 + int(6 * (1 - u ** 2) ** .5); L.both(18 + q, t, 1, f - t - 1, "shell"); t < 15 and L.bg(18 + q, t - 1, 1, 1, "edge")
-    L.rungs(3, 0, f); L.rungs(56, 0, f); L.put(9, 15, 0, "sfld_homes_cab"); L.put(48, 55, 0, U("sfld_homes_desk2")); L.pins(8, 16, 8, "sfld_homes_pics"); L.pins(48, 55, 8, "sfld_homes_pics2"); L.light(10, 6); L.light(52, 6)
+    L.rungs(3, 0, f); L.rungs(56, 0, f); L.put(9, 15, 0, "sfld_homes_cab"); L.put(48, 55, 0, U("sfld_homes_cab1")); L.pins(8, 16, 8, "sfld_homes_pics"); L.pins(48, 55, 8, "sfld_homes_pics2"); L.light(10, 6); L.light(52, 6)
     L.lamp(26, 15); L.lamp(38, 15); L.light(32, 8); L.put(20, 44, 0, U("mi:metroBench sfld_homes_lamp hylotlmailbox")); 
     L.wall(33, f + 6, e - 2); L.bg(33, f, 2, 6, "shell"); L.block(32, f, 4, 2); L.room(9, 32, f, 10, U("bed"), back=False); L.room(36, 55, f, 10, U("work"), back=False); [L.win(a, f + 5, 4, 3) for a in (16, 26, 40, 48)]
     if v % 2: L.rungs(57, f, e); L.yard(0, 62, e, "flowerbed1 woodstool+woodtable+woodstool sfld_homes_plant telescope deckchair sfld_homes_plant1 flowerbed2 clothingrack")
@@ -435,13 +438,13 @@ def district(s, Y0, T1, T2, st):
     C, B, S, W, H, N = st; low = dict(low=True)
     tea = next(d for d in s.sections() if d.get("outside")); s.section(26, Y0, tea, [], W, "flat", False, True); x = 26 + tea["width"] + 9
     row(s, x, 470, Y0, [("saw", H, False, 0, ("bed", "live", "", "work:painter")), ("twin", S, False, 0, (), low), ("box", C, False, 0), ("court", B, False, 0), ("hull", W, True, 1)])
-    row(s, 546, 700, Y0, [("gate", C, False, 0, ("sfld_homes_desk2", "mi:metroBench hylotlmailbox", "bed", "work:cats")), ("glass", W, False, 0, ("live", "work:watch"))])
+    row(s, 546, 700, Y0, [("gate", C, False, 0, ("sfld_homes_shelf", "mi:metroBench hylotlmailbox", "bed", "work:cats")), ("glass", W, False, 0, ("live", "work:watch"))])
     row(s, 802, 954, Y0, [("shop", B, True, 0, ("work:potter",)), ("well", H, False, 1, ("live", "bed", "work", "bed", "work:music"))])
-    row(s, 1030, 1480, Y0, [("pods", S, False, 0), ("shop", N, False, 1), ("twin", W, True, 1, (), low), ("saw", B, True, 1), ("helter", C, False, 0), ("hull", H, False, 0)])
-    row(s, 20, 464, T1, [("shop", H, False, 0), ("pods", W, True, 1), ("glass", C, True, 1), ("step", S, True, 0), ("helter", B, True, 0, (), dict(n=4)), ("gate", N, False, 1)])
+    row(s, 1030, 1480, Y0, [("pods", S, False, 0), ("shop", N, False, 1, ("work:baker",)), ("twin", W, True, 1, (), low), ("saw", B, True, 1), ("helter", C, False, 0), ("hull", H, False, 0)])
+    row(s, 20, 464, T1, [("shop", H, False, 0, ("work:books",)), ("pods", W, True, 1), ("glass", C, True, 1), ("step", S, True, 0), ("helter", B, True, 0, (), dict(n=4)), ("gate", N, False, 1)])
     row(s, 561, 731, T1, [("step", C, True, 1, ("bed", "live", "bed", "work:botany")), ("pods", H, False, 0)]); row(s, 790, 940, T1, [("well", B, True, 0), ("helter", W, False, 1, (), dict(n=4))])
     row(s, 1036, 1480, T1, [("twin", H, False, 0), ("box", W, True, 1), ("court", S, True, 1), ("hull", C, True, 1), ("glass", B, False, 2)])
-    row(s, 20, 328, T2, [("gate", S, True, 2), ("step", N, False, 1), ("box", H, True, 2), ("well", C, False, 0, (), dict(n=5))]); row(s, 1174, 1480, T2, [("helter", N, True, 0, (), dict(n=4)), ("saw", W, False, 0), ("shop", S, True, 1), ("twin", C, True, 1)])
+    row(s, 20, 328, T2, [("gate", S, True, 2), ("step", N, False, 1), ("box", H, True, 2), ("well", C, False, 0, (), dict(n=5))]); row(s, 1174, 1480, T2, [("helter", N, True, 0, (), dict(n=4)), ("saw", W, False, 0), ("shop", S, True, 1, ("work:toys",)), ("twin", C, True, 1)])
     plaza(s, 736, 786, T1)
 
 
